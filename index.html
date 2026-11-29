@@ -228,7 +228,44 @@
 @media (max-width:760px){ .kit-grid,.kit-extra{grid-template-columns:1fr;gap:14px;} .kit{padding:22px 18px;} }
 
 /* ---------- відгуки ---------- */
-.rv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+.rv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px;}
+.rv-head .sec-head{margin-bottom:0;}
+.rv-nav{display:flex;gap:8px;flex:none;}
+.rv-arrow{width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--page-ink) 30%,transparent);background:var(--card);color:var(--page-ink);cursor:pointer;transition:background-color .15s ease,border-color .15s ease,opacity .15s ease;}
+.rv-arrow:hover:not(:disabled){border-color:var(--page-ink);}
+.rv-arrow:disabled{opacity:.35;cursor:default;}
+.rv-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px) / 3);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:4px;}
+.rv-track::-webkit-scrollbar{display:none;}
+.rv-track > .rv{scroll-snap-align:start;}
+.rv-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.78rem;font-weight:600;letter-spacing:.02em;color:var(--ink-dark-soft);}
+.rv-src{text-transform:uppercase;color:var(--page-ink);}
+.rv-title{font-size:1.08rem;line-height:1.3;margin:-6px 0 -4px;color:var(--page-ink);}
+.rv-write{margin-top:40px;}
+.rv-write-head{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px;border:1px solid var(--light-border);background:var(--card);}
+.rv-write-head h3{font-size:1.15rem;margin-bottom:6px;}
+.rv-write-head p{margin:0;max-width:62ch;font-size:.95rem;}
+.rv-write-head .btn{flex:none;}
+.rv-form{margin-top:14px;border-top-color:var(--yellow);}
+.rv-form .field-label{display:block;font-size:.85rem;font-weight:600;margin:4px 0 6px;color:var(--page-ink);}
+.rv-form-row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;}
+.rv-rate{border:0;padding:0;margin:0 0 10px;}
+.rv-rate legend{font-size:.85rem;font-weight:600;margin-bottom:6px;color:var(--page-ink);}
+.rv-stars{display:inline-flex;gap:2px;}
+.rv-stars label{cursor:pointer;color:color-mix(in srgb,var(--page-ink) 22%,transparent);padding:2px;position:relative;}
+.rv-stars input{position:absolute;opacity:0;width:1px;height:1px;}
+.rv-stars svg{width:34px;height:34px;display:block;fill:currentColor;transition:color .12s ease,transform .12s ease;}
+.rv-stars label:has(input:checked),.rv-stars label:has(~ label input:checked){color:var(--yellow);}
+.rv-stars:hover label{color:color-mix(in srgb,var(--page-ink) 22%,transparent);}
+.rv-stars:hover label:hover,.rv-stars:hover label:has(~ label:hover){color:var(--yellow);}
+.rv-stars label:has(input:focus-visible){outline:2px solid var(--page-ink);outline-offset:1px;border-radius:4px;}
+.rv-consent{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;line-height:1.5;color:var(--ink-dark-soft);margin:6px 0 16px;}
+.rv-consent input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--page-ink);}
+.rv-consent a{text-decoration:underline;color:var(--page-ink);}
+.rv-form-error{color:var(--red);font-size:.9rem;margin:0 0 12px;}
+.rv-thanks{margin-top:14px;}
+@media (max-width:1100px){ .rv-track{grid-auto-columns:calc((100% - 16px) / 2);} }
+@media (max-width:700px){ .rv-track{grid-auto-columns:86%;} .rv-head{align-items:flex-start;flex-direction:column;gap:16px;} .rv-write-head{flex-direction:column;align-items:flex-start;padding:20px 18px;} .rv-form-row{grid-template-columns:1fr;} }
+@media (prefers-reduced-motion:reduce){ .rv-track{scroll-behavior:auto;} }
 .rv{margin:0;background:var(--card);border:1px solid var(--light-border);border-top:4px solid var(--c,var(--wall));padding:26px 24px 22px;display:flex;flex-direction:column;gap:18px;}
 .rv[data-tone="blue"]{--c:var(--blue);} .rv[data-tone="green"]{--c:var(--green);} .rv[data-tone="yellow"]{--c:var(--yellow);} .rv[data-tone="red"]{--c:var(--red);}
 .rv blockquote{margin:0;font-size:1rem;line-height:1.65;color:var(--page-ink);position:relative;padding-top:22px;}
@@ -242,7 +279,6 @@
 .rv-video{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 14px;border:1.5px solid color-mix(in srgb,var(--page-ink) 25%,transparent);border-radius:var(--radius);color:var(--page-ink);font-size:.9rem;font-weight:600;transition:background-color .15s ease,border-color .15s ease;}
 .rv-video:hover{border-color:var(--page-ink);background:color-mix(in srgb,var(--page-ink) 6%,transparent);}
 .rv-video svg{color:var(--red);flex:none;}
-@media (max-width:900px){ .rv-grid{grid-template-columns:1fr;} }
 
 /* ---------- Ice Diamond ---------- */
 .ice-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center;}
@@ -478,26 +514,40 @@
   <!-- 5. ВІДГУКИ: справжні відгуки з Instagram/Telegram, тексти зі скрінів у постах @max.waxpro -->
   <section id="reviews" class="sec s-ground">
     <div class="wrap">
+      <div class="rv-head">
       <div class="sec-head">
         <h2 data-uk="Що кажуть райдери" data-en="What riders say">Що кажуть райдери</h2>
         <p data-uk="Відгуки покупців з наших Instagram і Telegram. Оригінали за посиланнями." data-en="Reviews from customers on our Instagram and Telegram. The originals are linked.">Відгуки покупців з наших Instagram і Telegram. Оригінали за посиланнями.</p>
       </div>
-      <div class="rv-grid">
-        <figure class="rv" data-tone="blue">
-          <blockquote data-uk="Проїхав вже десь 200–250… Плавність стабільно тримається, зірки в цілому чисті, по звуку теж все гуд. З рідкими норм режим це 70–90 км і починає пищати, а з проваркою це просто топ." data-en="I&#x27;ve done about 200–250 now… It stays smooth, the cogs are mostly clean, it sounds fine too. With liquid lubes 70–90 km is normal before they start squeaking, but with hot wax it&#x27;s simply top.">Проїхав вже десь 200–250… Плавність стабільно тримається, зірки в цілому чисті, по звуку теж все гуд. З рідкими норм режим це 70–90 км і починає пищати, а з проваркою це просто топ.</blockquote>
-          <figcaption><b data-uk="С. З." data-en="S. Z.">С. З.</b><span data-uk="змішаний рельєф, Telegram" data-en="mixed terrain, Telegram">змішаний рельєф, Telegram</span><a href="https://www.instagram.com/max.waxpro/reel/DWCYu95DX3q/" target="_blank" rel="noopener" data-uk="Оригінал в Instagram" data-en="Original on Instagram">Оригінал в Instagram</a></figcaption>
-        </figure>
-        <figure class="rv" data-tone="green">
-          <blockquote data-uk="WaxMax однозначно краще і набагато. Навіть незважаючи на те, що половину проїхав в мокру погоду, відчуття наче і не їздив нікуди після проварки ланцюга." data-en="WaxMax is clearly better, by a lot. Even though half of it was in wet weather, it feels like I haven&#x27;t ridden anywhere since waxing the chain.">WaxMax однозначно краще і набагато. Навіть незважаючи на те, що половину проїхав в мокру погоду, відчуття наче і не їздив нікуди після проварки ланцюга.</blockquote>
-          <figcaption><b data-uk="Р." data-en="R.">Р.</b><span data-uk="перші 100 км, порівняння з Secret Chain Blend, Telegram" data-en="first 100 km, compared with Secret Chain Blend, Telegram">перші 100 км, порівняння з Secret Chain Blend, Telegram</span><a href="https://www.instagram.com/max.waxpro/reel/DMvhhPgtLis/" target="_blank" rel="noopener" data-uk="Оригінал в Instagram" data-en="Original on Instagram">Оригінал в Instagram</a></figcaption>
-        </figure>
+        <div class="rv-nav">
+          <button type="button" class="rv-arrow" id="rvPrev" aria-controls="rvTrack" data-uk-aria="Попередні відгуки" data-en-aria="Previous reviews" aria-label="Попередні відгуки"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button type="button" class="rv-arrow" id="rvNext" aria-controls="rvTrack" data-uk-aria="Наступні відгуки" data-en-aria="Next reviews" aria-label="Наступні відгуки"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="rv-track" id="rvTrack" tabindex="0" role="region" data-uk-aria="Відгуки, гортайте вбік" data-en-aria="Reviews, scroll sideways" aria-label="Відгуки, гортайте вбік">
         <figure class="rv" data-tone="red">
+          <div class="rv-top"><span class="rv-src" data-uk="Відгук покупця" data-en="Customer review">Відгук покупця</span><time datetime="2026-05-24">24.05.2026</time></div>
+          <h3 class="rv-title" data-uk="1000–1200 км по сухому" data-en="1000–1200 km in the dry">1000–1200 км по сухому</h3>
           <blockquote data-uk="Знайомий з ним з 2018. Катав червоний, після 4 варки по сухому на шосе 1000–1200." data-en="I&#x27;ve known it since 2018. I rode the red one: after 4 treatments, 1000–1200 on dry roads.">Знайомий з ним з 2018. Катав червоний, після 4 варки по сухому на шосе 1000–1200.</blockquote>
           <figcaption><b data-uk="І." data-en="I.">І.</b><span data-uk="шосе, відгук на OLX" data-en="road, OLX review">шосе, відгук на OLX</span><a href="https://www.instagram.com/max.waxpro/reel/DYuIcShtGx5/" target="_blank" rel="noopener" data-uk="Оригінал в Instagram" data-en="Original on Instagram">Оригінал в Instagram</a></figcaption>
         </figure>
+        <figure class="rv" data-tone="blue">
+          <div class="rv-top"><span class="rv-src" data-uk="Відгук покупця" data-en="Customer review">Відгук покупця</span><time datetime="2026-03-18">18.03.2026</time></div>
+          <h3 class="rv-title" data-uk="Плавність тримається" data-en="Stays smooth">Плавність тримається</h3>
+          <blockquote data-uk="Проїхав вже десь 200–250… Плавність стабільно тримається, зірки в цілому чисті, по звуку теж все гуд. З рідкими норм режим це 70–90 км і починає пищати, а з проваркою це просто топ." data-en="I&#x27;ve done about 200–250 now… It stays smooth, the cogs are mostly clean, it sounds fine too. With liquid lubes 70–90 km is normal before they start squeaking, but with hot wax it&#x27;s simply top.">Проїхав вже десь 200–250… Плавність стабільно тримається, зірки в цілому чисті, по звуку теж все гуд. З рідкими норм режим це 70–90 км і починає пищати, а з проваркою це просто топ.</blockquote>
+          <figcaption><b data-uk="С. З." data-en="S. Z.">С. З.</b><span data-uk="змішаний рельєф, Telegram" data-en="mixed terrain, Telegram">змішаний рельєф, Telegram</span><a href="https://www.instagram.com/max.waxpro/reel/DWCYu95DX3q/" target="_blank" rel="noopener" data-uk="Оригінал в Instagram" data-en="Original on Instagram">Оригінал в Instagram</a></figcaption>
+        </figure>
         <figure class="rv" data-tone="yellow">
+          <div class="rv-top"><span class="rv-src" data-uk="Відгук покупця" data-en="Customer review">Відгук покупця</span><time datetime="2026-02-27">27.02.2026</time></div>
+          <h3 class="rv-title" data-uk="Однієї варки вистачить" data-en="One treatment is enough">Однієї варки вистачить</h3>
           <blockquote data-uk="Другий день катаю, не можу пояснити відчуття. Це треба відчути: таке враження, що однієї варки вистачить, поки ланцюг не розтягнеться." data-en="Second day riding, and I can&#x27;t explain the feeling. You have to feel it: it seems one treatment will last until the chain stretches.">Другий день катаю, не можу пояснити відчуття. Це треба відчути: таке враження, що однієї варки вистачить, поки ланцюг не розтягнеться.</blockquote>
           <figcaption><b data-uk="Покупець" data-en="Customer">Покупець</b><span data-uk="після першої проварки, Telegram, переклад з російської" data-en="after the first treatment, Telegram, translated from Russian">після першої проварки, Telegram, переклад з російської</span><a href="https://www.instagram.com/max.waxpro/reel/DVRtjE3DQlE/" target="_blank" rel="noopener" data-uk="Оригінал в Instagram" data-en="Original on Instagram">Оригінал в Instagram</a></figcaption>
+        </figure>
+        <figure class="rv" data-tone="green">
+          <div class="rv-top"><span class="rv-src" data-uk="Відгук покупця" data-en="Customer review">Відгук покупця</span><time datetime="2025-07-30">30.07.2025</time></div>
+          <h3 class="rv-title" data-uk="Однозначно краще" data-en="Clearly better">Однозначно краще</h3>
+          <blockquote data-uk="WaxMax однозначно краще і набагато. Навіть незважаючи на те, що половину проїхав в мокру погоду, відчуття наче і не їздив нікуди після проварки ланцюга." data-en="WaxMax is clearly better, by a lot. Even though half of it was in wet weather, it feels like I haven&#x27;t ridden anywhere since waxing the chain.">WaxMax однозначно краще і набагато. Навіть незважаючи на те, що половину проїхав в мокру погоду, відчуття наче і не їздив нікуди після проварки ланцюга.</blockquote>
+          <figcaption><b data-uk="Р." data-en="R.">Р.</b><span data-uk="перші 100 км, порівняння з Secret Chain Blend, Telegram" data-en="first 100 km, compared with Secret Chain Blend, Telegram">перші 100 км, порівняння з Secret Chain Blend, Telegram</span><a href="https://www.instagram.com/max.waxpro/reel/DMvhhPgtLis/" target="_blank" rel="noopener" data-uk="Оригінал в Instagram" data-en="Original on Instagram">Оригінал в Instagram</a></figcaption>
         </figure>
       </div>
       <div class="rv-videos">
@@ -510,6 +560,44 @@
           <a class="rv-video" href="https://www.instagram.com/max.waxpro/reel/C97Te4SMQ-D/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-uk="928 км на одній проварці" data-en="928 km on one treatment">928 км на одній проварці</span></a>
           <a class="rv-video" href="https://www.instagram.com/max.waxpro/reel/DdOP3-tN8bM/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-uk="1200 км гравію в Норвегії" data-en="1,200 km of gravel in Norway">1200 км гравію в Норвегії</span></a>
         </div>
+      </div>
+      <div class="rv-write">
+        <div class="rv-write-head">
+          <div>
+            <h3 data-uk="Їздите на MAX WAX PRO?" data-en="Riding on MAX WAX PRO?">Їздите на MAX WAX PRO?</h3>
+            <p data-uk="Розкажіть, як поводиться ланцюг. Ми читаємо кожен відгук і публікуємо його на сайті після перевірки." data-en="Tell us how your chain is doing. We read every review and publish it on the site after a check.">Розкажіть, як поводиться ланцюг. Ми читаємо кожен відгук і публікуємо його на сайті після перевірки.</p>
+          </div>
+          <button type="button" class="btn btn-dark" id="rvOpen" aria-expanded="false" aria-controls="reviewForm" data-uk="Залишити відгук" data-en="Write a review">Залишити відгук</button>
+        </div>
+        <form id="reviewForm" class="form-card rv-form" hidden>
+          <fieldset class="rv-rate">
+            <legend data-uk="Ваша оцінка" data-en="Your rating">Ваша оцінка</legend>
+            <div class="rv-stars"><label><input type="radio" name="rating" value="1" required><span class="sr-only" data-uk="1 з 5" data-en="1 of 5">1 з 5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></label><label><input type="radio" name="rating" value="2" required><span class="sr-only" data-uk="2 з 5" data-en="2 of 5">2 з 5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></label><label><input type="radio" name="rating" value="3" required><span class="sr-only" data-uk="3 з 5" data-en="3 of 5">3 з 5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></label><label><input type="radio" name="rating" value="4" required><span class="sr-only" data-uk="4 з 5" data-en="4 of 5">4 з 5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></label><label><input type="radio" name="rating" value="5" required><span class="sr-only" data-uk="5 з 5" data-en="5 of 5">5 з 5</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></label></div>
+          </fieldset>
+          <div class="rv-form-row">
+            <div>
+              <label class="field-label" for="rv-name" data-uk="Ім'я або ініціали" data-en="Name or initials">Ім'я або ініціали</label>
+              <input class="field-input" id="rv-name" name="name" maxlength="60" autocomplete="given-name" required>
+            </div>
+            <div>
+              <label class="field-label" for="rv-city" data-uk="Місто (необов'язково)" data-en="City (optional)">Місто (необов'язково)</label>
+              <input class="field-input" id="rv-city" name="city" maxlength="80" autocomplete="address-level2">
+            </div>
+          </div>
+          <label class="field-label" for="rv-product" data-uk="Яку суміш використовуєте" data-en="Which wax do you use">Яку суміш використовуєте</label>
+          <select class="field-input" id="rv-product" name="product" required>
+            <option value="" disabled selected data-uk="Оберіть суміш" data-en="Choose a wax">Оберіть суміш</option><option value="PRO Blue">PRO Blue</option><option value="PRO Green">PRO Green</option><option value="PRO Yellow">PRO Yellow</option><option value="PRO Red">PRO Red</option><option value="Royal Eggs Black Diamond">Royal Eggs Black Diamond</option><option value="Royal Eggs Ice Diamond">Royal Eggs Ice Diamond</option><option value="Інше" data-uk="Інше" data-en="Other">Інше</option>
+          </select>
+          <label class="field-label" for="rv-text" data-uk="Ваш відгук" data-en="Your review">Ваш відгук</label>
+          <textarea class="field-input" id="rv-text" name="text" rows="5" minlength="20" maxlength="1500" required data-uk-ph="Скільки проїхали, в якій погоді, як ланцюг поводиться" data-en-ph="How far you rode, in what weather, how the chain behaves" placeholder="Скільки проїхали, в якій погоді, як ланцюг поводиться"></textarea>
+          <label class="field-label" for="rv-contact" data-uk="Телефон або email (необов'язково, не публікуємо)" data-en="Phone or email (optional, never published)">Телефон або email (необов'язково, не публікуємо)</label>
+          <input class="field-input" id="rv-contact" name="contact" maxlength="120" autocomplete="email">
+          <label class="rv-consent"><input type="checkbox" name="consent" required> <span data-uk-html="Погоджуюсь, що відгук з моїм ім'ям або ініціалами можуть опублікувати на сайті та в соцмережах MAX WAX PRO. Деталі в &lt;a href=&quot;privacy&quot;&gt;політиці конфіденційності&lt;/a&gt;." data-en-html="I agree that my review with my name or initials may be published on the MAX WAX PRO site and social media. See the &lt;a href=&quot;privacy&quot;&gt;privacy policy&lt;/a&gt;.">Погоджуюсь, що відгук з моїм ім'ям або ініціалами можуть опублікувати на сайті та в соцмережах MAX WAX PRO. Деталі в <a href="privacy">політиці конфіденційності</a>.</span></label>
+          <div class="hp-field" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <p class="rv-form-error" id="rvError" role="alert" hidden></p>
+          <button type="submit" class="btn btn-accent full-btn" data-uk="Надіслати відгук" data-en="Send review">Надіслати відгук</button>
+        </form>
+        <p class="dealer-form-success rv-thanks" id="rvThanks" role="status" hidden data-uk="Дякуємо! Відгук отримали. Після перевірки він з'явиться на сайті." data-en="Thank you! We got your review. It will appear on the site after a check.">Дякуємо! Відгук отримали. Після перевірки він з'явиться на сайті.</p>
       </div>
     </div>
   </section>
@@ -1329,6 +1417,104 @@
   });
 
   // ---------------------------------------------------------------
+  // Відгуки: карусель (стрілки гортають на ширину картки)
+  // ---------------------------------------------------------------
+  (function(){
+    var track = document.getElementById('rvTrack');
+    var prev = document.getElementById('rvPrev'), next = document.getElementById('rvNext');
+    if(!track || !prev || !next){ return; }
+    function step(){
+      var card = track.querySelector('.rv');
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 16;
+      return card ? card.getBoundingClientRect().width + gap : track.clientWidth;
+    }
+    function sync(){
+      var max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+      document.querySelector('.rv-nav').hidden = max <= 0;
+    }
+    prev.addEventListener('click', function(){ track.scrollBy({ left: -step() }); });
+    next.addEventListener('click', function(){ track.scrollBy({ left: step() }); });
+    track.addEventListener('scroll', sync, { passive:true });
+    window.addEventListener('resize', sync);
+    track.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowRight'){ e.preventDefault(); track.scrollBy({ left: step() }); }
+      if(e.key === 'ArrowLeft'){ e.preventDefault(); track.scrollBy({ left: -step() }); }
+    });
+    sync();
+  })();
+
+  // ---------------------------------------------------------------
+  // Відгуки: форма «Залишити відгук» → /api/review → Make
+  // ---------------------------------------------------------------
+  (function(){
+    var openBtn = document.getElementById('rvOpen');
+    var form = document.getElementById('reviewForm');
+    var errEl = document.getElementById('rvError');
+    var thanks = document.getElementById('rvThanks');
+    if(!openBtn || !form){ return; }
+    openBtn.addEventListener('click', function(){
+      var show = form.hidden;
+      form.hidden = !show;
+      openBtn.setAttribute('aria-expanded', String(show));
+      if(show){ var first = form.querySelector('input[name="rating"]'); if(first){ first.focus({ preventScroll:true }); } form.scrollIntoView({ block:'nearest', behavior:'smooth' }); }
+    });
+    var MSG = {
+      bad_rating: ['Поставте оцінку від 1 до 5 зірок.', 'Please choose a rating from 1 to 5 stars.'],
+      text_too_short: ['Напишіть, будь ласка, хоча б кілька речень (від 20 символів).', 'Please write at least a couple of sentences (20+ characters).'],
+      missing_fields: ['Заповніть ім\'я і оберіть суміш.', 'Please fill in your name and choose a wax.'],
+      no_consent: ['Потрібна згода на публікацію.', 'Consent to publish is required.'],
+      too_many_requests: ['Забагато спроб. Спробуйте за кілька хвилин.', 'Too many attempts. Please try again in a few minutes.'],
+      other: ['Не вдалося надіслати. Спробуйте ще раз або напишіть нам у Telegram.', 'Could not send. Please try again or message us on Telegram.']
+    };
+    function showError(code){
+      var m = MSG[code] || MSG.other;
+      errEl.textContent = currentLang() === 'en' ? m[1] : m[0];
+      errEl.hidden = false;
+    }
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      errEl.hidden = true;
+      var rating = form.querySelector('input[name="rating"]:checked');
+      if(!rating){ showError('bad_rating'); return; }
+      var btn = form.querySelector('button[type="submit"]');
+      var label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = currentLang() === 'en' ? 'Sending…' : 'Надсилаємо…';
+      fetch('/api/review', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          rating: Number(rating.value),
+          name: form.name.value,
+          city: form.city.value,
+          product: form.product.value,
+          text: form.text.value,
+          contact: form.contact.value,
+          consent: form.consent.checked,
+          website: form.website ? form.website.value : ''
+        })
+      }).then(function(res){
+        return res.json().catch(function(){ return {}; }).then(function(data){
+          if(!res.ok || !data.ok){ throw new Error(data.error || 'other'); }
+        });
+      }).then(function(){
+        form.reset();
+        form.hidden = true;
+        openBtn.hidden = true;
+        thanks.hidden = false;
+        thanks.textContent = thanks.getAttribute(currentLang() === 'en' ? 'data-en' : 'data-uk');
+      }).catch(function(err){
+        showError(err && err.message);
+      }).then(function(){
+        btn.disabled = false;
+        btn.textContent = label;
+      });
+    });
+  })();
+
+  // ---------------------------------------------------------------
   // «У кошик» на блоці Ice Diamond (товар з каталогу за id)
   // ---------------------------------------------------------------
   document.querySelectorAll('.add-to-cart-btn[data-id]').forEach(function(btn){
@@ -1378,6 +1564,9 @@
     });
     document.querySelectorAll('[data-en-alt]').forEach(function(el){
       el.setAttribute('alt', el.getAttribute(lang === 'en' ? 'data-en-alt' : 'data-uk-alt'));
+    });
+    document.querySelectorAll('[data-en-aria]').forEach(function(el){
+      el.setAttribute('aria-label', el.getAttribute(lang === 'en' ? 'data-en-aria' : 'data-uk-aria'));
     });
     var phAttr = lang === 'en' ? 'data-en-ph' : 'data-uk-ph';
     document.querySelectorAll('[data-en-ph]').forEach(function(el){
