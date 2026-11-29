@@ -8,7 +8,7 @@ var buildReview = require('../lib/review.js').buildReview;
 
 var ALLOWED_HOSTS = ['maxwaxpro.com', 'www.maxwaxpro.com', 'localhost'];
 var RATE_WINDOW_MS = 10 * 60 * 1000;
-var RATE_MAX = 3;
+var RATE_MAX = 5;
 var hits = new Map(); // найпростіший ліміт у пам'яті одного інстансу
 
 function originAllowed(req) {
