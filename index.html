@@ -225,6 +225,23 @@
 .kit-bn{margin-top:20px;font-size:.92rem;max-width:70ch;}
 @media (max-width:760px){ .kit-grid,.kit-extra{grid-template-columns:1fr;gap:14px;} .kit{padding:22px 18px;} }
 
+/* ---------- відгуки ---------- */
+.rv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.rv{margin:0;background:var(--card);border:1px solid var(--light-border);border-top:4px solid var(--c,var(--wall));padding:26px 24px 22px;display:flex;flex-direction:column;gap:18px;}
+.rv[data-tone="blue"]{--c:var(--blue);} .rv[data-tone="green"]{--c:var(--green);} .rv[data-tone="yellow"]{--c:var(--yellow);} .rv[data-tone="red"]{--c:var(--red);}
+.rv blockquote{margin:0;font-size:1rem;line-height:1.65;color:var(--page-ink);position:relative;padding-top:22px;}
+.rv blockquote::before{content:"\201C";position:absolute;top:-14px;left:-2px;font-family:'Unbounded','Inter',sans-serif;font-size:3rem;line-height:1;color:var(--c);}
+.rv figcaption{margin-top:auto;display:flex;flex-direction:column;gap:2px;font-size:.88rem;color:var(--ink-dark-soft);}
+.rv figcaption b{color:var(--page-ink);font-size:.95rem;}
+.rv figcaption a{margin-top:8px;width:max-content;text-decoration:underline;text-underline-offset:3px;color:var(--page-ink);font-size:.84rem;}
+.rv-videos{margin-top:36px;}
+.rv-videos h3{font-size:1.05rem;margin-bottom:14px;}
+.rv-video-list{display:flex;flex-wrap:wrap;gap:8px;}
+.rv-video{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 14px;border:1.5px solid color-mix(in srgb,var(--page-ink) 25%,transparent);border-radius:var(--radius);color:var(--page-ink);font-size:.9rem;font-weight:600;transition:background-color .15s ease,border-color .15s ease;}
+.rv-video:hover{border-color:var(--page-ink);background:color-mix(in srgb,var(--page-ink) 6%,transparent);}
+.rv-video svg{color:var(--red);flex:none;}
+@media (max-width:900px){ .rv-grid{grid-template-columns:1fr;} }
+
 /* ---------- Ice Diamond ---------- */
 .ice-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center;}
 .accent-ice{color:var(--blue);}
@@ -456,7 +473,39 @@
     </div>
   </section>
 
-  <!-- 5. ВІДГУКИ, ТЕСТИ, ВІДЕО: блок з'явиться, коли будуть справжні матеріали від власника. Нічого не вигадувати. -->
+  <!-- 5. ВІДГУКИ: справжні відгуки з Instagram/Telegram, тексти зі скрінів у постах @max.waxpro -->
+  <section id="reviews" class="sec s-ground">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-uk="Що кажуть райдери" data-en="What riders say">Що кажуть райдери</h2>
+        <p data-uk="Відгуки покупців з наших Instagram і Telegram. Оригінали за посиланнями." data-en="Reviews from customers on our Instagram and Telegram. The originals are linked.">Відгуки покупців з наших Instagram і Telegram. Оригінали за посиланнями.</p>
+      </div>
+      <div class="rv-grid">
+        <figure class="rv" data-tone="blue">
+          <blockquote data-uk="Проїхав вже десь 200–250… Плавність стабільно тримається, зірки в цілому чисті, по звуку теж все гуд, пилюки наче теж на ньому не бачив, хоча в мене змішана місцевість катань. В цілому задоволений, часу взагалі небагато займає проварити, плюс гарно пахне… В мене чималий досвід з рідкими типу сквірт, джонс люб, їх норм режим це 70–90 км і починає пищати, а з проваркою це просто топ." data-en="I&#x27;ve done about 200–250 now… It stays smooth, the cogs are mostly clean, it sounds fine too, and I haven&#x27;t really seen dust on it, even though I ride mixed terrain. Overall I&#x27;m happy, waxing takes very little time, and it smells nice… I have plenty of experience with liquid lubes like Squirt and Johns Lube: their normal range is 70–90 km before they start squeaking, but with hot wax it&#x27;s simply top.">Проїхав вже десь 200–250… Плавність стабільно тримається, зірки в цілому чисті, по звуку теж все гуд, пилюки наче теж на ньому не бачив, хоча в мене змішана місцевість катань. В цілому задоволений, часу взагалі небагато займає проварити, плюс гарно пахне… В мене чималий досвід з рідкими типу сквірт, джонс люб, їх норм режим це 70–90 км і починає пищати, а з проваркою це просто топ.</blockquote>
+          <figcaption><b data-uk="Serg Z." data-en="Serg Z.">Serg Z.</b><span data-uk="змішаний рельєф, Telegram" data-en="mixed terrain, Telegram">змішаний рельєф, Telegram</span><a href="https://www.instagram.com/max.waxpro/reel/DWCYu95DX3q/" target="_blank" rel="noopener" data-uk="Оригінал в Instagram" data-en="Original on Instagram">Оригінал в Instagram</a></figcaption>
+        </figure>
+        <figure class="rv" data-tone="green">
+          <blockquote data-uk="Перша 100 км на WaxMax в порівнянні з Secret Chain Blend з добавкою Endurance. WaxMax однозначно краще і набагато. Навіть незважаючи на те, що половину проїхав в мокру погоду, відчуття наче і не їздив нікуди після проварки ланцюга." data-en="The first 100 km on WaxMax compared with Secret Chain Blend with the Endurance additive. WaxMax is clearly better, by a lot. Even though half of it was in wet weather, it feels like I haven&#x27;t ridden anywhere since waxing the chain.">Перша 100 км на WaxMax в порівнянні з Secret Chain Blend з добавкою Endurance. WaxMax однозначно краще і набагато. Навіть незважаючи на те, що половину проїхав в мокру погоду, відчуття наче і не їздив нікуди після проварки ланцюга.</blockquote>
+          <figcaption><b data-uk="Райдер з нашого чату" data-en="A rider from our chat">Райдер з нашого чату</b><span data-uk="порівняння з Secret Chain Blend" data-en="compared with Secret Chain Blend">порівняння з Secret Chain Blend</span><a href="https://www.instagram.com/max.waxpro/reel/DMvhhPgtLis/" target="_blank" rel="noopener" data-uk="Оригінал в Instagram" data-en="Original on Instagram">Оригінал в Instagram</a></figcaption>
+        </figure>
+        <figure class="rv" data-tone="red">
+          <blockquote data-uk="Знайомий з ним з 2018. Катав червоний, після 4 варки по сухому на шосе 1000–1200." data-en="I&#x27;ve known it since 2018. I rode the red one: after 4 treatments, 1000–1200 on dry roads.">Знайомий з ним з 2018. Катав червоний, після 4 варки по сухому на шосе 1000–1200.</blockquote>
+          <figcaption><b data-uk="Іван" data-en="Ivan">Іван</b><span data-uk="шосе, відгук на OLX" data-en="road, OLX review">шосе, відгук на OLX</span><a href="https://www.instagram.com/max.waxpro/reel/DYuIcShtGx5/" target="_blank" rel="noopener" data-uk="Оригінал в Instagram" data-en="Original on Instagram">Оригінал в Instagram</a></figcaption>
+        </figure>
+      </div>
+      <div class="rv-videos">
+        <h3 data-uk="Відеовідгуки" data-en="Video reviews">Відеовідгуки</h3>
+        <div class="rv-video-list">
+          <a class="rv-video" href="https://www.instagram.com/max.waxpro/reel/DeM11sHN9Qc/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-uk="Данило, PRO Yellow, через 2 місяці" data-en="Danylo, PRO Yellow, after 2 months">Данило, PRO Yellow, через 2 місяці</span></a>
+          <a class="rv-video" href="https://www.instagram.com/max.waxpro/reel/Dc5-FkVtETM/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-uk="PRO Yellow: «врятували ще одного вело Bro»" data-en="PRO Yellow: “one more bike bro saved”">PRO Yellow: «врятували ще одного вело Bro»</span></a>
+          <a class="rv-video" href="https://www.instagram.com/max.waxpro/reel/DcqTiTXtMDk/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-uk="Black Diamond: 0–170 км, гравел" data-en="Black Diamond: 0–170 km, gravel">Black Diamond: 0–170 км, гравел</span></a>
+          <a class="rv-video" href="https://www.instagram.com/max.waxpro/reel/C97Te4SMQ-D/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-uk="928 км на одній проварці" data-en="928 km on one treatment">928 км на одній проварці</span></a>
+          <a class="rv-video" href="https://www.instagram.com/max.waxpro/reel/DdOP3-tN8bM/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-uk="1200 км гравію в Норвегії" data-en="1,200 km of gravel in Norway">1200 км гравію в Норвегії</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- 6. ICE DIAMOND -->
   <section id="ice-diamond" class="sec s-ground ice-section">
