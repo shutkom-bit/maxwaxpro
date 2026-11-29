@@ -215,6 +215,8 @@
 .old-price{font-weight:500;font-size:.72em;opacity:.6;margin-right:.2em;text-decoration-thickness:2px;}
 .sale-tag{display:inline-block;font-size:.55em;font-weight:800;letter-spacing:.02em;padding:.25em .5em;border-radius:4px;background:#111;color:#fff;vertical-align:middle;margin-left:.3em;}
 .kit-price{font-weight:800;font-size:1.3rem;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.kit{min-width:0;}
+@media (max-width:760px){ .kit-head{flex-wrap:wrap;row-gap:6px;} .kit-price{white-space:normal;} }
 .kit ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--ink-dark-soft);}
 .kit li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:12px;}
 .kit li::before{content:"";width:6px;height:6px;margin-top:9px;background:var(--wall);}
