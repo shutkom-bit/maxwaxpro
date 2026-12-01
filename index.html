@@ -697,8 +697,10 @@
       <h4 class="co-sec" data-uk="Контакти" data-en="Contact">Контакти</h4>
       <label class="sr-only" for="co-email" data-uk="Email" data-en="Email">Email</label>
       <input class="field-input" id="co-email" maxlength="120" name="email" type="email" autocomplete="email" inputmode="email" data-uk-ph="Email" data-en-ph="Email" placeholder="Email" required>
+      <label class="co-check"><input type="checkbox" name="optEmail"> <span data-uk="Надсилайте мені на email новинки та пропозиції" data-en="Email me news and offers">Надсилайте мені на email новинки та пропозиції</span></label>
       <label class="sr-only" for="co-phone" data-uk="Телефон" data-en="Phone">Телефон</label>
       <input class="field-input" id="co-phone" maxlength="30" name="phone" type="tel" autocomplete="tel" data-uk-ph="Телефон" data-en-ph="Phone" placeholder="Телефон" required>
+      <label class="co-check"><input type="checkbox" name="optPhone"> <span data-uk="Пишіть мені у WhatsApp або Telegram про новинки та пропозиції" data-en="Message me news and offers on WhatsApp or Telegram">Пишіть мені у WhatsApp або Telegram про новинки та пропозиції</span></label>
 
       <h4 class="co-sec" data-uk="Доставка" data-en="Delivery">Доставка</h4>
       <div class="co-select">
@@ -1513,6 +1515,8 @@
       comment: comment || '',
       items: cart.map(function(i){ return { id: i.id, v: i.v }; }),
       currency: cur,
+      optEmail: !!f.optEmail.checked,
+      optPhone: !!f.optPhone.checked,
       website: f.website ? f.website.value : ''
     };
 
