@@ -16,8 +16,8 @@ var CATALOG = [
       {src:"images/pro-red-drops.jpg", alt:"дропси у відкритому пакеті", altEn:"pellets in an open bag"}
     ],
     variants:[
-      {label:"Дропси, 500 г", labelEn:"Pellets, 500 g", short:"500 г", shortEn:"500 g", price:1420, sale:1136},
-      {label:"Дропси, 1 кг", labelEn:"Pellets, 1 kg", short:"1 кг", shortEn:"1 kg", price:2120, sale:1696}
+      {label:"Дропси, 500 г", labelEn:"Pellets, 500 g", short:"500 г", shortEn:"500 g", price:1420, sale:1136, eur:30},
+      {label:"Дропси, 1 кг", labelEn:"Pellets, 1 kg", short:"1 кг", shortEn:"1 kg", price:2120, sale:1696, eur:45}
     ] },
   { cat:"pro", id:"pro-pro-yellow", name:"PRO Yellow", temp:"+18°C … +25°C", scent:"аромат лимона", scentEn:"lemon scent",
     gallery:[
@@ -26,8 +26,8 @@ var CATALOG = [
       {src:"images/pro-yellow-drops.jpg", alt:"дропси у відкритому пакеті", altEn:"pellets in an open bag"}
     ],
     variants:[
-      {label:"Дропси, 500 г", labelEn:"Pellets, 500 g", short:"500 г", shortEn:"500 g", price:1420, sale:1136},
-      {label:"Дропси, 1 кг", labelEn:"Pellets, 1 kg", short:"1 кг", shortEn:"1 kg", price:2120, sale:1696}
+      {label:"Дропси, 500 г", labelEn:"Pellets, 500 g", short:"500 г", shortEn:"500 g", price:1420, sale:1136, eur:30},
+      {label:"Дропси, 1 кг", labelEn:"Pellets, 1 kg", short:"1 кг", shortEn:"1 kg", price:2120, sale:1696, eur:45}
     ] },
   { cat:"pro", id:"pro-pro-green", name:"PRO Green", temp:"+5°C … +18°C", scent:"аромат кави", scentEn:"coffee scent",
     gallery:[
@@ -36,8 +36,8 @@ var CATALOG = [
       {src:"images/pro-green-drops.jpg", alt:"дропси у відкритому пакеті", altEn:"pellets in an open bag"}
     ],
     variants:[
-      {label:"Дропси, 500 г", labelEn:"Pellets, 500 g", short:"500 г", shortEn:"500 g", price:1420, sale:1136},
-      {label:"Дропси, 1 кг", labelEn:"Pellets, 1 kg", short:"1 кг", shortEn:"1 kg", price:2120, sale:1696}
+      {label:"Дропси, 500 г", labelEn:"Pellets, 500 g", short:"500 г", shortEn:"500 g", price:1420, sale:1136, eur:30},
+      {label:"Дропси, 1 кг", labelEn:"Pellets, 1 kg", short:"1 кг", shortEn:"1 kg", price:2120, sale:1696, eur:45}
     ] },
   { cat:"pro", id:"pro-pro-blue", name:"PRO Blue", temp:"−20°C … +5°C", scent:"аромат кокосу", scentEn:"coconut scent",
     gallery:[
@@ -46,8 +46,8 @@ var CATALOG = [
       {src:"images/pro-blue-drops.jpg", alt:"дропси у відкритому пакеті", altEn:"pellets in an open bag"}
     ],
     variants:[
-      {label:"Дропси, 500 г", labelEn:"Pellets, 500 g", short:"500 г", shortEn:"500 g", price:1420, sale:1136},
-      {label:"Дропси, 1 кг", labelEn:"Pellets, 1 kg", short:"1 кг", shortEn:"1 kg", price:2120, sale:1696}
+      {label:"Дропси, 500 г", labelEn:"Pellets, 500 g", short:"500 г", shortEn:"500 g", price:1420, sale:1136, eur:30},
+      {label:"Дропси, 1 кг", labelEn:"Pellets, 1 kg", short:"1 кг", shortEn:"1 kg", price:2120, sale:1696, eur:45}
     ] },
 
   // 2. Wax Warmer (блоки для воскоплавів)
@@ -75,10 +75,10 @@ var CATALOG = [
   // 4. Флагман Black Diamond / Ice Diamond
   { cat:"diamond", id:"diamond-royal-eggs-black-diamond", name:"Royal Eggs Black Diamond",
     temp:"+15°C … +45°C, нагрів 90°C (3 хв)", tempEn:"+15°C … +45°C, heat to 90°C (3 min)", photoKey:"diamond-red",
-    variants:[{label:"Комплект: 500 г + дегризер + 2×20 г + фіксатор", labelEn:"Kit: 500 g + degreaser + 2×20 g + fixative", price:2100}] },
+    variants:[{label:"Комплект: 500 г + дегризер + 2×20 г + фіксатор", labelEn:"Kit: 500 g + degreaser + 2×20 g + fixative", price:2100, eur:45}] },
   { cat:"diamond", id:"diamond-royal-eggs-ice-diamond", name:"Royal Eggs Ice Diamond",
     temp:"−10°C … +15°C, нагрів 90°C (3 хв)", tempEn:"−10°C … +15°C, heat to 90°C (3 min)", photoKey:"blue",
-    variants:[{label:"Комплект: 500 г (сині кульки) + дегризер + 2×20 г + фіксатор", labelEn:"Kit: 500 g (blue balls) + degreaser + 2×20 g + fixative", price:2100}] },
+    variants:[{label:"Комплект: 500 г (сині кульки) + дегризер + 2×20 г + фіксатор", labelEn:"Kit: 500 g (blue balls) + degreaser + 2×20 g + fixative", price:2100, eur:45}] },
 
   // 5. Дегризери
   { cat:"degreaser", id:"degreaser-degreaser-solid-red", name:"Degreaser Solid Red", temp:"Для нових ланцюгів, літо", tempEn:"For new chains, summer", photoKey:null,
@@ -101,7 +101,13 @@ var CATALOG = [
 var SALE = { active: true, until: "2026-11-30T21:59:59Z", label: "Black Friday −20%" }; // 30.11 23:59 за Києвом
 function saleOn(now){ return SALE.active && (now === undefined ? Date.now() : now) < Date.parse(SALE.until); }
 function currentPrice(variant, now){ return (variant.sale && saleOn(now)) ? variant.sale : variant.price; }
-CATALOG.SALE = SALE; CATALOG.saleOn = saleOn; CATALOG.currentPrice = currentPrice;
+// Ціни в євро (variant.eur) для відвідувачів не з України. Задає власник, без курсу;
+// доставка за кордон рахується окремо. Акція на євро-ціни не діє.
+function priceFor(variant, currency, now){
+  if(currency === 'EUR'){ return typeof variant.eur === 'number' ? variant.eur : null; }
+  return currentPrice(variant, now);
+}
+CATALOG.SALE = SALE; CATALOG.saleOn = saleOn; CATALOG.currentPrice = currentPrice; CATALOG.priceFor = priceFor;
 if (typeof module !== 'undefined' && module.exports) { module.exports = CATALOG; }
 else { root.MWP_CATALOG = CATALOG; }
 })(this);

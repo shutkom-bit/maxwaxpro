@@ -156,6 +156,12 @@ nav.links a:hover{color:var(--ink);border-color:var(--yellow);}
 .cart-item .rm:hover{color:var(--ink);background:var(--surface-2);}
 .cart-total-row{display:flex;justify-content:space-between;font-weight:800;padding:16px 0;border-top:1px solid var(--border);margin-top:10px;}
 .cart-empty{color:var(--ink-soft);font-size:.86rem;}
+.cart-ship-note{color:var(--ink-soft);font-size:.82rem;line-height:1.45;margin:0 0 14px;}
+.cart-ship-note a{text-decoration:underline;text-underline-offset:3px;}
+.cur-switch{display:flex;align-items:center;gap:4px;margin:0 0 14px;font-size:.8rem;color:var(--ink-soft);}
+.cur-switch>span{margin-right:6px;}
+.cur-btn{border:1px solid var(--border);background:transparent;color:var(--ink-soft);font-weight:700;font-size:.85rem;min-width:40px;min-height:34px;cursor:pointer;}
+.cur-btn.active{background:var(--ink);color:var(--wall-deep);border-color:var(--ink);}
 
 /* ---------- форма замовлення ---------- */
 .modal-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);max-width:420px;width:calc(100% - 32px);margin:8vh auto;padding:26px;}
@@ -268,6 +274,12 @@ input,textarea,select{caret-color:var(--yellow);}
 .faq details[open] summary .plus{transform:rotate(45deg);background:var(--yellow);border-color:var(--yellow);}
 .faq details p{padding:0 48px 24px 4px;font-size:.98rem;max-width:68ch;}
 .faq details p a{text-decoration:underline;text-underline-offset:3px;}
+.faq .faq-body{padding:0 48px 24px 4px;font-size:.98rem;max-width:68ch;}
+.faq .faq-body p{padding:0 0 14px;}
+.ship-times{list-style:none;margin:0;padding:0;max-width:420px;border-top:1px solid var(--light-border);}
+.ship-times li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--light-border);font-variant-numeric:tabular-nums;}
+.ship-times li span:last-child{color:var(--ink-dark-soft, inherit);white-space:nowrap;}
+@media (max-width:600px){ .faq .faq-body{padding-right:4px;} }
 
 /* картки товарів для майбутніх лінійок (каталог під панно) */
 .p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;}

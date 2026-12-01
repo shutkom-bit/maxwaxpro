@@ -119,4 +119,13 @@
   var savedLang;
   try{ savedLang = localStorage.getItem(LANG_KEY); }catch(e){}
   applyLang(savedLang === 'en' ? 'en' : 'uk');
+
+  // /faq#shipping: відкриваємо потрібне питання й прокручуємо до нього
+  function openHashDetails(){
+    var id = location.hash.slice(1);
+    var el = id && /^[a-z0-9-]+$/i.test(id) ? document.getElementById(id) : null;
+    if(el && el.tagName === 'DETAILS'){ el.open = true; el.scrollIntoView({ block: 'start' }); }
+  }
+  openHashDetails();
+  window.addEventListener('hashchange', openHashDetails);
 })();

@@ -616,7 +616,7 @@
           <li data-uk="Проварка 3 хвилини за температури 95°C, просто й швидко" data-en="A quick, simple 3-minute treatment at 95°C">Проварка 3 хвилини за температури 95°C, просто й швидко</li>
         </ul>
         <div class="ice-price-row">
-          <span class="ice-price">2 100 <span data-uk="грн" data-en="UAH">грн</span></span>
+          <span class="ice-price" data-ice-price>2 100 грн</span>
           <button class="btn btn-ice add-to-cart-btn" type="button" data-id="diamond-royal-eggs-ice-diamond" data-v="0" data-uk="У кошик" data-en="Add to cart">У кошик</button>
         </div>
         <p class="ice-note" data-uk="У комплекті: 500 г воску (24 порційні сфери), 2 бонусні сфери по 20 г, 2 шайби-дегризери, доступ до відеоінструкцій. Зроблено в Україні." data-en="Included: 500 g of wax (24 portioned spheres), 2 bonus 20 g spheres, 2 degreaser discs, access to video instructions. Made in Ukraine.">У комплекті: 500 г воску (24 порційні сфери), 2 бонусні сфери по 20 г, 2 шайби-дегризери, доступ до відеоінструкцій. Зроблено в Україні.</p>
@@ -676,6 +676,12 @@
   <div class="cart-total-row">
     <span data-uk="Разом" data-en="Total">Разом</span>
     <span id="cartTotal">0 грн</span>
+  </div>
+  <p class="cart-ship-note" id="cartShipNote" hidden data-uk-html="Ціни без доставки. За кордон відправляємо Новою поштою, вартість доставки повідомимо під час підтвердження замовлення. &lt;a href=&quot;/faq#shipping&quot;&gt;Терміни доставки&lt;/a&gt;" data-en-html="Prices exclude shipping. We ship abroad with Nova Post and confirm the delivery cost when we confirm your order. &lt;a href=&quot;/faq#shipping&quot;&gt;Delivery times&lt;/a&gt;">Ціни без доставки. За кордон відправляємо Новою поштою, вартість доставки повідомимо під час підтвердження замовлення. <a href="/faq#shipping">Терміни доставки</a></p>
+  <div class="cur-switch" role="group" aria-label="Валюта / Currency">
+    <span data-uk="Валюта" data-en="Currency">Валюта</span>
+    <button class="cur-btn" type="button" data-cur="UAH" aria-pressed="true">₴</button>
+    <button class="cur-btn" type="button" data-cur="EUR" aria-pressed="false">€</button>
   </div>
   <button class="btn btn-accent full-btn" id="checkoutBtn" type="button" data-uk="Оформити замовлення" data-en="Checkout">Оформити замовлення</button>
 </aside>
@@ -772,10 +778,20 @@
   function currentLang(){
     return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'uk';
   }
-  function priceUnit(){ return currentLang() === 'en' ? 'UAH' : 'грн'; }
-  function fmtPrice(n){ return n.toLocaleString('uk-UA') + ' ' + priceUnit(); }
+  // Валюта: відвідувачі не з України бачать ціни в євро (variant.eur у catalog.js).
+  // Країну визначає /api/geo за IP; вибір у кошику (₴ / €) запам'ятовується.
+  var CURRENCY_KEY = 'mwp-currency', GEO_KEY = 'mwp-geo-country';
+  var CURRENCY = 'UAH';
+  function hasEur(v){ return typeof v.eur === 'number'; }
+  function useEur(v){ return CURRENCY === 'EUR' && hasEur(v); }
+  function fmtPrice(n, cur){
+    var en = currentLang() === 'en';
+    if((cur || 'UAH') === 'EUR'){ return en ? '€' + n : n + ' €'; }
+    return n.toLocaleString('uk-UA') + ' ' + (en ? 'UAH' : 'грн');
+  }
   // Ціна варіанта: під час акції стара закреслена, поруч нова і мітка Black Friday
   function priceMarkup(v){
+    if(useEur(v)){ return fmtPrice(v.eur, 'EUR'); }
     if(!v.oldPrice){ return fmtPrice(v.price); }
     return '<s class="old-price" aria-label="' + (currentLang() === 'en' ? 'was ' : 'було ') + fmtPrice(v.oldPrice) + '">' + fmtPrice(v.oldPrice) + '</s> ' +
       fmtPrice(v.price) + ' <span class="sale-tag">Black Friday −' + Math.round((1 - v.price / v.oldPrice) * 100) + '%</span>';
@@ -1137,7 +1153,7 @@
     var pct = Math.round((1 - v0.price / v0.oldPrice) * 100);
     var until = new Date(CATALOG.SALE.until).toLocaleDateString(en ? 'en-GB' : 'uk-UA', {day:'numeric', month:'long', timeZone:'Europe/Kyiv'});
     var msg = en
-      ? '<b>Black Friday −' + pct + '%</b> on the whole PRO line until ' + until + ' · 500 g for ' + fmtPrice(v0.price) + ' · 1 kg for ' + fmtPrice(v1.price) + ' · pick your wax →'
+      ? '<b>Black Friday −' + pct + '%</b> on the whole PRO line until ' + until + ' · 500 g for ' + fmtPrice(v0.price, 'UAH') + ' · 1 kg for ' + fmtPrice(v1.price, 'UAH') + ' · pick your wax →'
       : '<b>Black Friday −' + pct + '%</b> на всю лінійку PRO до ' + until + ' · 500 г за ' + fmtPrice(v0.price) + ' · 1 кг за ' + fmtPrice(v1.price) + ' · обрати віск →';
     var one = '<span class="sale-item">' + msg + '</span>';
     bar.querySelector('.sale-track').innerHTML = one + one + one + one + one + one;
@@ -1147,6 +1163,9 @@
   }
 
   function renderKitPrices(){
+    var iceEl = document.querySelector('[data-ice-price]');
+    var iceP = findProductByUid('diamond-royal-eggs-ice-diamond');
+    if(iceEl && iceP){ iceEl.innerHTML = priceMarkup(iceP.variants[0]); }
     var ref = PANELS[0];
     if(!ref){ return; }
     document.querySelectorAll('[data-kit-price]').forEach(function(el){
@@ -1176,8 +1195,13 @@
     var label = (lang === 'en' && pv.variant.labelEn) ? pv.variant.labelEn : pv.variant.label;
     return pv.product.name + ', ' + label;
   }
-  function itemPrice(item){ return cartVariant(item).variant.price; }
-  function cartTotal(){ return cart.reduce(function(s,i){ return s + itemPrice(i); }, 0); }
+  // Кошик у євро лише тоді, коли в усіх товарів є ціна в євро
+  function cartCurrency(){
+    if(CURRENCY !== 'EUR'){ return 'UAH'; }
+    return cart.every(function(i){ return hasEur(cartVariant(i).variant); }) ? 'EUR' : 'UAH';
+  }
+  function itemPrice(item, cur){ var v = cartVariant(item).variant; return (cur || cartCurrency()) === 'EUR' ? v.eur : v.price; }
+  function cartTotal(cur){ cur = cur || cartCurrency(); return cart.reduce(function(s,i){ return s + itemPrice(i, cur); }, 0); }
   function saveCart(cart){
     try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch(e){}
   }
@@ -1210,16 +1234,30 @@
         (lang === 'en' ? 'Your cart is empty. Add products from the catalogue.' : 'Кошик порожній. Додайте товари з каталогу.') +
         '</p>';
     } else {
+      var cur = cartCurrency();
       cartItemsEl.innerHTML = cart.map(function(item, i){
         var name = itemName(item, lang);
         return '<div class="cart-item"><span>' + escapeHtml(name) + '</span>' +
-          '<span>' + fmtPrice(itemPrice(item)) + ' <button class="rm" type="button" data-i="' + i + '" aria-label="' + (lang === 'en' ? 'Remove ' : 'Видалити ') + escapeHtml(name) + '">✕</button></span></div>';
+          '<span>' + fmtPrice(itemPrice(item, cur), cur) + ' <button class="rm" type="button" data-i="' + i + '" aria-label="' + (lang === 'en' ? 'Remove ' : 'Видалити ') + escapeHtml(name) + '">✕</button></span></div>';
       }).join('');
       cartItemsEl.querySelectorAll('.rm').forEach(function(btn){
         btn.addEventListener('click', function(){ removeFromCart(Number(btn.getAttribute('data-i'))); });
       });
     }
-    cartTotalEl.textContent = fmtPrice(cartTotal());
+    cartTotalEl.textContent = fmtPrice(cartTotal(), cartCurrency());
+    var abroad = cartCurrency() === 'EUR';
+    document.getElementById('cartShipNote').hidden = !abroad;
+    document.querySelectorAll('.cur-btn').forEach(function(b){
+      var on = b.getAttribute('data-cur') === CURRENCY;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var cityEl = document.getElementById('co-city');
+    if(cityEl){
+      cityEl.setAttribute('placeholder', abroad
+        ? (lang === 'en' ? 'Country, city, Nova Post branch or address' : 'Країна, місто, відділення Нової пошти або адреса')
+        : (lang === 'en' ? 'City / Nova Poshta' : 'Місто / Нова Пошта'));
+    }
     cartCountEl.textContent = cart.length;
     document.getElementById('checkoutBtn').disabled = cart.length === 0;
   }
@@ -1314,8 +1352,10 @@
     e.preventDefault();
     var f = e.target;
     var name = f.name.value, phone = f.phone.value, email = f.email.value, city = f.city.value, comment = f.comment.value;
-    var total = cartTotal();
-    var orderLines = cart.map(function(i){ return '- ' + itemName(i, 'uk') + ': ' + itemPrice(i) + ' грн'; });
+    var cur = cartCurrency();
+    var unit = cur === 'EUR' ? ' €' : ' грн';
+    var total = cartTotal(cur);
+    var orderLines = cart.map(function(i){ return '- ' + itemName(i, 'uk') + ': ' + itemPrice(i, cur) + unit; });
 
     var submitBtn = f.querySelector('button[type="submit"]');
     var submitLabel = submitBtn.textContent;
@@ -1330,6 +1370,7 @@
       city: city || '',
       comment: comment || '',
       items: cart.map(function(i){ return { id: i.id, v: i.v }; }),
+      currency: cur,
       website: f.website ? f.website.value : ''
     };
 
@@ -1359,7 +1400,7 @@
           'Email: ' + (email || '-') + '\n' +
           'Місто/Нова Пошта: ' + (city || '-') + '\n\n' +
           'Товари:\n' + itemsText + '\n\n' +
-          'Разом: ' + total + ' грн\n\n' +
+          'Разом: ' + total + unit + (cur === 'EUR' ? ' (без доставки)' : '') + '\n\n' +
           'Коментар: ' + (comment || '-');
         window.location.href = 'mailto:maxwaxpro2@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
         finishOrder();
@@ -1581,7 +1622,11 @@
     });
 
     var noteEl = document.getElementById('checkoutNote');
-    if(noteEl){
+    if(noteEl && cartCurrency() === 'EUR'){
+      noteEl.innerHTML = lang === 'en'
+        ? 'Your order goes straight to us from the site. We will contact you to confirm the delivery cost and how to pay.'
+        : 'Замовлення надійде нам напряму із сайту. Ми звʼяжемось, щоб підтвердити вартість доставки й спосіб оплати.';
+    } else if(noteEl){
       noteEl.innerHTML = lang === 'en'
         ? 'Your order goes straight to us from the site. Nothing else to send. Or pay directly using our <a href="requisites.html">bank transfer details</a>.'
         : 'Замовлення надійде нам напряму із сайту, нічого додатково відправляти не потрібно. Або оплатіть одразу за <a href="requisites.html">реквізитами</a>.';
@@ -1604,6 +1649,36 @@
   var savedLang;
   try{ savedLang = localStorage.getItem(LANG_KEY); }catch(e){}
   applyLang(savedLang === 'en' ? 'en' : 'uk');
+
+  function setCurrency(cur){
+    cur = cur === 'EUR' ? 'EUR' : 'UAH';
+    if(cur === CURRENCY){ return; }
+    CURRENCY = cur;
+    applyLang(currentLang());
+  }
+  document.querySelectorAll('.cur-btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      var cur = b.getAttribute('data-cur');
+      try{ localStorage.setItem(CURRENCY_KEY, cur); }catch(e){}
+      setCurrency(cur);
+    });
+  });
+  var savedCur, geo;
+  try{ savedCur = localStorage.getItem(CURRENCY_KEY); geo = sessionStorage.getItem(GEO_KEY); }catch(e){}
+  if(savedCur === 'EUR' || savedCur === 'UAH'){ setCurrency(savedCur); }
+  else if(geo){ setCurrency(geo !== 'UA' ? 'EUR' : 'UAH'); }
+  else {
+    // на preview можна перевірити іншу країну: ?country=PL
+    var testCountry = (location.search.match(/[?&]country=([A-Za-z]{2})/) || [])[1];
+    fetch('/api/geo' + (testCountry ? '?country=' + testCountry : ''), { headers:{ 'Accept':'application/json' } })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if(!d || !d.ok){ return; }
+        try{ sessionStorage.setItem(GEO_KEY, d.country); }catch(e){}
+        setCurrency(d.country !== 'UA' ? 'EUR' : 'UAH');
+      })
+      .catch(function(){});
+  }
 })();
 </script>
 
