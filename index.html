@@ -677,7 +677,7 @@
     <span data-uk="Разом" data-en="Total">Разом</span>
     <span id="cartTotal">0 грн</span>
   </div>
-  <p class="cart-ship-note" id="cartShipNote" hidden data-uk-html="Ціни без доставки. За кордон відправляємо Новою поштою, вартість доставки повідомимо під час підтвердження замовлення. &lt;a href=&quot;/faq#shipping&quot;&gt;Терміни доставки&lt;/a&gt;" data-en-html="Prices exclude shipping. We ship abroad with Nova Post and confirm the delivery cost when we confirm your order. &lt;a href=&quot;/faq#shipping&quot;&gt;Delivery times&lt;/a&gt;">Ціни без доставки. За кордон відправляємо Новою поштою, вартість доставки повідомимо під час підтвердження замовлення. <a href="/faq#shipping">Терміни доставки</a></p>
+  <p class="cart-ship-note" id="cartShipNote" hidden data-uk-html="Ціни без доставки. Перед оплатою менеджер напише вам у WhatsApp, розрахує доставку Новою поштою й виставить рахунок (100% передоплата). &lt;a href=&quot;/shipping&quot;&gt;Умови міжнародної доставки&lt;/a&gt;" data-en-html="Prices exclude delivery. Before payment a manager will message you on WhatsApp, calculate Nova Post delivery and send an invoice (100% prepayment). &lt;a href=&quot;/shipping&quot;&gt;International shipping terms&lt;/a&gt;">Ціни без доставки. Перед оплатою менеджер напише вам у WhatsApp, розрахує доставку Новою поштою й виставить рахунок (100% передоплата). <a href="/shipping">Умови міжнародної доставки</a></p>
   <div class="cur-switch" role="group" aria-label="Валюта / Currency">
     <span data-uk="Валюта" data-en="Currency">Валюта</span>
     <button class="cur-btn" type="button" data-cur="UAH" aria-pressed="true">₴</button>
@@ -753,6 +753,7 @@
           <h4 data-uk="Правова інформація" data-en="Legal">Правова інформація</h4>
           <div><a href="privacy.html" data-uk="Політика конфіденційності" data-en="Privacy policy">Політика конфіденційності</a></div>
           <div><a href="requisites.html" data-uk="Реквізити для оплати" data-en="Payment details">Реквізити для оплати</a></div>
+          <div><a href="/shipping" data-uk="Міжнародна доставка" data-en="International shipping">Міжнародна доставка</a></div>
         </div>
       </div>
     </div>
@@ -1252,6 +1253,12 @@
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    var phoneEl = document.getElementById('co-phone');
+    if(phoneEl){
+      phoneEl.setAttribute('placeholder', abroad
+        ? (lang === 'en' ? 'WhatsApp number with country code' : 'Номер WhatsApp з кодом країни')
+        : (lang === 'en' ? 'Phone' : 'Телефон'));
+    }
     var cityEl = document.getElementById('co-city');
     if(cityEl){
       cityEl.setAttribute('placeholder', abroad
@@ -1624,8 +1631,8 @@
     var noteEl = document.getElementById('checkoutNote');
     if(noteEl && cartCurrency() === 'EUR'){
       noteEl.innerHTML = lang === 'en'
-        ? 'Your order goes straight to us from the site. We will contact you to confirm the delivery cost and how to pay.'
-        : 'Замовлення надійде нам напряму із сайту. Ми звʼяжемось, щоб підтвердити вартість доставки й спосіб оплати.';
+        ? 'A manager will message you on WhatsApp, check your shipping details, calculate delivery and send an invoice. We ship after 100% prepayment. <a href="/shipping">International shipping terms</a>.'
+        : 'Менеджер напише вам у WhatsApp, перевірить дані для накладної, розрахує доставку й виставить рахунок. Відправляємо після 100% передоплати. <a href="/shipping">Умови міжнародної доставки</a>.';
     } else if(noteEl){
       noteEl.innerHTML = lang === 'en'
         ? 'Your order goes straight to us from the site. Nothing else to send. Or pay directly using our <a href="requisites.html">bank transfer details</a>.'

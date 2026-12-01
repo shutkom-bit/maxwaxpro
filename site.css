@@ -364,3 +364,7 @@ html[data-theme="dark"]{
 html[data-theme-eff="dark"]{color-scheme:dark;}
 html[data-theme-eff="dark"] .dealer-form-success{color:#a6e3b9;}
 .s-ground p a{text-decoration:underline;text-underline-offset:3px;}
+
+/* Блоки тільки для однієї мови (сторінка доставки) */
+html[data-lang="en"] .only-uk, html:not([data-lang="en"]) .only-en{display:none;}
+.legal .ship-times{margin:0 0 18px;padding:0;}
