@@ -267,7 +267,7 @@ input,textarea,select{caret-color:var(--yellow);}
 
 /* питання */
 .faq{max-width:780px;border-top:1px solid var(--light-border);}
-.faq details{border-bottom:1px solid var(--light-border);scroll-margin-top:110px;}
+.faq details{border-bottom:1px solid var(--light-border);scroll-margin-top:150px;}
 .faq summary{list-style:none;cursor:pointer;padding:22px 4px;display:flex;justify-content:space-between;align-items:center;gap:20px;font-weight:700;font-size:1.05rem;color:var(--page-ink);}
 .faq summary::-webkit-details-marker{display:none;}
 .faq summary .plus{flex:none;width:28px;height:28px;display:grid;place-items:center;border:1.5px solid var(--page-ink);font-family:'JetBrains Mono',monospace;font-weight:700;transition:transform .2s var(--ease-out),background-color .2s ease;}
