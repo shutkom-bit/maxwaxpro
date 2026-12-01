@@ -389,3 +389,6 @@ select.field-input{appearance:auto;cursor:pointer;}
 .policies-body h2{font-size:1.05rem;margin:22px 0 10px;}
 .policies-body .req-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);}
 @media (max-width:420px){ .co-row{grid-template-columns:1fr;gap:0;} }
+
+.co-check{display:flex;align-items:flex-start;gap:10px;font-size:.84rem;color:var(--ink-soft);margin:-2px 0 12px;cursor:pointer;line-height:1.35;}
+.co-check input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--yellow);}
