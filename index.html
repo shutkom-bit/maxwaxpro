@@ -693,20 +693,48 @@
       <h3 id="checkoutTitle" data-uk="Оформлення замовлення" data-en="Checkout">Оформлення замовлення</h3>
       <button class="cart-close" id="checkoutClose" type="button" aria-label="Закрити / Close">✕</button>
     </div>
-    <form id="checkoutForm">
-      <label class="sr-only" for="co-name" data-uk="Ім'я та прізвище" data-en="Full name">Ім'я та прізвище</label>
-      <input class="field-input" id="co-name" maxlength="100" name="name" autocomplete="name" data-uk-ph="Ім'я та прізвище" data-en-ph="Full name" placeholder="Ім'я та прізвище" required>
+    <form id="checkoutForm" novalidate>
+      <h4 class="co-sec" data-uk="Контакти" data-en="Contact">Контакти</h4>
+      <label class="sr-only" for="co-email" data-uk="Email" data-en="Email">Email</label>
+      <input class="field-input" id="co-email" maxlength="120" name="email" type="email" autocomplete="email" inputmode="email" data-uk-ph="Email" data-en-ph="Email" placeholder="Email" required>
       <label class="sr-only" for="co-phone" data-uk="Телефон" data-en="Phone">Телефон</label>
-      <input class="field-input" id="co-phone" maxlength="30" pattern="[+0-9 \(\)\-.]{9,30}" name="phone" type="tel" autocomplete="tel" data-uk-ph="Телефон" data-en-ph="Phone" placeholder="Телефон" required>
-      <label class="sr-only" for="co-email" data-uk="Email (необовʼязково)" data-en="Email (optional)">Email (необовʼязково)</label>
-      <input class="field-input" id="co-email" maxlength="120" name="email" type="email" autocomplete="email" data-uk-ph="Email (необовʼязково)" data-en-ph="Email (optional)" placeholder="Email (необовʼязково)">
-      <label class="sr-only" for="co-city" data-uk="Місто / Нова Пошта" data-en="City / Nova Poshta">Місто / Нова Пошта</label>
-      <input class="field-input" id="co-city" maxlength="160" name="city" autocomplete="address-level2" data-uk-ph="Місто / Нова Пошта" data-en-ph="City / Nova Poshta" placeholder="Місто / Нова Пошта">
+      <input class="field-input" id="co-phone" maxlength="30" name="phone" type="tel" autocomplete="tel" data-uk-ph="Телефон" data-en-ph="Phone" placeholder="Телефон" required>
+
+      <h4 class="co-sec" data-uk="Доставка" data-en="Delivery">Доставка</h4>
+      <div class="co-select">
+        <label for="co-country" data-uk="Країна" data-en="Country">Країна</label>
+        <select class="field-input" id="co-country" name="country" autocomplete="country" required></select>
+      </div>
+      <div class="co-row">
+        <div><label class="sr-only" for="co-first" data-uk="Імʼя" data-en="First name">Імʼя</label>
+        <input class="field-input" id="co-first" maxlength="60" name="firstName" autocomplete="given-name" data-uk-ph="Імʼя" data-en-ph="First name" placeholder="Імʼя" required></div>
+        <div><label class="sr-only" for="co-last" data-uk="Прізвище" data-en="Last name">Прізвище</label>
+        <input class="field-input" id="co-last" maxlength="60" name="lastName" autocomplete="family-name" data-uk-ph="Прізвище" data-en-ph="Last name" placeholder="Прізвище" required></div>
+      </div>
+      <p class="co-hint" id="coLatinHint" hidden data-uk="Для міжнародної накладної заповніть латиницею, як у закордонному паспорті." data-en="Please use Latin letters, as in your passport.">Для міжнародної накладної заповніть латиницею, як у закордонному паспорті.</p>
+
+      <div class="co-abroad" hidden>
+        <div class="co-radio" role="radiogroup" aria-label="Спосіб доставки / Delivery method">
+          <label><input type="radio" name="delivery" value="branch" checked> <span data-uk="Відділення або поштомат Nova Post" data-en="Nova Post branch or parcel locker">Відділення або поштомат Nova Post</span></label>
+          <label><input type="radio" name="delivery" value="courier"> <span data-uk="Курʼєром на адресу" data-en="Courier to your address">Курʼєром на адресу</span></label>
+        </div>
+      </div>
+      <label class="sr-only" for="co-address" data-uk="Адреса" data-en="Address">Адреса</label>
+      <input class="field-input" id="co-address" maxlength="160" name="address" autocomplete="street-address" placeholder="Адреса" required>
+      <div class="co-row">
+        <div><label class="sr-only" for="co-city" data-uk="Місто" data-en="City">Місто</label>
+        <input class="field-input" id="co-city" maxlength="80" name="city" autocomplete="address-level2" data-uk-ph="Місто" data-en-ph="City" placeholder="Місто" required></div>
+        <div class="co-postcode"><label class="sr-only" for="co-postcode" data-uk="Поштовий індекс" data-en="Postcode">Поштовий індекс</label>
+        <input class="field-input" id="co-postcode" maxlength="20" name="postcode" autocomplete="postal-code" data-uk-ph="Поштовий індекс" data-en-ph="Postcode" placeholder="Поштовий індекс"></div>
+      </div>
+
       <label class="sr-only" for="co-comment" data-uk="Коментар до замовлення" data-en="Order comment">Коментар до замовлення</label>
 <div class="hp-field" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
-      <textarea class="field-input" id="co-comment" maxlength="1000" name="comment" data-uk-ph="Коментар до замовлення" data-en-ph="Order comment" placeholder="Коментар до замовлення" rows="2"></textarea>
+      <textarea class="field-input" id="co-comment" maxlength="1000" name="comment" data-uk-ph="Коментар до замовлення (необовʼязково)" data-en-ph="Order comment (optional)" placeholder="Коментар до замовлення (необовʼязково)" rows="2"></textarea>
+      <p class="co-error" id="coError" role="alert" hidden></p>
       <button type="submit" class="btn btn-accent full-btn" data-uk="Підтвердити замовлення →" data-en="Confirm order →">Підтвердити замовлення →</button>
       <p class="checkout-note" id="checkoutNote">Замовлення надійде нам напряму із сайту, нічого додатково відправляти не потрібно. Або оплатіть одразу за <a href="requisites.html">реквізитами</a>.</p>
+      <p class="checkout-note"><button type="button" class="link-btn" id="policiesBtn" data-uk="Умови та політики" data-en="Terms and policies">Умови та політики</button></p>
     </form>
 
     <div class="checkout-success" id="checkoutSuccess" style="display:none;">
@@ -715,6 +743,23 @@
       <p data-uk="Ми отримали ваше замовлення й незабаром зв'яжемось для підтвердження." data-en="We've received your order and will be in touch shortly to confirm it.">Ми отримали ваше замовлення й незабаром зв'яжемось для підтвердження.</p>
       <button class="btn btn-outline-dark full-btn" id="checkoutSuccessClose" type="button" data-uk="Закрити" data-en="Close">Закрити</button>
     </div>
+  </div>
+</div>
+
+<!-- УМОВИ ТА ПОЛІТИКИ (вміст підтягується з відповідних сторінок) -->
+<div class="modal-overlay policies-overlay" id="policiesOverlay">
+  <div class="modal-card policies-card" role="dialog" aria-modal="true" aria-labelledby="policiesTitle">
+    <div class="modal-head">
+      <h3 id="policiesTitle" data-uk="Умови та політики" data-en="Terms and policies">Умови та політики</h3>
+      <button class="cart-close" id="policiesClose" type="button" aria-label="Закрити / Close">✕</button>
+    </div>
+    <label class="sr-only" for="policiesSelect" data-uk="Розділ" data-en="Section">Розділ</label>
+    <select class="field-input" id="policiesSelect">
+      <option value="shipping" data-uk="Доставка, оплата та повернення" data-en="Shipping, payment and returns">Доставка, оплата та повернення</option>
+      <option value="privacy" data-uk="Політика конфіденційності" data-en="Privacy policy">Політика конфіденційності</option>
+      <option value="requisites" data-uk="Контакти та реквізити" data-en="Contacts and payment details">Контакти та реквізити</option>
+    </select>
+    <div class="policies-body prose legal" id="policiesBody" tabindex="0"></div>
   </div>
 </div>
 
@@ -1253,18 +1298,7 @@
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    var phoneEl = document.getElementById('co-phone');
-    if(phoneEl){
-      phoneEl.setAttribute('placeholder', abroad
-        ? (lang === 'en' ? 'WhatsApp number with country code' : 'Номер WhatsApp з кодом країни')
-        : (lang === 'en' ? 'Phone' : 'Телефон'));
-    }
-    var cityEl = document.getElementById('co-city');
-    if(cityEl){
-      cityEl.setAttribute('placeholder', abroad
-        ? (lang === 'en' ? 'Country, city, Nova Post branch or address' : 'Країна, місто, відділення Нової пошти або адреса')
-        : (lang === 'en' ? 'City / Nova Poshta' : 'Місто / Нова Пошта'));
-    }
+    updateCheckoutFields();
     cartCountEl.textContent = cart.length;
     document.getElementById('checkoutBtn').disabled = cart.length === 0;
   }
@@ -1335,7 +1369,9 @@
     resetCheckoutModal();
     checkoutOverlay.classList.add('open');
     lockBodyScroll();
-    document.getElementById('co-name').focus();
+    if(!coCountryTouched){ coCountryEl.value = CURRENCY === 'EUR' ? (guessCountry() || (coCountryEl.value !== 'UA' ? coCountryEl.value : 'PL')) : 'UA'; }
+    updateCheckoutFields();
+    document.getElementById('co-email').focus();
   });
   document.getElementById('checkoutClose').addEventListener('click', closeCheckout);
   document.getElementById('checkoutSuccessClose').addEventListener('click', closeCheckout);
@@ -1355,10 +1391,101 @@
     });
   }
 
+  // Країни для доставки (назви бере браузер мовою сайту). Без рф і рб.
+  var CO_COUNTRIES = ['UA','PL','DE','CZ','SK','HU','RO','MD','LT','LV','EE','AT','IT','FR','ES','PT','NL','BE','LU','DK','SE','FI','NO','IE','GB','CH','BG','HR','SI','GR','CY','MT','IS','US','CA','IL','GE','AU','NZ','JP','KR'];
+  var coCountryEl = document.getElementById('co-country');
+  var coCountryTouched = false;
+  function countryName(code, lang){
+    if(code === 'OTHER'){ return lang === 'en' ? 'Other country (write it in the comment)' : 'Інша країна (вкажіть у коментарі)'; }
+    try { return new Intl.DisplayNames([lang === 'en' ? 'en' : 'uk'], { type: 'region' }).of(code); } catch(e){ return code; }
+  }
+  function fillCountries(){
+    var lang = currentLang(), cur = coCountryEl.value;
+    var rest = CO_COUNTRIES.slice(1).sort(function(a, b){ return countryName(a, lang).localeCompare(countryName(b, lang), lang); });
+    coCountryEl.innerHTML = ['UA'].concat(rest, ['OTHER']).map(function(c){
+      return '<option value="' + c + '">' + escapeHtml(countryName(c, lang)) + '</option>';
+    }).join('');
+    coCountryEl.value = cur || 'UA';
+  }
+  function guessCountry(){
+    var g = null;
+    try { g = sessionStorage.getItem(GEO_KEY); } catch(e){}
+    return g && g !== 'UA' && CO_COUNTRIES.indexOf(g) !== -1 ? g : null;
+  }
+  function coAbroad(){ return !!coCountryEl && coCountryEl.value !== 'UA'; }
+  function coDelivery(){
+    var r = document.querySelector('#checkoutForm input[name="delivery"]:checked');
+    return r ? r.value : 'branch';
+  }
+  // Підказки в полях залежать від країни і способу доставки
+  function updateCheckoutFields(){
+    if(!coCountryEl){ return; }
+    if(!coCountryEl.options.length){ fillCountries(); }
+    var en = currentLang() === 'en', abroad = coAbroad(), courier = coDelivery() === 'courier';
+    document.querySelector('.co-abroad').hidden = !abroad;
+    document.getElementById('coLatinHint').hidden = !abroad;
+    var addr = document.getElementById('co-address'), pc = document.getElementById('co-postcode');
+    document.getElementById('co-phone').placeholder = abroad ? (en ? 'WhatsApp number with country code' : 'Номер WhatsApp з кодом країни') : (en ? 'Phone' : 'Телефон');
+    if(!abroad){
+      addr.placeholder = en ? 'Nova Poshta branch or parcel locker number' : 'Номер відділення або поштомата Нової пошти';
+    } else if(courier){
+      addr.placeholder = en ? 'Street, house, apartment' : 'Вулиця, будинок, квартира';
+    } else {
+      addr.placeholder = en ? 'Nova Post branch or parcel locker (number or address)' : 'Відділення або поштомат Nova Post (номер або адреса)';
+    }
+    addr.setAttribute('autocomplete', abroad && courier ? 'street-address' : 'off');
+    pc.parentNode.hidden = !abroad;
+  }
+  coCountryEl.addEventListener('change', function(){
+    coCountryTouched = true;
+    updateCheckoutFields();
+    // валюта кошика йде за країною доставки
+    var want = coAbroad() ? 'EUR' : 'UAH';
+    if(want !== CURRENCY && window.setCurrencyFromCheckout){ window.setCurrencyFromCheckout(want); }
+  });
+  document.querySelectorAll('#checkoutForm input[name="delivery"]').forEach(function(r){ r.addEventListener('change', updateCheckoutFields); });
+
+  function coFail(msg, el){
+    var box = document.getElementById('coError');
+    box.textContent = msg;
+    box.hidden = false;
+    if(el){ el.focus(); }
+    return false;
+  }
+  function coValidate(f){
+    var en = currentLang() === 'en', abroad = coAbroad();
+    document.getElementById('coError').hidden = true;
+    var req = [f.email, f.phone, f.firstName, f.lastName, f.address, f.city];
+    if(abroad){ req.push(f.postcode); }
+    for(var i = 0; i < req.length; i++){
+      if(!req[i].value.trim()){ return coFail(en ? 'Please fill in all fields.' : 'Заповніть, будь ласка, усі поля.', req[i]); }
+    }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())){ return coFail(en ? 'Please check your email.' : 'Перевірте email.', f.email); }
+    var digits = f.phone.value.replace(/\D/g, '');
+    if(!/^[+\d\s()\-.]+$/.test(f.phone.value.trim()) || digits.length < 9 || digits.length > 15){
+      return coFail(en ? 'Please check your phone number.' : 'Перевірте номер телефону.', f.phone);
+    }
+    if(abroad){
+      var lat = [f.firstName, f.lastName, f.address, f.city];
+      for(var k = 0; k < lat.length; k++){
+        if(/[Ѐ-ӿ]/.test(lat[k].value)){ return coFail(en ? 'Please use Latin letters for international shipping.' : 'Для міжнародної накладної заповніть латиницею.', lat[k]); }
+      }
+    }
+    return true;
+  }
+
   document.getElementById('checkoutForm').addEventListener('submit', function(e){
     e.preventDefault();
     var f = e.target;
-    var name = f.name.value, phone = f.phone.value, email = f.email.value, city = f.city.value, comment = f.comment.value;
+    if(!coValidate(f)){ return; }
+    var abroad = coAbroad();
+    var countryCode = coCountryEl.value;
+    var name = (f.firstName.value.trim() + ' ' + f.lastName.value.trim()).trim();
+    var phone = f.phone.value, email = f.email.value.trim(), comment = f.comment.value;
+    var delivery = abroad ? coDelivery() : 'np';
+    var deliveryUk = abroad ? (delivery === 'courier' ? 'курʼєр' : 'відділення Nova Post') : 'Нова пошта';
+    var city = [countryName(countryCode, 'uk'), (abroad ? f.postcode.value.trim() + ' ' : '') + f.city.value.trim(), f.address.value.trim() + ' (' + deliveryUk + ')'].join(', ');
+
     var cur = cartCurrency();
     var unit = cur === 'EUR' ? ' €' : ' грн';
     var total = cartTotal(cur);
@@ -1372,9 +1499,17 @@
     var payload = {
       type: 'order',
       name: name,
+      firstName: f.firstName.value,
+      lastName: f.lastName.value,
+      countryCode: countryCode,
+      country: countryName(countryCode, 'uk'),
+      delivery: delivery,
+      address: f.address.value,
+      town: f.city.value,
+      postcode: abroad ? f.postcode.value : '',
       phone: phone,
-      email: email || '',
-      city: city || '',
+      email: email,
+      city: city,
       comment: comment || '',
       items: cart.map(function(i){ return { id: i.id, v: i.v }; }),
       currency: cur,
@@ -1387,6 +1522,8 @@
       renderCart();
       closeCart();
       f.reset();
+      coCountryEl.value = countryCode;
+      updateCheckoutFields();
       f.style.display = 'none';
       document.getElementById('checkoutSuccess').style.display = 'block';
       submitBtn.disabled = false;
@@ -1405,7 +1542,7 @@
           'Клієнт: ' + name + '\n' +
           'Телефон: ' + phone + '\n' +
           'Email: ' + (email || '-') + '\n' +
-          'Місто/Нова Пошта: ' + (city || '-') + '\n\n' +
+          'Доставка: ' + city + '\n\n' +
           'Товари:\n' + itemsText + '\n\n' +
           'Разом: ' + total + unit + (cur === 'EUR' ? ' (без доставки)' : '') + '\n\n' +
           'Коментар: ' + (comment || '-');
@@ -1646,6 +1783,7 @@
     renderCatalog();
     renderKitPrices();
     renderSaleBar();
+    if(coCountryEl){ fillCountries(); }
     renderCart();
   }
 
@@ -1663,6 +1801,56 @@
     CURRENCY = cur;
     applyLang(currentLang());
   }
+  // ---------------------------------------------------------------
+  // Умови та політики: вміст береться з наших сторінок, щоб не дублювати текст
+  // ---------------------------------------------------------------
+  var policiesOverlay = document.getElementById('policiesOverlay');
+  var policiesBody = document.getElementById('policiesBody');
+  var policiesSelect = document.getElementById('policiesSelect');
+  var policiesCache = {};
+  function loadPolicy(key){
+    var en = currentLang() === 'en';
+    policiesBody.innerHTML = '<p>' + (en ? 'Loading…' : 'Завантажуємо…') + '</p>';
+    var req = policiesCache[key] || (policiesCache[key] = fetch('/' + key).then(function(r){ if(!r.ok){ throw new Error(r.status); } return r.text(); }));
+    req.then(function(html){
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var part;
+      if(key === 'shipping'){ part = doc.querySelector(en ? '.legal.only-en' : '.legal.only-uk'); }
+      else if(key === 'requisites'){
+        part = doc.createElement('div');
+        ['.req-card', '.req-note'].forEach(function(sel){ var el = doc.querySelector(sel); if(el){ part.appendChild(el); } });
+      } else { part = doc.querySelector('.legal'); }
+      if(!part){ throw new Error('empty'); }
+      // мова для блоків із data-uk / data-en
+      part.querySelectorAll('[data-en-html]').forEach(function(el){ el.innerHTML = el.getAttribute(en ? 'data-en-html' : 'data-uk-html'); });
+      part.querySelectorAll('[data-en]').forEach(function(el){ el.textContent = el.getAttribute(en ? 'data-en' : 'data-uk'); });
+      var note = (key === 'privacy' && en) ? '<p><em>The privacy policy is available in Ukrainian.</em></p>' : '';
+      policiesBody.innerHTML = note + part.innerHTML + '<p><a href="/' + key + '" target="_blank" rel="noopener">' + (en ? 'Open as a page' : 'Відкрити окремою сторінкою') + '</a></p>';
+      policiesBody.scrollTop = 0;
+    }).catch(function(){
+      delete policiesCache[key];
+      policiesBody.innerHTML = '<p><a href="/' + key + '" target="_blank" rel="noopener">' + (en ? 'Open the page' : 'Відкрити сторінку') + '</a></p>';
+    });
+  }
+  function openPolicies(key){
+    policiesSelect.value = key || 'shipping';
+    policiesOverlay.classList.add('open');
+    loadPolicy(policiesSelect.value);
+    policiesSelect.focus();
+  }
+  function closePolicies(){
+    policiesOverlay.classList.remove('open');
+    document.getElementById('policiesBtn').focus();
+  }
+  document.getElementById('policiesBtn').addEventListener('click', function(){ openPolicies('shipping'); });
+  document.getElementById('policiesClose').addEventListener('click', closePolicies);
+  policiesSelect.addEventListener('change', function(){ loadPolicy(policiesSelect.value); });
+  policiesOverlay.addEventListener('click', function(e){ if(e.target === policiesOverlay){ closePolicies(); } });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && policiesOverlay.classList.contains('open')){ e.stopImmediatePropagation(); closePolicies(); }
+  }, true);
+
+  window.setCurrencyFromCheckout = function(cur){ setCurrency(cur); };
   document.querySelectorAll('.cur-btn').forEach(function(b){
     b.addEventListener('click', function(){
       var cur = b.getAttribute('data-cur');
