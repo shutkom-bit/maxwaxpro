@@ -425,7 +425,7 @@
           <li><div data-uk-html="&lt;strong&gt;Чисті руки.&lt;/strong&gt; Руки, одяг і ноги лишаються чистими. Нічого не капає, коли везете велосипед в авто чи несете на собі." data-en-html="&lt;strong&gt;Clean hands.&lt;/strong&gt; Hands, clothes and legs stay clean. Nothing drips when you put the bike in the car or carry it."><strong>Чисті руки.</strong> Руки, одяг і ноги лишаються чистими. Нічого не капає, коли везете велосипед в авто чи несете на собі.</div></li>
           <li><div data-uk-html="&lt;strong&gt;Пісок не налипає.&lt;/strong&gt; Суміш відштовхує воду й захищає ланцюг від солі та реагентів." data-en-html="&lt;strong&gt;Sand doesn't stick.&lt;/strong&gt; The mix repels water and protects the chain from salt and de-icers."><strong>Пісок не налипає.</strong> Суміш відштовхує воду й захищає ланцюг від солі та реагентів.</div></li>
           <li><div data-uk-html="&lt;strong&gt;Ресурс у 2–3 рази довший.&lt;/strong&gt; Менше абразивного зносу, тож ланцюг і касета служать значно довше." data-en-html="&lt;strong&gt;2–3x longer life.&lt;/strong&gt; Less abrasive wear, so your chain and cassette last much longer."><strong>Ресурс у 2–3 рази довший.</strong> Менше абразивного зносу, тож ланцюг і касета служать значно довше.</div></li>
-          <li><div data-uk-html="&lt;strong&gt;800–1000 км на одній проварці.&lt;/strong&gt; Витрата 5 г на обробку. Суміш не парафінова, тому не обсипається пластівцями." data-en-html="&lt;strong&gt;800–1000 km per treatment.&lt;/strong&gt; Uses 5 g per treatment. The mix is not paraffin-based, so it doesn't flake off."><strong>800–1000 км на одній проварці.</strong> Витрата 5 г на обробку. Суміш не парафінова, тому не обсипається пластівцями.</div></li>
+          <li><div data-uk-html="&lt;strong&gt;600+ км на одній проварці.&lt;/strong&gt; Витрата 5 г на обробку. Суміш не парафінова, тому не обсипається пластівцями." data-en-html="&lt;strong&gt;600+ km per treatment.&lt;/strong&gt; Uses 5 g per treatment. The mix is not paraffin-based, so it doesn't flake off."><strong>600+ км на одній проварці.</strong> Витрата 5 г на обробку. Суміш не парафінова, тому не обсипається пластівцями.</div></li>
         </ul>
       </div>
       <figure class="why-shot">
@@ -832,8 +832,8 @@
   function renderMosaic(){
     var lang = currentLang();
     var L = lang === 'en'
-      ? { add:'Add to cart', size:'Pack size', kit:"What's in the box", km:'800–1000 km per treatment', comp:'WS₂ · MoS₂ · h-BN', compSub:'additives', range:'range', shots:'Photos' }
-      : { add:'У кошик', size:'Фасування', kit:'Що в комплекті', km:'800–1000 км на одній проварці', comp:'WS₂ · MoS₂ · h-BN', compSub:'присадки', range:'діапазон', shots:'Фото' };
+      ? { add:'Add to cart', size:'Pack size', kit:"What's in the box", km:'600+ km per treatment', comp:'WS₂ · MoS₂ · h-BN', compSub:'additives', range:'range', shots:'Photos' }
+      : { add:'У кошик', size:'Фасування', kit:'Що в комплекті', km:'600+ км на одній проварці', comp:'WS₂ · MoS₂ · h-BN', compSub:'присадки', range:'діапазон', shots:'Фото' };
 
     mosaicEl.innerHTML = PANELS.map(function(p){
       var tone = toneOf(p);
