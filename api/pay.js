@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------
    POST /api/pay: онлайн-оплата карткою через monobank.
    1. Перевіряє замовлення й рахує суму ТІЛЬКИ за catalog.js.
-   2. Додає доставку (lib/quote.js, lib/shipping.js). Немає тарифу: 409, рахує менеджер.
+   2. Додає доставку (lib/quote.js, lib/shipping.js). Немає тарифу: 409, рахує менеджер. Україна: доставку сплачує отримувач.
    3. Створює рахунок monobank і пересилає замовлення в Make
       з позначкою «очікує оплату».
    4. Повертає браузеру адресу сторінки оплати monobank.
@@ -68,7 +68,7 @@ module.exports = async function handler(req, res) {
   order.parcelWeightG = ship.weight;
   order.total = total;
   order.totalText = total + unit;
-  order.itemsText += '\nДоставка: ' + ship.amount + unit;
+  order.itemsText += ship.recipientPays ? '\nДоставка: сплачує отримувач при отриманні' : '\nДоставка: ' + ship.amount + unit;
   order.comment = 'ОНЛАЙН-ОПЛАТА monobank, очікує оплату. Номер: ' + reference + '\n' + order.comment;
 
   try {

@@ -1619,7 +1619,10 @@
     if(!sb.disabled){ sb.textContent = sb.getAttribute(currentLang() === 'en' ? 'data-en' : 'data-uk'); }
     if(!q){ box.hidden = true; return; }
     var en = currentLang() === 'en';
-    document.getElementById('coQuote').textContent = en
+    document.getElementById('coQuote').textContent = q.recipientPays
+      ? (en ? 'To pay: ' + coMoney(q.total, q.currency) + '. Nova Poshta delivery is paid by the recipient on collection, at the carrier\'s rates.'
+            : 'До оплати: ' + coMoney(q.total, q.currency) + '. Доставку Новою поштою сплачує отримувач при отриманні за тарифами перевізника.')
+      : en
       ? 'Nova Post delivery: ' + coMoney(q.shipping, q.currency) + '. Total to pay: ' + coMoney(q.total, q.currency) + '.'
       : 'Доставка Новою поштою: ' + coMoney(q.shipping, q.currency) + '. Разом до оплати: ' + coMoney(q.total, q.currency) + '.';
     document.getElementById('coPayBtn').textContent = en ? 'Pay ' + coMoney(q.total, q.currency) + ' by card' : 'Оплатити ' + coMoney(q.total, q.currency) + ' карткою';
