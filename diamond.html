@@ -148,6 +148,10 @@
 .dm-steps li::before{content:counter(dm);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.8rem;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--page-ink);color:var(--ground);margin-bottom:6px;}
 .dm-steps b{font-size:1rem;}
 .dm-steps span{font-size:.9rem;color:var(--ink-dark-soft);}
+.dm-notes{list-style:none;margin:20px 0 0;padding:20px 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px;border-radius:var(--radius);background:var(--card);border:1px solid var(--light-border);color:var(--page-ink);}
+.dm-notes li{font-size:.92rem;line-height:1.5;color:var(--ink-dark-soft);}
+.dm-notes b{color:var(--page-ink);}
+@media (max-width:760px){ .dm-notes{grid-template-columns:1fr;padding:18px;} }
 .dm-more{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;}
 @media (max-width:980px){ .dm-steps{grid-template-columns:repeat(2,minmax(0,1fr));} .dm-steps li:last-child{grid-column:1 / -1;} }
 @media (max-width:600px){ .dm-steps{grid-template-columns:1fr;} }
@@ -229,11 +233,11 @@
             <span class="panel-name" aria-hidden="true">Ice</span>
           </button>
           <div class="panel-body" id="pb-ice">
-            <figure class="shot"><img src="/images/diamond-ice-front.webp" width="640" height="1007" alt="Ice Diamond, пакет, фронт" data-alt-uk="Ice Diamond, пакет, фронт" data-alt-en="Ice Diamond, pouch, front" decoding="async"></figure>
+            <figure class="shot"><img src="/images/diamond-ice-front.webp" width="640" height="1032" alt="Ice Diamond, пакет, фронт" data-alt-uk="Ice Diamond, пакет, фронт" data-alt-en="Ice Diamond, pouch, front" decoding="async"></figure>
             <div class="info">
               <h3>Royal Eggs Ice Diamond</h3>
               <div class="t">−10°C … +15°C</div>
-              <p class="meta"><span class="scent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.4" cy="14.6" r="4"/><circle cx="15.6" cy="14.6" r="4"/><circle cx="12" cy="8.6" r="4"/><path d="M10.9 7.9l1.1 1 1.1-1"/><path d="M12 4.6c.6-1.3 1.8-2 3.2-2"/></svg><span data-uk="Аромат чорниці." data-en="Blueberry scent.">Аромат чорниці.</span></span> <span data-uk="Мороз і міжсезоння, до 1000 км на одній проварці." data-en="Frost and the off-season, up to 1000 km per treatment.">Мороз і міжсезоння, до 1000 км на одній проварці.</span></p>
+              <p class="meta"><span class="scent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.4" cy="14.6" r="4"/><circle cx="15.6" cy="14.6" r="4"/><circle cx="12" cy="8.6" r="4"/><path d="M10.9 7.9l1.1 1 1.1-1"/><path d="M12 4.6c.6-1.3 1.8-2 3.2-2"/></svg><span data-uk="Аромат чорниці." data-en="Blueberry scent.">Аромат чорниці.</span></span> <span data-uk="Мороз, сніг і сіль на дорозі, до 1000 км на одній проварці." data-en="Frost, snow and road salt, up to 1000 km per treatment.">Мороз, сніг і сіль на дорозі, до 1000 км на одній проварці.</span></p>
               <div class="thumbs" role="group" aria-label="Фото">
                 <button type="button" class="thumb" data-src="/images/diamond-ice-front.webp" aria-pressed="true" aria-label="Фронт пакета"><img src="/images/diamond-ice-front.webp" alt="" loading="lazy" decoding="async"></button>
                 <button type="button" class="thumb" data-src="/images/diamond-ice-back.webp" aria-pressed="false" aria-label="Зворот з етикеткою"><img src="/images/diamond-ice-back.webp" alt="" loading="lazy" decoding="async"></button>
@@ -306,6 +310,12 @@
         <li><b data-uk="Застигання" data-en="Cool">Застигання</b><span data-uk="Дайте ланцюгу повністю охолонути." data-en="Let the chain cool completely.">Дайте ланцюгу повністю охолонути.</span></li>
         <li><b data-uk="Встановлення" data-en="Refit">Встановлення</b><span data-uk="Розробіть ланки й поставте ланцюг на велосипед." data-en="Work the links loose and refit the chain.">Розробіть ланки й поставте ланцюг на велосипед.</span></li>
       </ol>
+      <ul class="dm-notes">
+        <li><b data-uk="Не фільтруйте суміш." data-en="Do not filter the wax.">Не фільтруйте суміш.</b> <span data-uk="Фільтр забирає WS₂, MoS₂ і нітрид бору, тому в наборі його немає. Чистою суміш тримає чистий ланцюг." data-en="A filter strips out the WS₂, MoS₂ and boron nitride, which is why the kit has none. A clean chain keeps the wax clean.">Фільтр забирає WS₂, MoS₂ і нітрид бору, тому в наборі його немає. Чистою суміш тримає чистий ланцюг.</span></li>
+        <li><b data-uk="Перемішайте перед зануренням." data-en="Stir before each soak.">Перемішайте перед зануренням.</b> <span data-uk="Присадки осідають на дно. Мішайте дерев'яною паличкою, доки не з'явиться воронка, і одразу занурюйте ланцюг." data-en="The additives settle to the bottom. Stir with a wooden stick until a vortex forms, then put the chain in straight away.">Присадки осідають на дно. Мішайте дерев'яною паличкою, доки не з'явиться воронка, і одразу занурюйте ланцюг.</span></li>
+        <li><b data-uk="Вживаний ланцюг." data-en="Used chain.">Вживаний ланцюг.</b> <span data-uk="Без шайби-дегризера: 10 хв в окропі, потім 10 хв в 1 л води з 20 г миючого засобу. Промийте і висушіть." data-en="No degreaser disc: 10 min in boiling water, then 10 min in 1 l of water with 20 g of detergent. Rinse and dry.">Без шайби-дегризера: 10 хв в окропі, потім 10 хв в 1 л води з 20 г миючого засобу. Промийте і висушіть.</span></li>
+        <li><b data-uk="Перші 5–10 км." data-en="First 5–10 km.">Перші 5–10 км.</b> <span data-uk="Перемикання вичавлює надлишок воску. Це нормально, далі ланцюг працює чисто." data-en="Shifting pushes out the excess wax. That is normal; after that the chain runs clean.">Перемикання вичавлює надлишок воску. Це нормально, далі ланцюг працює чисто.</span></li>
+      </ul>
       <div class="dm-more">
         <a class="btn btn-dark" href="/how" data-uk="Детальна інструкція" data-en="Full instructions">Детальна інструкція</a>
         <a class="btn btn-line-dark" href="/#products" data-uk="Лінійка PRO: чотири кольори" data-en="PRO line: four colours">Лінійка PRO: чотири кольори</a>
