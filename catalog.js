@@ -76,7 +76,7 @@ var CATALOG = [
   { cat:"diamond", id:"diamond-royal-eggs-black-diamond", name:"Royal Eggs Black Diamond",
     temp:"+15°C … +45°C, нагрів 90°C (3 хв)", tempEn:"+15°C … +45°C, heat to 90°C (3 min)", photoKey:"diamond-red",
     scent:"аромат кави", scentEn:"coffee scent",
-    variants:[{label:"Комплект: 500 г (24 сфери) + 2 шайби-дегризери + 2 сфери по 20 г + фіксатор", labelEn:"Kit: 500 g (24 spheres) + 2 degreaser discs + 2 spheres of 20 g + chain holder", price:2100, eur:45}] },
+    variants:[{label:"Комплект: 500 г (24 сфери) + 2 шайби-дегризери + 2 сфери по 20 г + фіксатор", labelEn:"Kit: 500 g (24 spheres) + 2 degreaser discs + 2 spheres of 20 g + chain holder", price:2150, eur:45}] },
   { cat:"diamond", id:"diamond-royal-eggs-ice-diamond", name:"Royal Eggs Ice Diamond",
     temp:"−10°C … +15°C, нагрів 90°C (3 хв)", tempEn:"−10°C … +15°C, heat to 90°C (3 min)", photoKey:"blue",
     scent:"аромат чорниці", scentEn:"blueberry scent",
