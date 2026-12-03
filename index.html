@@ -751,10 +751,13 @@
         <p class="co-hint co-room" id="coRoom" hidden></p>
         <p class="co-hint" id="coDuty" hidden></p>
         <button type="button" class="btn btn-accent full-btn co-pay" id="coPayBtn">Оплатити карткою онлайн</button>
-        <p class="checkout-note" data-uk="Оплата на захищеній сторінці monobank. Дані картки бачить лише банк." data-en="Payment on the secure monobank page. Only the bank sees your card details.">Оплата на захищеній сторінці monobank. Дані картки бачить лише банк.</p>
+        <ul class="pay-marks" aria-label="Apple Pay, Google Pay, Visa, Mastercard">
+          <li>Apple Pay</li><li>Google Pay</li><li>Visa</li><li>Mastercard</li>
+        </ul>
+        <p class="checkout-note" data-uk="Оплата на захищеній сторінці monobank: карткою, Apple Pay або Google Pay. Дані картки бачить лише банк." data-en="Payment on the secure monobank page: by card, Apple Pay or Google Pay. Only the bank sees your card details.">Оплата на захищеній сторінці monobank: карткою, Apple Pay або Google Pay. Дані картки бачить лише банк.</p>
       </div>
       <button type="submit" class="btn btn-accent full-btn" id="coSubmitBtn" data-uk="Підтвердити замовлення →" data-en="Confirm order →">Підтвердити замовлення →</button>
-      <p class="checkout-note" id="checkoutNote">Замовлення надійде нам напряму із сайту, нічого додатково відправляти не потрібно. Або оплатіть одразу за <a href="requisites.html">реквізитами</a>.</p>
+      <p class="checkout-note" id="checkoutNote">Замовлення надійде нам напряму із сайту, нічого додатково відправляти не потрібно.</p>
       <p class="checkout-note"><button type="button" class="link-btn" id="policiesBtn" data-uk="Умови та політики" data-en="Terms and policies">Умови та політики</button></p>
     </form>
 
@@ -778,7 +781,7 @@
     <select class="field-input" id="policiesSelect">
       <option value="shipping" data-uk="Доставка, оплата та повернення" data-en="Shipping, payment and returns">Доставка, оплата та повернення</option>
       <option value="privacy" data-uk="Політика конфіденційності" data-en="Privacy policy">Політика конфіденційності</option>
-      <option value="requisites" data-uk="Контакти та реквізити" data-en="Contacts and payment details">Контакти та реквізити</option>
+      <option value="requisites" data-uk="Продавець і контакти" data-en="Seller and contacts">Продавець і контакти</option>
     </select>
     <div class="policies-body prose legal" id="policiesBody" tabindex="0"></div>
   </div>
@@ -817,7 +820,7 @@
         <div class="foot-col">
           <h4 data-uk="Правова інформація" data-en="Legal">Правова інформація</h4>
           <div><a href="privacy.html" data-uk="Політика конфіденційності" data-en="Privacy policy">Політика конфіденційності</a></div>
-          <div><a href="requisites.html" data-uk="Реквізити для оплати" data-en="Payment details">Реквізити для оплати</a></div>
+          <div><a href="requisites.html" data-uk="Продавець і контакти" data-en="Seller and contacts">Продавець і контакти</a></div>
           <div><a href="/shipping" data-uk="Міжнародна доставка" data-en="International shipping">Міжнародна доставка</a></div>
         </div>
       </div>
@@ -1943,8 +1946,8 @@
         : 'Менеджер напише вам у WhatsApp, перевірить дані для накладної, розрахує доставку й виставить рахунок. Відправляємо після 100% передоплати. <a href="/shipping">Умови міжнародної доставки</a>.';
     } else if(noteEl){
       noteEl.innerHTML = lang === 'en'
-        ? 'Your order goes straight to us from the site. Nothing else to send. Or pay directly using our <a href="requisites.html">bank transfer details</a>.'
-        : 'Замовлення надійде нам напряму із сайту, нічого додатково відправляти не потрібно. Або оплатіть одразу за <a href="requisites.html">реквізитами</a>.';
+        ? 'Your order goes straight to us from the site. Nothing else to send.'
+        : 'Замовлення надійде нам напряму із сайту, нічого додатково відправляти не потрібно.';
     }
 
     try{ localStorage.setItem(LANG_KEY, lang); }catch(e){}
