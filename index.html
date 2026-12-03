@@ -877,8 +877,6 @@
   // Щоб показати нову лінійку, додайте її категорію сюди, наприклад ['pro', 'warmer'].
   // PRO живе в мозаїці, решта автоматично з'являється карточками в блоці «Інші лінійки».
   var VISIBLE_CATS = ['pro'];
-  // ТЕСТ оплати (тимчасово): товар за 1 грн видно лише за посиланням /?testpay
-  if(/[?&]testpay\b/.test(location.search)){ VISIBLE_CATS.push('test'); }
   var SHOWN = CATALOG.filter(function(p){ return VISIBLE_CATS.indexOf(p.cat) !== -1; });
   var EXTRA = SHOWN.filter(function(p){ return p.cat !== 'pro'; });
   var TONE_ORDER = ['blue','green','yellow','red'];
@@ -1167,8 +1165,8 @@
     blue:'images/photo-blue.png', grey:'images/photo-grey.jpg', 'diamond-red':'images/photo-diamond-red.jpg'
   };
   var CAT_LABELS = {
-    uk:{ warmer:'Wax Warmer', bn:'Royal Eggs NB', diamond:'Black Diamond / Ice Diamond', degreaser:'Дегризери', sets:'Набори', test:'Тест оплати' },
-    en:{ warmer:'Wax Warmer', bn:'Royal Eggs NB', diamond:'Black Diamond / Ice Diamond', degreaser:'Degreasers', sets:'Sets', test:'Payment test' }
+    uk:{ warmer:'Wax Warmer', bn:'Royal Eggs NB', diamond:'Black Diamond / Ice Diamond', degreaser:'Дегризери', sets:'Набори' },
+    en:{ warmer:'Wax Warmer', bn:'Royal Eggs NB', diamond:'Black Diamond / Ice Diamond', degreaser:'Degreasers', sets:'Sets' }
   };
   var catalogSection = document.getElementById('catalog');
   var catalogGroups = document.getElementById('catalogGroups');
