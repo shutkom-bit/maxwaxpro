@@ -181,6 +181,8 @@ footer{background:var(--wall-deep);padding:32px 0 16px;font-size:.86rem;}
 footer .logo-mark--footer{height:40px;}
 footer .brand-word{font-size:1.05rem;}
 .foot-top{display:flex;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--border);}
+footer .tm{font-size:.5em;vertical-align:super;margin-left:1px;font-weight:600;color:var(--ink-soft);}
+.foot-motto{margin-top:8px;font-family:'Unbounded','Inter',sans-serif;font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);}
 .foot-top p{margin-top:10px;max-width:32ch;color:var(--ink-soft);font-size:.84rem;line-height:1.5;}
 .foot-social{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
 .foot-social a{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--border);border-radius:50%;color:var(--ink-soft);transition:color .15s ease,background-color .15s ease,border-color .15s ease;}
