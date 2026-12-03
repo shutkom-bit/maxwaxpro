@@ -30,7 +30,9 @@
   --page-ink:#1b1f24;
   --card:var(--card);
   --field:#fff;
-  --radius:3px;
+  --radius:14px;
+  --radius-sm:10px;
+  --pill:999px;
   --maxw:1180px;
   --ease-out:cubic-bezier(.22,1,.36,1);
   --hex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96.995' height='84.0'%3E%3Cpolygon points='0.00,-7.00 6.06,-3.50 6.06,3.50 0.00,7.00 -6.06,3.50 -6.06,-3.50' fill='%23000' fill-opacity='0.078' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='6.06,3.50 12.12,7.00 12.12,14.00 6.06,17.50 -0.00,14.00 0.00,7.00' fill='%23000' fill-opacity='0.041' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='12.12,-7.00 18.19,-3.50 18.19,3.50 12.12,7.00 6.06,3.50 6.06,-3.50' fill='%23fff' fill-opacity='0.017' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='18.19,3.50 24.25,7.00 24.25,14.00 18.19,17.50 12.12,14.00 12.12,7.00' fill='%23000' fill-opacity='0.057' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='24.25,-7.00 30.31,-3.50 30.31,3.50 24.25,7.00 18.19,3.50 18.19,-3.50' fill='%23fff' fill-opacity='0.008' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='30.31,3.50 36.37,7.00 36.37,14.00 30.31,17.50 24.25,14.00 24.25,7.00' fill='%23000' fill-opacity='0.013' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='36.37,-7.00 42.44,-3.50 42.44,3.50 36.37,7.00 30.31,3.50 30.31,-3.50' fill='%23fff' fill-opacity='0.054' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='42.44,3.50 48.50,7.00 48.50,14.00 42.44,17.50 36.37,14.00 36.37,7.00' fill='%23000' fill-opacity='0.087' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='48.50,-7.00 54.56,-3.50 54.56,3.50 48.50,7.00 42.44,3.50 42.44,-3.50' fill='%23fff' fill-opacity='0.056' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='54.56,3.50 60.62,7.00 60.62,14.00 54.56,17.50 48.50,14.00 48.50,7.00' fill='%23fff' fill-opacity='0.005' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='60.62,-7.00 66.68,-3.50 66.68,3.50 60.62,7.00 54.56,3.50 54.56,-3.50' fill='%23fff' fill-opacity='0.079' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='66.68,3.50 72.75,7.00 72.75,14.00 66.68,17.50 60.62,14.00 60.62,7.00' fill='%23fff' fill-opacity='0.07' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='72.75,-7.00 78.81,-3.50 78.81,3.50 72.75,7.00 66.68,3.50 66.68,-3.50' fill='%23000' fill-opacity='0.04' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='78.81,3.50 84.87,7.00 84.87,14.00 78.81,17.50 72.75,14.00 72.75,7.00' fill='%23fff' fill-opacity='0.047' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='84.87,-7.00 90.93,-3.50 90.93,3.50 84.87,7.00 78.81,3.50 78.81,-3.50' fill='%23000' fill-opacity='0.045' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='90.93,3.50 96.99,7.00 96.99,14.00 90.93,17.50 84.87,14.00 84.87,7.00' fill='%23fff' fill-opacity='0.041' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='96.99,-7.00 103.06,-3.50 103.06,3.50 96.99,7.00 90.93,3.50 90.93,-3.50' fill='%23000' fill-opacity='0.078' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='103.06,3.50 109.12,7.00 109.12,14.00 103.06,17.50 96.99,14.00 96.99,7.00' fill='%23000' fill-opacity='0.041' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='0.00,14.00 6.06,17.50 6.06,24.50 0.00,28.00 -6.06,24.50 -6.06,17.50' fill='%23000' fill-opacity='0.037' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='6.06,24.50 12.12,28.00 12.12,35.00 6.06,38.50 -0.00,35.00 0.00,28.00' fill='%23fff' fill-opacity='0.064' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='12.12,14.00 18.19,17.50 18.19,24.50 12.12,28.00 6.06,24.50 6.06,17.50' fill='%23000' fill-opacity='0.068' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='18.19,24.50 24.25,28.00 24.25,35.00 18.19,38.50 12.12,35.00 12.12,28.00' fill='%23000' fill-opacity='0.003' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='24.25,14.00 30.31,17.50 30.31,24.50 24.25,28.00 18.19,24.50 18.19,17.50' fill='%23fff' fill-opacity='0.036' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='30.31,24.50 36.37,28.00 36.37,35.00 30.31,38.50 24.25,35.00 24.25,28.00' fill='%23000' fill-opacity='0.035' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='36.37,14.00 42.44,17.50 42.44,24.50 36.37,28.00 30.31,24.50 30.31,17.50' fill='%23fff' fill-opacity='0.076' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='42.44,24.50 48.50,28.00 48.50,35.00 42.44,38.50 36.37,35.00 36.37,28.00' fill='%23fff' fill-opacity='0.019' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='48.50,14.00 54.56,17.50 54.56,24.50 48.50,28.00 42.44,24.50 42.44,17.50' fill='%23fff' fill-opacity='0.042' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='54.56,24.50 60.62,28.00 60.62,35.00 54.56,38.50 48.50,35.00 48.50,28.00' fill='%23000' fill-opacity='0.038' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='60.62,14.00 66.68,17.50 66.68,24.50 60.62,28.00 54.56,24.50 54.56,17.50' fill='%23fff' fill-opacity='0.07' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='66.68,24.50 72.75,28.00 72.75,35.00 66.68,38.50 60.62,35.00 60.62,28.00' fill='%23000' fill-opacity='0.03' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='72.75,14.00 78.81,17.50 78.81,24.50 72.75,28.00 66.68,24.50 66.68,17.50' fill='%23000' fill-opacity='0.03' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='78.81,24.50 84.87,28.00 84.87,35.00 78.81,38.50 72.75,35.00 72.75,28.00' fill='%23000' fill-opacity='0.068' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='84.87,14.00 90.93,17.50 90.93,24.50 84.87,28.00 78.81,24.50 78.81,17.50' fill='%23fff' fill-opacity='0.012' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='90.93,24.50 96.99,28.00 96.99,35.00 90.93,38.50 84.87,35.00 84.87,28.00' fill='%23fff' fill-opacity='0.001' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='96.99,14.00 103.06,17.50 103.06,24.50 96.99,28.00 90.93,24.50 90.93,17.50' fill='%23000' fill-opacity='0.037' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='103.06,24.50 109.12,28.00 109.12,35.00 103.06,38.50 96.99,35.00 96.99,28.00' fill='%23fff' fill-opacity='0.064' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='0.00,35.00 6.06,38.50 6.06,45.50 0.00,49.00 -6.06,45.50 -6.06,38.50' fill='%23000' fill-opacity='0.072' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='6.06,45.50 12.12,49.00 12.12,56.00 6.06,59.50 -0.00,56.00 0.00,49.00' fill='%23fff' fill-opacity='0.061' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='12.12,35.00 18.19,38.50 18.19,45.50 12.12,49.00 6.06,45.50 6.06,38.50' fill='%23fff' fill-opacity='0.04' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='18.19,45.50 24.25,49.00 24.25,56.00 18.19,59.50 12.12,56.00 12.12,49.00' fill='%23fff' fill-opacity='0.089' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='24.25,35.00 30.31,38.50 30.31,45.50 24.25,49.00 18.19,45.50 18.19,38.50' fill='%23fff' fill-opacity='0.038' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='30.31,45.50 36.37,49.00 36.37,56.00 30.31,59.50 24.25,56.00 24.25,49.00' fill='%23000' fill-opacity='0.01' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='36.37,35.00 42.44,38.50 42.44,45.50 36.37,49.00 30.31,45.50 30.31,38.50' fill='%23000' fill-opacity='0.089' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='42.44,45.50 48.50,49.00 48.50,56.00 42.44,59.50 36.37,56.00 36.37,49.00' fill='%23fff' fill-opacity='0.024' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='48.50,35.00 54.56,38.50 54.56,45.50 48.50,49.00 42.44,45.50 42.44,38.50' fill='%23000' fill-opacity='0.09' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='54.56,45.50 60.62,49.00 60.62,56.00 54.56,59.50 48.50,56.00 48.50,49.00' fill='%23fff' fill-opacity='0.019' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='60.62,35.00 66.68,38.50 66.68,45.50 60.62,49.00 54.56,45.50 54.56,38.50' fill='%23000' fill-opacity='0.09' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='66.68,45.50 72.75,49.00 72.75,56.00 66.68,59.50 60.62,56.00 60.62,49.00' fill='%23fff' fill-opacity='0.004' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='72.75,35.00 78.81,38.50 78.81,45.50 72.75,49.00 66.68,45.50 66.68,38.50' fill='%23fff' fill-opacity='0.019' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='78.81,45.50 84.87,49.00 84.87,56.00 78.81,59.50 72.75,56.00 72.75,49.00' fill='%23000' fill-opacity='0.001' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='84.87,35.00 90.93,38.50 90.93,45.50 84.87,49.00 78.81,45.50 78.81,38.50' fill='%23000' fill-opacity='0.075' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='90.93,45.50 96.99,49.00 96.99,56.00 90.93,59.50 84.87,56.00 84.87,49.00' fill='%23000' fill-opacity='0.007' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='96.99,35.00 103.06,38.50 103.06,45.50 96.99,49.00 90.93,45.50 90.93,38.50' fill='%23000' fill-opacity='0.072' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='103.06,45.50 109.12,49.00 109.12,56.00 103.06,59.50 96.99,56.00 96.99,49.00' fill='%23fff' fill-opacity='0.061' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='0.00,56.00 6.06,59.50 6.06,66.50 0.00,70.00 -6.06,66.50 -6.06,59.50' fill='%23fff' fill-opacity='0.019' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='6.06,66.50 12.12,70.00 12.12,77.00 6.06,80.50 -0.00,77.00 0.00,70.00' fill='%23fff' fill-opacity='0.001' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='12.12,56.00 18.19,59.50 18.19,66.50 12.12,70.00 6.06,66.50 6.06,59.50' fill='%23000' fill-opacity='0.033' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='18.19,66.50 24.25,70.00 24.25,77.00 18.19,80.50 12.12,77.00 12.12,70.00' fill='%23000' fill-opacity='0.011' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='24.25,56.00 30.31,59.50 30.31,66.50 24.25,70.00 18.19,66.50 18.19,59.50' fill='%23000' fill-opacity='0.075' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='30.31,66.50 36.37,70.00 36.37,77.00 30.31,80.50 24.25,77.00 24.25,70.00' fill='%23fff' fill-opacity='0.078' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='36.37,56.00 42.44,59.50 42.44,66.50 36.37,70.00 30.31,66.50 30.31,59.50' fill='%23fff' fill-opacity='0.056' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='42.44,66.50 48.50,70.00 48.50,77.00 42.44,80.50 36.37,77.00 36.37,70.00' fill='%23000' fill-opacity='0.082' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='48.50,56.00 54.56,59.50 54.56,66.50 48.50,70.00 42.44,66.50 42.44,59.50' fill='%23fff' fill-opacity='0.065' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='54.56,66.50 60.62,70.00 60.62,77.00 54.56,80.50 48.50,77.00 48.50,70.00' fill='%23fff' fill-opacity='0.067' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='60.62,56.00 66.68,59.50 66.68,66.50 60.62,70.00 54.56,66.50 54.56,59.50' fill='%23fff' fill-opacity='0.062' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='66.68,66.50 72.75,70.00 72.75,77.00 66.68,80.50 60.62,77.00 60.62,70.00' fill='%23000' fill-opacity='0.079' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='72.75,56.00 78.81,59.50 78.81,66.50 72.75,70.00 66.68,66.50 66.68,59.50' fill='%23fff' fill-opacity='0.038' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='78.81,66.50 84.87,70.00 84.87,77.00 78.81,80.50 72.75,77.00 72.75,70.00' fill='%23fff' fill-opacity='0.01' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='84.87,56.00 90.93,59.50 90.93,66.50 84.87,70.00 78.81,66.50 78.81,59.50' fill='%23000' fill-opacity='0.021' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='90.93,66.50 96.99,70.00 96.99,77.00 90.93,80.50 84.87,77.00 84.87,70.00' fill='%23000' fill-opacity='0.023' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='96.99,56.00 103.06,59.50 103.06,66.50 96.99,70.00 90.93,66.50 90.93,59.50' fill='%23fff' fill-opacity='0.019' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='103.06,66.50 109.12,70.00 109.12,77.00 103.06,80.50 96.99,77.00 96.99,70.00' fill='%23fff' fill-opacity='0.001' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='0.00,77.00 6.06,80.50 6.06,87.50 0.00,91.00 -6.06,87.50 -6.06,80.50' fill='%23000' fill-opacity='0.078' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='6.06,87.50 12.12,91.00 12.12,98.00 6.06,101.50 -0.00,98.00 0.00,91.00' fill='%23000' fill-opacity='0.041' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='12.12,77.00 18.19,80.50 18.19,87.50 12.12,91.00 6.06,87.50 6.06,80.50' fill='%23fff' fill-opacity='0.017' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='18.19,87.50 24.25,91.00 24.25,98.00 18.19,101.50 12.12,98.00 12.12,91.00' fill='%23000' fill-opacity='0.057' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='24.25,77.00 30.31,80.50 30.31,87.50 24.25,91.00 18.19,87.50 18.19,80.50' fill='%23fff' fill-opacity='0.008' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='30.31,87.50 36.37,91.00 36.37,98.00 30.31,101.50 24.25,98.00 24.25,91.00' fill='%23000' fill-opacity='0.013' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='36.37,77.00 42.44,80.50 42.44,87.50 36.37,91.00 30.31,87.50 30.31,80.50' fill='%23fff' fill-opacity='0.054' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='42.44,87.50 48.50,91.00 48.50,98.00 42.44,101.50 36.37,98.00 36.37,91.00' fill='%23000' fill-opacity='0.087' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='48.50,77.00 54.56,80.50 54.56,87.50 48.50,91.00 42.44,87.50 42.44,80.50' fill='%23fff' fill-opacity='0.056' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='54.56,87.50 60.62,91.00 60.62,98.00 54.56,101.50 48.50,98.00 48.50,91.00' fill='%23fff' fill-opacity='0.005' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='60.62,77.00 66.68,80.50 66.68,87.50 60.62,91.00 54.56,87.50 54.56,80.50' fill='%23fff' fill-opacity='0.079' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='66.68,87.50 72.75,91.00 72.75,98.00 66.68,101.50 60.62,98.00 60.62,91.00' fill='%23fff' fill-opacity='0.07' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='72.75,77.00 78.81,80.50 78.81,87.50 72.75,91.00 66.68,87.50 66.68,80.50' fill='%23000' fill-opacity='0.04' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='78.81,87.50 84.87,91.00 84.87,98.00 78.81,101.50 72.75,98.00 72.75,91.00' fill='%23fff' fill-opacity='0.047' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='84.87,77.00 90.93,80.50 90.93,87.50 84.87,91.00 78.81,87.50 78.81,80.50' fill='%23000' fill-opacity='0.045' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='90.93,87.50 96.99,91.00 96.99,98.00 90.93,101.50 84.87,98.00 84.87,91.00' fill='%23fff' fill-opacity='0.041' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='96.99,77.00 103.06,80.50 103.06,87.50 96.99,91.00 90.93,87.50 90.93,80.50' fill='%23000' fill-opacity='0.078' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3Cpolygon points='103.06,87.50 109.12,91.00 109.12,98.00 103.06,101.50 96.99,98.00 96.99,91.00' fill='%23000' fill-opacity='0.041' stroke='%23000' stroke-opacity='.16' stroke-width='1.2'/%3E%3C/svg%3E");
@@ -65,7 +67,7 @@ p,li{text-wrap:pretty;}
 .s-wall p{color:var(--ink-soft);}
 
 /* ---------- кнопки ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;min-height:46px;border-radius:var(--radius);font-weight:700;font-size:.92rem;cursor:pointer;border:1px solid transparent;font-family:inherit;transition:transform .16s var(--ease-out),background-color .16s ease,border-color .16s ease;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;min-height:46px;border-radius:var(--pill);font-weight:700;font-size:.92rem;cursor:pointer;border:1px solid transparent;font-family:inherit;transition:transform .16s var(--ease-out),background-color .16s ease,border-color .16s ease;}
 .btn:active{transform:scale(.97);}
 .btn-accent{background:var(--yellow);color:var(--ink-dark);}
 .btn-accent:hover{background:#ffd24a;}
@@ -94,12 +96,12 @@ nav.links{display:flex;gap:26px;}
 nav.links a{font-size:.92rem;color:var(--ink-soft);padding:6px 0;border-bottom:2px solid transparent;transition:color .15s ease,border-color .15s ease;}
 nav.links a:hover{color:var(--ink);border-color:var(--yellow);}
 .nav-right{display:flex;align-items:center;gap:12px;}
-.lang-toggle{display:flex;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.lang-toggle{display:flex;border:1px solid var(--border);border-radius:var(--pill);overflow:hidden;}
 .lang-btn{border:none;background:transparent;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:700;padding:8px 12px;min-height:34px;cursor:pointer;}
 .lang-btn.active{background:var(--ink);color:var(--wall-deep);}
-.cart-btn{background:var(--yellow);color:var(--ink-dark);border:none;border-radius:var(--radius);padding:10px 16px;min-height:40px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.76rem;letter-spacing:.03em;cursor:pointer;display:flex;align-items:center;gap:6px;transition:transform .16s var(--ease-out);}
+.cart-btn{background:var(--yellow);color:var(--ink-dark);border:none;border-radius:var(--pill);padding:10px 16px;min-height:40px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.76rem;letter-spacing:.03em;cursor:pointer;display:flex;align-items:center;gap:6px;transition:transform .16s var(--ease-out);}
 .cart-btn:active{transform:scale(.96);}
-.cart-count{background:rgba(27,31,36,.18);border-radius:2px;padding:1px 6px;font-size:.7rem;}
+.cart-count{background:rgba(27,31,36,.18);border-radius:var(--pill);padding:1px 6px;font-size:.7rem;}
 .cart-btn.bump{animation:bump .4s var(--ease-out);}
 @keyframes bump{40%{transform:scale(1.1);}}
 
@@ -113,7 +115,7 @@ nav.links a:hover{color:var(--ink);border-color:var(--yellow);}
 .mobile-panel a{padding:14px 2px;font-size:1rem;color:var(--ink);border-bottom:1px solid var(--border);}
 .mobile-panel a:last-of-type{border-bottom:none;}
 .mobile-panel-lang{display:flex;gap:8px;margin-top:14px;}
-.mobile-panel-lang .lang-btn{flex:1;border:1px solid var(--border);border-radius:var(--radius);padding:10px 0;}
+.mobile-panel-lang .lang-btn{flex:1;border:1px solid var(--border);border-radius:var(--pill);padding:10px 0;}
 @media (max-width:860px){
   nav.links{display:none;}
   .nav-right > .lang-toggle{display:none;}
@@ -128,7 +130,7 @@ nav.links a:hover{color:var(--ink);border-color:var(--yellow);}
 .eyebrow::before{content:"";width:10px;height:10px;background:var(--yellow);flex:none;}
 /* ---------- як варити ---------- */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
-.step{background:var(--card);border:1px solid var(--light-border);padding:28px 26px 30px;border-top:4px solid var(--c);}
+.step{border-radius:var(--radius);background:var(--card);border:1px solid var(--light-border);padding:28px 26px 30px;border-top:4px solid var(--c);}
 .step:nth-child(1){--c:var(--red);} .step:nth-child(2){--c:var(--yellow);} .step:nth-child(3){--c:var(--blue);}
 .step-n{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.8rem;color:var(--ink-dark-soft);margin-bottom:22px;}
 .step-k{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(1.6rem,2.6vw,2.1rem);color:var(--page-ink);margin-bottom:10px;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;}
@@ -137,7 +139,7 @@ nav.links a:hover{color:var(--ink);border-color:var(--yellow);}
 .how-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;}
 .how-links .btn-line{color:var(--page-ink);border-color:color-mix(in srgb,var(--page-ink) 45%,transparent);}
 @media (max-width:860px){ .steps{grid-template-columns:1fr;} }
-.field-input{width:100%;background:var(--wall-deep);border:1px solid var(--border);border-radius:var(--radius);padding:12px 13px;font-family:'Inter',sans-serif;font-size:1rem;color:var(--ink);margin-bottom:10px;}
+.field-input{width:100%;background:var(--wall-deep);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 13px;font-family:'Inter',sans-serif;font-size:1rem;color:var(--ink);margin-bottom:10px;}
 .field-input::placeholder{color:var(--ink-soft);}
 /* ---------- кошик ---------- */
 .cart-overlay,.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:90;display:none;}
@@ -160,7 +162,7 @@ nav.links a:hover{color:var(--ink);border-color:var(--yellow);}
 .cart-ship-note a{text-decoration:underline;text-underline-offset:3px;}
 .cur-switch{display:flex;align-items:center;gap:4px;margin:0 0 14px;font-size:.8rem;color:var(--ink-soft);}
 .cur-switch>span{margin-right:6px;}
-.cur-btn{border:1px solid var(--border);background:transparent;color:var(--ink-soft);font-weight:700;font-size:.85rem;min-width:40px;min-height:34px;cursor:pointer;}
+.cur-btn{border-radius:var(--pill);border:1px solid var(--border);background:transparent;color:var(--ink-soft);font-weight:700;font-size:.85rem;min-width:40px;min-height:34px;cursor:pointer;}
 .cur-btn.active{background:var(--ink);color:var(--wall-deep);border-color:var(--ink);}
 
 /* ---------- форма замовлення ---------- */
@@ -181,7 +183,7 @@ footer .brand-word{font-size:1.05rem;}
 .foot-top{display:flex;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--border);}
 .foot-top p{margin-top:10px;max-width:32ch;color:var(--ink-soft);font-size:.84rem;line-height:1.5;}
 .foot-social{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
-.foot-social a{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--border);border-radius:var(--radius);color:var(--ink-soft);transition:color .15s ease,background-color .15s ease,border-color .15s ease;}
+.foot-social a{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--border);border-radius:50%;color:var(--ink-soft);transition:color .15s ease,background-color .15s ease,border-color .15s ease;}
 .foot-social a:hover{color:var(--ink-dark);background:var(--yellow);border-color:var(--yellow);}
 .foot-cols{display:flex;gap:16px 36px;flex-wrap:wrap;}
 .foot-col h4{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.05em;color:var(--ink-soft);text-transform:uppercase;margin:0 0 8px;opacity:.8;}
@@ -208,8 +210,17 @@ input,textarea,select{caret-color:var(--yellow);}
 .field-input:focus-visible{outline-offset:0;border-color:var(--yellow);}
 .hp-field{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+/* поява блоків під час прокрутки (клас ставить site.js лише тим, що нижче першого екрана) */
+.reveal{opacity:0;transform:translateY(18px);}
+.reveal.in{opacity:1;transform:none;transition:opacity .6s var(--ease-out),transform .6s var(--ease-out);transition-delay:var(--rd,0ms);}
+/* легкий підйом карток під курсором */
+@media (hover:hover) and (pointer:fine){
+  .step,.card,.p-card,.kit,.contact-box{transition:transform .25s var(--ease-out),box-shadow .25s ease;}
+  .step:hover,.card:hover,.p-card:hover,.kit:hover,.contact-box:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(0,0,0,.45);}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
+  .reveal{opacity:1;transform:none;}
   *,*::before,*::after{animation:none !important;transition:none !important;}
 }
 
@@ -232,7 +243,7 @@ input,textarea,select{caret-color:var(--yellow);}
 .split h2{position:sticky;top:110px;}
 @media (max-width:900px){ .split{grid-template-columns:1fr;gap:20px;} .split h2{position:static;} }
 
-.card{background:var(--card);border:1px solid var(--light-border);border-top:4px solid var(--c,var(--wall));padding:26px 24px;}
+.card{border-radius:var(--radius);background:var(--card);border:1px solid var(--light-border);border-top:4px solid var(--c,var(--wall));padding:26px 24px;}
 .card h3{font-size:1.1rem;margin-bottom:10px;}
 .card p{font-size:.96rem;}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
@@ -283,7 +294,7 @@ input,textarea,select{caret-color:var(--yellow);}
 
 /* картки товарів для майбутніх лінійок (каталог під панно) */
 .p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;}
-.p-card{background:var(--card);border:1px solid var(--light-border);border-top:4px solid var(--c,var(--wall));display:flex;flex-direction:column;color:var(--page-ink);}
+.p-card{border-radius:var(--radius);overflow:hidden;background:var(--card);border:1px solid var(--light-border);border-top:4px solid var(--c,var(--wall));display:flex;flex-direction:column;color:var(--page-ink);}
 .p-card[data-tone="blue"]{--c:var(--blue);} .p-card[data-tone="green"]{--c:var(--green);} .p-card[data-tone="yellow"]{--c:var(--yellow);} .p-card[data-tone="red"]{--c:var(--red);}
 .p-photo{aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;}
 .p-photo img{width:100%;height:100%;object-fit:contain;}
@@ -292,14 +303,14 @@ input,textarea,select{caret-color:var(--yellow);}
 .p-body h3{font-size:1.02rem;}
 .p-temp{font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:700;color:var(--ink-dark-soft);}
 .p-vars{display:flex;flex-wrap:wrap;gap:6px;}
-.p-var{min-height:40px;padding:6px 10px;border-radius:var(--radius);border:1.5px solid color-mix(in srgb,var(--page-ink) 30%,transparent);background:transparent;color:var(--page-ink);font:600 .86rem 'Inter',sans-serif;cursor:pointer;text-align:left;}
+.p-var{min-height:40px;padding:6px 10px;border-radius:var(--pill);border:1.5px solid color-mix(in srgb,var(--page-ink) 30%,transparent);background:transparent;color:var(--page-ink);font:600 .86rem 'Inter',sans-serif;cursor:pointer;text-align:left;}
 .p-var[aria-pressed="true"]{background:var(--page-ink);border-color:var(--page-ink);color:var(--ground);}
 .p-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:6px;}
 .p-price{font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums;}
 .p-add{min-height:42px;padding:10px 14px;}
 
 /* реквізити */
-.req-card{background:var(--card);border:1px solid var(--light-border);border-top:4px solid var(--wall);padding:6px 28px;max-width:720px;}
+.req-card{border-radius:var(--radius);background:var(--card);border:1px solid var(--light-border);border-top:4px solid var(--wall);padding:6px 28px;max-width:720px;}
 .req-row{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--light-border);flex-wrap:wrap;}
 .req-row:last-child{border-bottom:none;}
 .req-k{color:var(--ink-dark-soft);font-size:.9rem;}
@@ -315,7 +326,7 @@ input,textarea,select{caret-color:var(--yellow);}
 .legal ul{margin:0 0 18px;padding-left:20px;display:grid;gap:8px;color:var(--ink-dark-soft);}
 .legal li{line-height:1.65;}
 .legal strong{color:var(--page-ink);}
-.contact-box{background:var(--card);border:1px solid var(--light-border);border-top:4px solid var(--wall);padding:20px 22px;}
+.contact-box{border-radius:var(--radius);background:var(--card);border:1px solid var(--light-border);border-top:4px solid var(--wall);padding:20px 22px;}
 .contact-box p{margin:0 0 6px;}
 
 /* ================= логотип: один колір, бере колір тексту ================= */
@@ -327,26 +338,26 @@ input,textarea,select{caret-color:var(--yellow);}
 
 /* ================= мова: кнопка з іконкою перекладу ================= */
 .lang-menu{position:relative;}
-.lang-trigger{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border:1px solid var(--border);border-radius:var(--radius);background:transparent;color:var(--ink);cursor:pointer;font:700 .75rem 'JetBrains Mono',monospace;}
+.lang-trigger{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--border);border-radius:var(--pill);background:transparent;color:var(--ink);cursor:pointer;font:700 .75rem 'JetBrains Mono',monospace;}
 .lang-trigger:hover,.lang-trigger[aria-expanded="true"]{background:var(--wall-2);}
 .lang-trigger .chev{transition:transform .2s var(--ease-out);opacity:.7;}
 .lang-trigger[aria-expanded="true"] .chev{transform:rotate(180deg);}
 .lang-list{position:absolute;right:0;top:calc(100% + 6px);min-width:170px;background:var(--wall);border:1px solid var(--border);border-radius:var(--radius);padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:60;transform-origin:top right;animation:popIn .16s var(--ease-out);}
 .lang-list[hidden]{display:none;}
 @keyframes popIn{from{opacity:0;transform:scale(.96);}to{opacity:1;transform:none;}}
-.lang-list .lang-btn{display:flex;width:100%;justify-content:space-between;align-items:center;padding:10px 12px;min-height:40px;font:500 .92rem 'Inter',sans-serif;color:var(--ink);border-radius:2px;text-align:left;background:transparent;}
+.lang-list .lang-btn{border-radius:8px;display:flex;width:100%;justify-content:space-between;align-items:center;padding:10px 12px;min-height:40px;font:500 .92rem 'Inter',sans-serif;color:var(--ink);text-align:left;background:transparent;}
 .lang-list .lang-btn:hover{background:var(--wall-2);}
 .lang-list .lang-btn.active{background:transparent;color:var(--ink);}
 .lang-list .lang-btn.active::after{content:"";width:8px;height:8px;background:var(--yellow);}
 
 /* ================= тема ================= */
-.theme-btn{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--border);border-radius:var(--radius);background:transparent;color:var(--ink);cursor:pointer;}
+.theme-btn{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--border);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;}
 .theme-btn:hover{background:var(--wall-2);}
 .theme-btn .i-sun{display:none;}
 html[data-theme-eff="dark"] .theme-btn .i-sun{display:block;}
 html[data-theme-eff="dark"] .theme-btn .i-moon{display:none;}
 .mobile-tools{display:flex;gap:8px;margin-top:14px;}
-.mobile-tools .lang-btn{flex:1;border:1px solid var(--border);border-radius:var(--radius);padding:10px 0;min-height:44px;font:600 .85rem 'Inter',sans-serif;}
+.mobile-tools .lang-btn{flex:1;border:1px solid var(--border);border-radius:var(--pill);padding:10px 0;min-height:44px;font:600 .85rem 'Inter',sans-serif;}
 .mobile-tools .theme-btn{width:auto;flex:1;height:auto;min-height:44px;gap:8px;display:flex;justify-content:center;align-items:center;font:600 .85rem 'Inter',sans-serif;}
 @media (max-width:860px){ .nav-right > .lang-menu,.nav-right > .theme-btn{display:none;} }
 
