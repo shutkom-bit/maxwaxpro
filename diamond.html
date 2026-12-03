@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="uk" data-lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-uk="Royal Eggs Diamond | MAX WAX PRO" data-en="Royal Eggs Diamond | MAX WAX PRO">Royal Eggs Diamond | MAX WAX PRO</title>
+<meta name="description" content="Флагманська лінійка воску для ланцюга Royal Eggs Diamond: Black Diamond для тепла, Ice Diamond для морозу, Diamond Pearl для велостанка. Зроблено в Україні.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MAX WAX PRO">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="Royal Eggs Diamond | MAX WAX PRO">
+<meta property="og:description" content="Флагманська лінійка воску для ланцюга Royal Eggs Diamond: Black Diamond для тепла, Ice Diamond для морозу, Diamond Pearl для велостанка. Зроблено в Україні.">
+<meta property="og:url" content="https://www.maxwaxpro.com/diamond">
+<meta property="og:image" content="https://www.maxwaxpro.com/images/diamond-black-front.webp">
+<meta property="og:image:width" content="640">
+<meta property="og:image:height" content="1010">
+<meta property="og:image:alt" content="Пакет Royal Eggs Black Diamond">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#2f3a46">
+<script>(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem('mwp-theme');}catch(e){}if(t==='dark'||t==='light'){r.setAttribute('data-theme',t);}var d=t||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme-eff',d);})();</script>
+<link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/site.css">
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+/* панно */
+.mosaic{display:flex;gap:8px;height:clamp(400px,calc(100vh - 360px),480px);}
+.panel{--tone:var(--blue);--tone-txt:var(--blue);--on:#fff;--on-soft:rgba(255,255,255,.82);
+  position:relative;display:flex;flex:1 1 0;min-width:0;border-radius:var(--radius);overflow:hidden;
+  background-color:var(--tone);color:var(--on);
+  transition:flex-grow .55s var(--ease-out);}
+.panel.is-open{flex-grow:7.5;background-color:var(--tone-txt);}
+.panel-toggle{all:unset;box-sizing:border-box;cursor:pointer;flex:1 0 100px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 10px;gap:14px;color:var(--on);position:relative;}
+.panel.is-open .panel-toggle{flex:0 0 100px;width:100px;border-right:1px solid color-mix(in srgb,var(--on) 22%,transparent);cursor:default;}
+.panel-toggle:focus-visible{outline:3px solid var(--on);outline-offset:-6px;}
+.panel:not(.is-open) .panel-toggle:hover .motif{transform:translateY(-3px) rotate(-6deg);}
+.motif{width:52px;height:52px;flex:none;transition:transform .3s var(--ease-out);}
+.scale{display:flex;flex-direction:column;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.95rem;font-variant-numeric:tabular-nums;flex:1;justify-content:center;}
+.scale .bar{width:2px;flex:1;max-height:150px;min-height:28px;background:repeating-linear-gradient(to bottom,var(--on) 0 2px,transparent 2px 10px);opacity:.7;}
+.panel-name{font-weight:800;font-size:1rem;letter-spacing:.02em;text-transform:uppercase;}
+.panel-body{flex:1 1 auto;min-width:0;display:none;grid-template-columns:clamp(200px,34%,300px) minmax(0,1fr);gap:32px;padding:22px 32px 22px 22px;opacity:0;}
+.panel.is-open .panel-body{display:grid;animation:bodyIn .45s var(--ease-out) .18s both;}
+@keyframes bodyIn{from{opacity:0;transform:translateX(16px);}to{opacity:1;transform:none;}}
+
+/* фото пакета з виносками */
+.shot{position:relative;margin:0;height:100%;width:100%;background:#dcdcdc;border-radius:var(--radius-sm);overflow:hidden;}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;display:block;}
+.callouts{position:absolute;inset:0;pointer-events:none;transition:opacity .2s ease;}
+.shot[data-shot]:not([data-shot="0"]) .callouts{opacity:0;}
+.co{position:absolute;left:0;right:0;top:var(--y);height:0;}
+.co::before{content:"";position:absolute;left:var(--x);top:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.35);}
+.co .ln{position:absolute;top:0;border-top:1px solid #fff;opacity:.9;}
+.co.r .ln{left:var(--x);right:10px;}
+.co.l .ln{left:10px;right:calc(100% - var(--x));}
+.co .lb{position:absolute;top:0;transform:translateY(-50%);font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:700;line-height:1.2;padding:5px 7px;background:var(--ink-dark);color:#fff;border:1px solid rgba(255,255,255,.5);white-space:nowrap;border-radius:6px;}
+.co.r .lb{right:6px;}
+.co.l .lb{left:6px;}
+.co .lb small{display:block;font-weight:400;opacity:.75;font-size:.64rem;}
+
+.info{display:flex;flex-direction:column;gap:14px;min-width:0;justify-content:center;}
+.info h3{font-family:'Unbounded','Inter',sans-serif;font-size:clamp(1.35rem,2.1vw,1.85rem);font-weight:700;letter-spacing:-0.01em;line-height:1.05;}
+.info .t{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums;}
+.info .meta{color:var(--on-soft);font-size:.95rem;max-width:42ch;}
+.scent{font-weight:600;color:var(--on);white-space:nowrap;}
+.scent svg{width:1.35em;height:1.35em;vertical-align:-.3em;margin-right:.35em;}
+.thumbs{display:flex;gap:6px;}
+.thumb{width:44px;height:58px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:#ddd;opacity:.7;transition:opacity .15s ease,border-color .15s ease;}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.thumb[aria-pressed="true"]{border-color:var(--on);opacity:1;}
+.thumb:hover{opacity:1;}
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:320px;}
+.size{min-height:46px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--on) 55%,transparent);background:transparent;color:var(--on);font:600 .98rem 'Inter',sans-serif;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease;}
+.size:hover{border-color:var(--on);}
+.size[aria-pressed="true"]{background:var(--on);color:var(--tone-txt);border-color:var(--on);}
+.buy{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.price{font-weight:800;font-size:1.7rem;letter-spacing:-0.01em;font-variant-numeric:tabular-nums;}
+.add-btn{background:var(--on);color:var(--tone-txt);min-width:170px;border-radius:999px;}
+.add-btn:hover{filter:brightness(1.06);}
+.kit-link{font-size:.86rem;color:var(--on-soft);text-decoration:underline;text-underline-offset:3px;width:max-content;}
+.kit-link:hover{color:var(--on);}
+
+@media (max-width:1060px){
+  .panel-body{gap:22px;padding:20px 22px;}
+  .co .lb small{display:none;}
+}
+/* телефон і вузький планшет: панно стають смугами */
+@media (max-width:760px){
+  .mosaic{flex-direction:column;height:auto;gap:6px;}
+  .panel{flex:none;flex-direction:column;transition:none;}
+  .panel-toggle{flex:none;width:100%;flex-direction:row;padding:14px 16px;min-height:64px;justify-content:flex-start;gap:14px;}
+  .panel.is-open .panel-toggle{flex:none;width:100%;border-right:none;border-bottom:1px solid color-mix(in srgb,var(--on) 22%,transparent);}
+  .motif{width:34px;height:34px;}
+  .scale{flex-direction:row-reverse;flex:1;justify-content:flex-start;gap:10px;font-size:.92rem;}
+  .scale .bar{width:auto;height:2px;flex:none;width:18px;min-height:0;background:var(--on);opacity:.7;}
+  .panel-body{grid-template-columns:118px minmax(0,1fr);gap:16px;padding:16px;}
+  .shot{height:auto;width:118px;aspect-ratio:580/800;align-self:start;}
+  .callouts{display:none;}
+  .info{gap:11px;justify-content:flex-start;}
+  .info h3{font-size:1.2rem;}
+  .info .t{font-size:.9rem;}
+  .info .meta{font-size:.86rem;}
+  .thumbs{display:none;}
+  .sizes{max-width:none;}
+  .size{min-height:44px;font-size:.92rem;}
+  .buy{gap:10px;}
+  .price{font-size:1.35rem;}
+  .add-btn{min-width:0;width:100%;}
+  @keyframes bodyIn{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:none;}}
+}
+
+
+/* ===== /diamond: ті самі панно, що й PRO; кольори з пакетів ===== */
+.dm-top{padding:44px 0 56px;}
+.dm-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px 48px;align-items:end;margin-bottom:28px;}
+.dm-top .crumbs{color:var(--ink-soft);margin-bottom:14px;}
+.dm-ask{border-left:2px solid #d4ac5c;padding-left:16px;}
+.dm-ask h2{font-size:1.15rem;margin-bottom:6px;}
+.dm-ask p{color:var(--ink-soft);font-size:.95rem;}
+.panel[data-tone="ice"]{--tone:#1c8fb0;--tone-txt:#136f89;}
+.panel[data-tone="pearl"]{--tone:#ebe5d8;--tone-txt:#e4dccb;--on:#1b1f24;--on-soft:rgba(27,31,36,.76);}
+.panel[data-tone="black"]{--tone:#17181b;--tone-txt:#121315;--on:#f1ede5;--on-soft:rgba(241,237,229,.78);}
+.panel[data-tone="black"] .motif,.panel[data-tone="black"] .t,.panel[data-tone="black"] .scent svg{color:#d4ac5c;}
+.panel[data-tone="black"]{box-shadow:inset 0 0 0 1px rgba(212,172,92,.28);}
+.panel[data-tone="black"] .add-btn{background:#d4ac5c;color:#1d1606;}
+.panel[data-tone="pearl"] .motif,.panel[data-tone="pearl"] .scent svg{color:#8a6a2c;}
+.panel[data-tone="pearl"] .add-btn{background:#1b1f24;color:#f3f0ea;}
+.panel[data-tone="black"].is-open,.panel[data-tone="black"]:not(.is-open){background-image:linear-gradient(45deg,rgba(255,255,255,.03) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.03) 75%),linear-gradient(45deg,rgba(255,255,255,.03) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.03) 75%);background-size:8px 8px;background-position:0 0,4px 4px;}
+.shot{background:#0f1012;}
+@media (min-width:761px){ .mosaic{height:clamp(480px,calc(100vh - 280px),580px);} }
+.shot img{object-fit:contain;object-position:50% 50%;}
+.panel[data-tone="pearl"] .shot{background:#f3f0ea;}
+.info .spec{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.84rem;color:var(--on-soft);font-variant-numeric:tabular-nums;}
+.info .kit{font-size:.86rem;color:var(--on-soft);max-width:44ch;}
+@media (max-width:760px){
+  .dm-top{padding:28px 0 40px;}
+  .dm-head{grid-template-columns:1fr;gap:16px;}
+  .info .spec{font-size:.78rem;}
+}
+
+/* як варити */
+.dm-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:dm;}
+.dm-steps li{counter-increment:dm;display:flex;flex-direction:column;gap:6px;padding:20px 18px 22px;border-radius:var(--radius);background:var(--card);border:1px solid var(--light-border);color:var(--page-ink);}
+.dm-steps li::before{content:counter(dm);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.8rem;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--page-ink);color:var(--ground);margin-bottom:6px;}
+.dm-steps b{font-size:1rem;}
+.dm-steps span{font-size:.9rem;color:var(--ink-dark-soft);}
+.dm-notes{list-style:none;margin:20px 0 0;padding:20px 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px;border-radius:var(--radius);background:var(--card);border:1px solid var(--light-border);color:var(--page-ink);}
+.dm-notes li{font-size:.92rem;line-height:1.5;color:var(--ink-dark-soft);}
+.dm-notes b{color:var(--page-ink);}
+@media (max-width:760px){ .dm-notes{grid-template-columns:1fr;padding:18px;} }
+.dm-more{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;}
+@media (max-width:980px){ .dm-steps{grid-template-columns:repeat(2,minmax(0,1fr));} .dm-steps li:last-child{grid-column:1 / -1;} }
+@media (max-width:600px){ .dm-steps{grid-template-columns:1fr;} }
+
+/* повідомлення про кошик */
+.dm-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:16px;padding:12px 14px 12px 20px;border-radius:999px;background:#16181b;color:#f1ede5;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.1);font-size:.92rem;max-width:calc(100vw - 32px);animation:dmToast .35s var(--ease-out);}
+.dm-toast[hidden]{display:none;}
+.dm-toast a{background:#d4ac5c;color:#1d1606;font-weight:700;padding:8px 14px;border-radius:999px;white-space:nowrap;}
+@keyframes dmToast{from{opacity:0;transform:translate(-50%,10px);}to{opacity:1;transform:translate(-50%,0);}}
+</style>
+</head>
+<body>
+
+<div class="announce-bar">
+  <a href="/diamond" class="announce-link" data-uk="Новинка: лінійка Royal Eggs Diamond. Black, Ice і Pearl для велостанка →" data-en="New: the Royal Eggs Diamond line. Black, Ice and Pearl for indoor trainers →">Новинка: лінійка Royal Eggs Diamond. Black, Ice і Pearl для велостанка →</a>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">
+      <span class="logo-mark" role="img" aria-label="MAX WAX PRO"></span>
+      <span class="brand-word">MAX WAX <span>PRO</span></span>
+    </a>
+    <nav class="links">
+      <a href="/#products">PRO Wax</a>
+      <a href="/diamond" aria-current="page">Diamond Wax</a>
+      <a href="/how" data-uk="Як варити" data-en="How to wax">Як варити</a>
+      <a href="/about" data-uk="Про нас" data-en="About us">Про нас</a>
+      <a href="/#dealers" data-uk="Дилерам" data-en="Dealers">Дилерам</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-menu">
+        <button class="lang-trigger" id="langTrigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langList" aria-label="Мова / Language"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg><span class="lang-cur">UA</span><svg class="chev" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></button>
+        <div class="lang-list" id="langList" hidden>
+          <button class="lang-btn active" data-lang="uk" type="button" lang="uk">Українська</button>
+          <button class="lang-btn" data-lang="en" type="button" lang="en">English</button>
+        </div>
+      </div>
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="Темна або світла тема / Dark or light theme"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></button>
+      <a class="cart-btn" href="/#cart" aria-label="Кошик"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg> <span data-uk="КОШИК" data-en="CART">КОШИК</span> <span class="cart-count" id="cartCount">0</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mobilePanel">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-panel" id="mobilePanel">
+    <a href="/#products">PRO Wax</a>
+    <a href="/diamond" aria-current="page">Diamond Wax</a>
+      <a href="/how" data-uk="Як варити" data-en="How to wax">Як варити</a>
+      <a href="/about" data-uk="Про нас" data-en="About us">Про нас</a>
+      <a href="/#dealers" data-uk="Дилерам" data-en="Dealers">Дилерам</a>
+    <div class="mobile-tools">
+      <button class="lang-btn" data-lang="uk" type="button" lang="uk">Українська</button>
+      <button class="lang-btn" data-lang="en" type="button" lang="en">English</button>
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="Темна або світла тема / Dark or light theme"><svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="dmd">
+  <section class="dm-top s-wall">
+    <div class="wrap">
+      <div class="dm-head">
+        <div>
+          <div class="crumbs"><a href="/" data-uk="Головна" data-en="Home">Головна</a> / <span>Diamond</span></div>
+          <h1>Royal Eggs Diamond</h1>
+        </div>
+        <div class="dm-ask">
+          <h2 data-uk="Де ви катаєте?" data-en="Where do you ride?">Де ви катаєте?</h2>
+          <p data-uk="Флагманська лінійка у сферах по 500 г. Дві суміші для дороги за температурою і одна для велостанка вдома." data-en="The flagship line, in 500 g of wax spheres. Two blends for the road by temperature and one for the indoor trainer.">Флагманська лінійка у сферах по 500 г. Дві суміші для дороги за температурою і одна для велостанка вдома.</p>
+        </div>
+      </div>
+
+      <div class="mosaic" id="dmMosaic">
+        <div class="panel" data-tone="ice" data-uid="diamond-royal-eggs-ice-diamond">
+          <button type="button" class="panel-toggle" aria-pressed="false" aria-controls="pb-ice" aria-label="Ice Diamond, −10°C … +15°C">
+            <svg class="motif" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M26 4l19 11v22L26 48 7 37V15z"/><path d="M26 4v44M7 15l38 22M45 15L7 37"/></svg>
+            <span class="scale" aria-hidden="true"><span>+15°C</span><span class="bar"></span><span>−10°C</span></span>
+            <span class="panel-name" aria-hidden="true">Ice</span>
+          </button>
+          <div class="panel-body" id="pb-ice">
+            <figure class="shot"><img src="/images/diamond-ice-front.webp" width="640" height="1032" alt="Ice Diamond, пакет, фронт" data-alt-uk="Ice Diamond, пакет, фронт" data-alt-en="Ice Diamond, pouch, front" decoding="async"></figure>
+            <div class="info">
+              <h3>Royal Eggs Ice Diamond</h3>
+              <div class="t">−10°C … +15°C</div>
+              <p class="meta"><span class="scent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.4" cy="14.6" r="4"/><circle cx="15.6" cy="14.6" r="4"/><circle cx="12" cy="8.6" r="4"/><path d="M10.9 7.9l1.1 1 1.1-1"/><path d="M12 4.6c.6-1.3 1.8-2 3.2-2"/></svg><span data-uk="Аромат чорниці." data-en="Blueberry scent.">Аромат чорниці.</span></span> <span data-uk="Мороз, сніг і сіль на дорозі, до 1000 км на одній проварці." data-en="Frost, snow and road salt, up to 1000 km per treatment.">Мороз, сніг і сіль на дорозі, до 1000 км на одній проварці.</span></p>
+              <div class="thumbs" role="group" aria-label="Фото">
+                <button type="button" class="thumb" data-src="/images/diamond-ice-front.webp" aria-pressed="true" aria-label="Фронт пакета"><img src="/images/diamond-ice-front.webp" alt="" loading="lazy" decoding="async"></button>
+                <button type="button" class="thumb" data-src="/images/diamond-ice-back.webp" aria-pressed="false" aria-label="Зворот з етикеткою"><img src="/images/diamond-ice-back.webp" alt="" loading="lazy" decoding="async"></button>
+              </div>
+              <p class="spec">3 хв · 90°C · WS₂ · MoS₂ · h-BN</p>
+              <p class="kit" data-kit></p>
+              <div class="buy"><span class="price" data-price></span><button type="button" class="btn add-btn" data-uk="У кошик" data-en="Add to cart">У кошик</button></div>
+              <a class="kit-link" href="#how" data-uk="Як варити Diamond" data-en="How to wax with Diamond">Як варити Diamond</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" data-tone="pearl" data-uid="diamond-royal-eggs-diamond-pearl">
+          <button type="button" class="panel-toggle" aria-pressed="false" aria-controls="pb-pearl" aria-label="Diamond Pearl, +12°C … +25°C">
+            <svg class="motif" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><circle cx="26" cy="26" r="19"/><path d="M16 22a11 11 0 0 1 8-8"/><path d="M15 29h0"/></svg>
+            <span class="scale" aria-hidden="true"><span>+25°C</span><span class="bar"></span><span>+12°C</span></span>
+            <span class="panel-name" aria-hidden="true">Pearl</span>
+          </button>
+          <div class="panel-body" id="pb-pearl">
+            <figure class="shot"><img src="/images/diamond-pearl-front.webp" width="640" height="858" alt="Diamond Pearl, етикетка" data-alt-uk="Diamond Pearl, етикетка" data-alt-en="Diamond Pearl, label" loading="lazy" decoding="async"></figure>
+            <div class="info">
+              <h3>Royal Eggs Diamond Pearl</h3>
+              <div class="t">+12°C … +25°C</div>
+              <p class="meta"><span class="scent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6.6" rx="2.5" ry="3.9" transform="rotate(0 12 12)"/><ellipse cx="12" cy="6.6" rx="2.5" ry="3.9" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.6" rx="2.5" ry="3.9" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.6" rx="2.5" ry="3.9" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.6" rx="2.5" ry="3.9" transform="rotate(288 12 12)"/><circle cx="12" cy="12" r="1.5"/></svg><span data-uk="Аромат ванілі." data-en="Vanilla scent.">Аромат ванілі.</span></span> <span data-uk="Для велостанка вдома: тиха й чиста робота ланцюга." data-en="For the indoor trainer: a quiet, clean chain.">Для велостанка вдома: тиха й чиста робота ланцюга.</span></p>
+              <p class="spec">3 хв · 90°C · 3X h-BN</p>
+              <p class="kit" data-kit></p>
+              <div class="buy"><span class="price" data-price></span><button type="button" class="btn add-btn" data-uk="У кошик" data-en="Add to cart">У кошик</button></div>
+              <a class="kit-link" href="#how" data-uk="Як варити Diamond" data-en="How to wax with Diamond">Як варити Diamond</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" data-tone="black" data-uid="diamond-royal-eggs-black-diamond">
+          <button type="button" class="panel-toggle" aria-pressed="false" aria-controls="pb-black" aria-label="Black Diamond, +15°C … +45°C">
+            <svg class="motif" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M14 9h24l10 12-22 24L4 21z"/><path d="M4 21h44M19 9l-4 12 11 24 11-24-4-12"/></svg>
+            <span class="scale" aria-hidden="true"><span>+45°C</span><span class="bar"></span><span>+15°C</span></span>
+            <span class="panel-name" aria-hidden="true">Black</span>
+          </button>
+          <div class="panel-body" id="pb-black">
+            <figure class="shot"><img src="/images/diamond-black-front.webp" width="640" height="1010" alt="Black Diamond, пакет, фронт" data-alt-uk="Black Diamond, пакет, фронт" data-alt-en="Black Diamond, pouch, front" loading="lazy" decoding="async"></figure>
+            <div class="info">
+              <h3>Royal Eggs Black Diamond</h3>
+              <div class="t">+15°C … +45°C</div>
+              <p class="meta"><span class="scent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(35 12 12)"><ellipse cx="12" cy="12" rx="5.6" ry="8.2"/><path d="M12.4 4c-2.2 2.6-2.2 5.3 0 8s2.2 5.4-.4 8"/></g></svg><span data-uk="Аромат кави." data-en="Coffee scent.">Аромат кави.</span></span> <span data-uk="Тепло і спека, до 1000 км на одній проварці." data-en="Warm days and heat, up to 1000 km per treatment.">Тепло і спека, до 1000 км на одній проварці.</span></p>
+              <div class="thumbs" role="group" aria-label="Фото">
+                <button type="button" class="thumb" data-src="/images/diamond-black-front.webp" aria-pressed="true" aria-label="Фронт пакета"><img src="/images/diamond-black-front.webp" alt="" loading="lazy" decoding="async"></button>
+                <button type="button" class="thumb" data-src="/images/diamond-black-back.webp" aria-pressed="false" aria-label="Зворот з етикеткою"><img src="/images/diamond-black-back.webp" alt="" loading="lazy" decoding="async"></button>
+              </div>
+              <p class="spec">3 хв · 90°C · WS₂ · MoS₂ · h-BN</p>
+              <p class="kit" data-kit></p>
+              <div class="buy"><span class="price" data-price></span><button type="button" class="btn add-btn" data-uk="У кошик" data-en="Add to cart">У кошик</button></div>
+              <a class="kit-link" href="#how" data-uk="Як варити Diamond" data-en="How to wax with Diamond">Як варити Diamond</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec s-ground dm-how" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-uk="Як варити Diamond" data-en="How to wax with Diamond">Як варити Diamond</h2>
+        <p data-uk="Порядок той самий для всіх трьох сумішей. Як на етикетці пакета." data-en="The same steps for all three blends, as printed on the pouch.">Порядок той самий для всіх трьох сумішей. Як на етикетці пакета.</p>
+      </div>
+      <ol class="dm-steps">
+        <li><b data-uk="Знежирення" data-en="Degrease">Знежирення</b><span data-uk="Ланцюг має бути ідеально чистим і сухим." data-en="The chain must be perfectly clean and dry.">Ланцюг має бути ідеально чистим і сухим.</span></li>
+        <li><b data-uk="Підготовка" data-en="Melt">Підготовка</b><span data-uk="Розплавте сфери до 90°C. Не нагрівайте вище 140°C." data-en="Melt the spheres to 90°C. Do not heat above 140°C.">Розплавте сфери до 90°C. Не нагрівайте вище 140°C.</span></li>
+        <li><b data-uk="Варіння" data-en="Soak">Варіння</b><span data-uk="Занурте ланцюг на 3 хв. Після кожних трьох ланцюгів додайте одну нову сферу." data-en="Soak the chain for 3 min. Add one new sphere after every three chains.">Занурте ланцюг на 3 хв. Після кожних трьох ланцюгів додайте одну нову сферу.</span></li>
+        <li><b data-uk="Застигання" data-en="Cool">Застигання</b><span data-uk="Дайте ланцюгу повністю охолонути." data-en="Let the chain cool completely.">Дайте ланцюгу повністю охолонути.</span></li>
+        <li><b data-uk="Встановлення" data-en="Refit">Встановлення</b><span data-uk="Розробіть ланки й поставте ланцюг на велосипед." data-en="Work the links loose and refit the chain.">Розробіть ланки й поставте ланцюг на велосипед.</span></li>
+      </ol>
+      <ul class="dm-notes">
+        <li><b data-uk="Не фільтруйте суміш." data-en="Do not filter the wax.">Не фільтруйте суміш.</b> <span data-uk="Фільтр забирає WS₂, MoS₂ і нітрид бору, тому в наборі його немає. Чистою суміш тримає чистий ланцюг." data-en="A filter strips out the WS₂, MoS₂ and boron nitride, which is why the kit has none. A clean chain keeps the wax clean.">Фільтр забирає WS₂, MoS₂ і нітрид бору, тому в наборі його немає. Чистою суміш тримає чистий ланцюг.</span></li>
+        <li><b data-uk="Перемішайте перед зануренням." data-en="Stir before each soak.">Перемішайте перед зануренням.</b> <span data-uk="Присадки осідають на дно. Мішайте дерев'яною паличкою, доки не з'явиться воронка, і одразу занурюйте ланцюг." data-en="The additives settle to the bottom. Stir with a wooden stick until a vortex forms, then put the chain in straight away.">Присадки осідають на дно. Мішайте дерев'яною паличкою, доки не з'явиться воронка, і одразу занурюйте ланцюг.</span></li>
+        <li><b data-uk="Вживаний ланцюг." data-en="Used chain.">Вживаний ланцюг.</b> <span data-uk="Без шайби-дегризера: 10 хв в окропі, потім 10 хв в 1 л води з 20 г миючого засобу. Промийте і висушіть." data-en="No degreaser disc: 10 min in boiling water, then 10 min in 1 l of water with 20 g of detergent. Rinse and dry.">Без шайби-дегризера: 10 хв в окропі, потім 10 хв в 1 л води з 20 г миючого засобу. Промийте і висушіть.</span></li>
+        <li><b data-uk="Перші 5–10 км." data-en="First 5–10 km.">Перші 5–10 км.</b> <span data-uk="Перемикання вичавлює надлишок воску. Це нормально, далі ланцюг працює чисто." data-en="Shifting pushes out the excess wax. That is normal; after that the chain runs clean.">Перемикання вичавлює надлишок воску. Це нормально, далі ланцюг працює чисто.</span></li>
+      </ul>
+      <div class="dm-more">
+        <a class="btn btn-dark" href="/how" data-uk="Детальна інструкція" data-en="Full instructions">Детальна інструкція</a>
+        <a class="btn btn-line-dark" href="/#products" data-uk="Лінійка PRO: чотири кольори" data-en="PRO line: four colours">Лінійка PRO: чотири кольори</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="dm-toast" id="dmToast" role="status" aria-live="polite" hidden>
+    <span id="dmToastText"></span>
+    <a href="/#cart" data-uk="Оформити" data-en="Checkout">Оформити</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="/">
+          <span class="logo-mark logo-mark--footer" role="img" aria-label="MAX WAX PRO"></span>
+          <span class="brand-word">MAX WAX <span>PRO</span><sup class="tm">™</sup></span>
+        </a>
+        <div class="foot-motto" lang="la">Supremum Sub Sole</div>
+        <p data-uk="Професійні воскові мастила для велосипедних ланцюгів. Розроблено та вироблено в Україні." data-en="Professional hot wax lubricants for bicycle chains. Designed and made in Ukraine.">Професійні воскові мастила для велосипедних ланцюгів. Розроблено та вироблено в Україні.</p>
+        <div class="foot-social">
+          <a href="https://www.instagram.com/max.waxpro" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.tiktok.com/@maxwaxpro" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.2 1.9 3.8 4.1 4v3.1c-1.5 0-2.9-.4-4.1-1.2v6.4c0 3.6-2.8 6.2-6.2 6.2S4.2 18.9 4.2 15.4c0-3.6 3-6.3 6.6-6.1v3.2c-.3-.1-.6-.1-.9-.1-1.6 0-3 1.3-3 3s1.3 3 3 3 3.1-1.3 3.1-3.2V3h3.6z"/></svg></a>
+          <a href="https://www.youtube.com/@maxwaxpro" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
+          <a href="https://t.me/maxwaxpro" target="_blank" rel="noopener" aria-label="Telegram-канал MAX WAX PRO" title="Telegram-канал"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 3.6 2.9 10.7c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.9-1.3-1.5zM9.2 13.3l9-5.7c.4-.3.8-.1.5.2l-7.5 6.8-.3 3.2-1.7-4.5z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4 data-uk="Продукція" data-en="Products">Продукція</h4>
+          <div><a href="/#products">PRO Blue · Green · Yellow · Red</a></div>
+          <div><a href="/diamond">Royal Eggs Diamond</a></div>
+          <div><a href="/how" data-uk="Як варити" data-en="How to wax">Як варити</a></div>
+          <div><a href="/faq" data-uk="Питання" data-en="FAQ">Питання</a></div>
+        </div>
+        <div class="foot-col">
+          <h4 data-uk="Контакти" data-en="Contacts">Контакти</h4>
+          <div><a href="https://t.me/+UKmDAg-wsNczZWYy" target="_blank" rel="noopener" data-uk="Чат підтримки в Telegram" data-en="Support chat on Telegram">Чат підтримки в Telegram</a></div>
+          <div><span data-uk="Дилерам:" data-en="Dealers:">Дилерам:</span> <a href="/#dealers" data-uk="заявка B2B" data-en="B2B application">заявка B2B</a></div>
+        </div>
+        <div class="foot-col">
+          <h4 data-uk="Правова інформація" data-en="Legal">Правова інформація</h4>
+          <div><a href="/privacy" data-uk="Політика конфіденційності" data-en="Privacy policy">Політика конфіденційності</a></div>
+          <div><a href="/requisites" data-uk="Реквізити для оплати" data-en="Payment details">Реквізити для оплати</a></div>
+          <div><a href="/shipping" data-uk="Міжнародна доставка" data-en="International shipping">Міжнародна доставка</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span data-uk="© 2026 MAX WAX PRO. Торгова марка MAX WAX PRO. Усі права захищені." data-en="© 2026 MAX WAX PRO. MAX WAX PRO is a trademark. All rights reserved.">© 2026 MAX WAX PRO. Торгова марка MAX WAX PRO. Усі права захищені.</span>
+    </div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/380968949414?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%21%20%D0%9F%D0%B8%D1%82%D0%B0%D0%BD%D0%BD%D1%8F%20%D1%89%D0%BE%D0%B4%D0%BE%20MAX%20WAX%20PRO" target="_blank" rel="noopener" aria-label="Написати в WhatsApp / Message us on WhatsApp" title="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.4c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.4-.2z"/></svg></a>
+
+<script src="/site.js"></script>
+<script src="/catalog.js"></script>
+<script>
+// /diamond: ціни й комплект беруться з catalog.js; кошик спільний з головною (localStorage),
+// оформлення на головній: /#cart відкриває кошик.
+(function(){
+  var C = window.MWP_CATALOG || [];
+  var root = document.documentElement;
+  var CART_KEY = 'mwp-cart-v2', CURRENCY_KEY = 'mwp-currency', GEO_KEY = 'mwp-geo-country';
+  var currency = 'UAH';
+  function lang(){ return root.getAttribute('data-lang') === 'en' ? 'en' : 'uk'; }
+  function find(id){ for(var i = 0; i < C.length; i++){ if(C[i].id === id){ return C[i]; } } return null; }
+  function fmt(n, cur){
+    var en = lang() === 'en';
+    if(cur === 'EUR'){ return en ? '€' + n : n + ' €'; }
+    return n.toLocaleString('uk-UA') + ' ' + (en ? 'UAH' : 'грн');
+  }
+  function render(){
+    document.querySelectorAll('.panel[data-uid]').forEach(function(sec){
+      var p = find(sec.getAttribute('data-uid'));
+      if(!p){ return; }
+      var v = p.variants[0];
+      var cur = currency, price = C.priceFor ? C.priceFor(v, cur) : v.price;
+      if(typeof price !== 'number'){ cur = 'UAH'; price = v.price; }
+      sec.querySelector('[data-price]').textContent = fmt(price, cur);
+      sec.querySelector('[data-kit]').textContent = (lang() === 'en' && v.labelEn) ? v.labelEn : v.label;
+    });
+  }
+
+  var toast = document.getElementById('dmToast'), toastText = document.getElementById('dmToastText'), toastTimer;
+  function showToast(name){
+    toastText.textContent = (lang() === 'en' ? 'Added to cart: ' : 'Додано в кошик: ') + name;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.hidden = true; }, 6000);
+  }
+  document.querySelectorAll('.panel .add-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = btn.closest('.panel').getAttribute('data-uid');
+      var p = find(id);
+      if(!p){ return; }
+      var cart = [];
+      try{ cart = JSON.parse(localStorage.getItem(CART_KEY)) || []; }catch(e){}
+      if(!Array.isArray(cart)){ cart = []; }
+      cart.push({ id: id, v: 0 });
+      try{ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }catch(e){}
+      var count = document.getElementById('cartCount');
+      if(count){ count.textContent = cart.length; }
+      var cb = document.querySelector('.cart-btn');
+      if(cb){ cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump'); }
+      showToast(p.name.replace(/^Royal Eggs\s+/, ''));
+    });
+  });
+
+  // Панно як у PRO: відкрите одне; взимку Ice, решту року Black (просто стартовий вибір)
+  var mosaic = document.getElementById('dmMosaic');
+  function openPanel(tone, user){
+    mosaic.querySelectorAll('.panel').forEach(function(el){
+      var on = el.getAttribute('data-tone') === tone;
+      el.classList.toggle('is-open', on);
+      el.querySelector('.panel-toggle').setAttribute('aria-pressed', String(on));
+      if(on){
+        var img = el.querySelector('.shot img'); if(img){ img.removeAttribute('loading'); }
+        if(user && window.matchMedia('(max-width:760px)').matches){
+          var top = el.getBoundingClientRect().top;
+          if(top < 70 || top > window.innerHeight * 0.6){ el.scrollIntoView({ block:'start' }); }
+        }
+      }
+    });
+  }
+  var m = new Date().getMonth() + 1;
+  var hashTone = (location.hash || '').slice(1);
+  openPanel(['ice','pearl','black'].indexOf(hashTone) !== -1 ? hashTone : (m >= 11 || m <= 3 ? 'ice' : 'black'));
+  mosaic.addEventListener('click', function(e){
+    var t = e.target.closest('.panel-toggle');
+    if(t){ openPanel(t.closest('.panel').getAttribute('data-tone'), true); return; }
+    var th = e.target.closest('.thumb');
+    if(th){
+      var img = th.closest('.panel').querySelector('.shot img');
+      img.src = th.getAttribute('data-src');
+      th.parentNode.querySelectorAll('.thumb').forEach(function(b){ b.setAttribute('aria-pressed', String(b === th)); });
+    }
+  });
+  window.addEventListener('hashchange', function(){
+    var h = location.hash.slice(1);
+    if(['ice','pearl','black'].indexOf(h) !== -1){ openPanel(h); document.getElementById('dmMosaic').scrollIntoView({ block:'start' }); }
+  });
+  function syncAlts(){
+    var en = lang() === 'en';
+    document.querySelectorAll('.shot img[data-alt-uk]').forEach(function(i){ i.alt = i.getAttribute(en ? 'data-alt-en' : 'data-alt-uk'); });
+  }
+  syncAlts();
+  if(window.MutationObserver){ new MutationObserver(syncAlts).observe(root, { attributes:true, attributeFilter:['data-lang'] }); }
+
+  // Валюта: як на головній. Не з України: ціни в євро.
+  function setCurrency(c){ currency = c === 'EUR' ? 'EUR' : 'UAH'; render(); }
+  var savedCur, geo;
+  try{ savedCur = localStorage.getItem(CURRENCY_KEY); geo = sessionStorage.getItem(GEO_KEY); }catch(e){}
+  if(savedCur === 'EUR' || savedCur === 'UAH'){ setCurrency(savedCur); }
+  else if(geo){ setCurrency(geo !== 'UA' ? 'EUR' : 'UAH'); }
+  else {
+    render();
+    var testCountry = (location.search.match(/[?&]country=([A-Za-z]{2})/) || [])[1];
+    fetch('/api/geo' + (testCountry ? '?country=' + testCountry : ''), { headers:{ 'Accept':'application/json' } })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if(!d || !d.ok){ return; }
+        try{ sessionStorage.setItem(GEO_KEY, d.country); }catch(e){}
+        setCurrency(d.country !== 'UA' ? 'EUR' : 'UAH');
+      })
+      .catch(function(){});
+  }
+  if(window.MutationObserver){
+    new MutationObserver(render).observe(root, { attributes:true, attributeFilter:['data-lang'] });
+  }
+})();
+</script>
+</body>
+</html>
