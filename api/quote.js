@@ -20,7 +20,7 @@ module.exports = async function handler(req, res) {
   if (!body || typeof body !== 'object' || JSON.stringify(body).length > 20000) {
     return res.status(400).json({ ok: false });
   }
-  var q = await quote(body);
+  var q = await quote(body, { preview: true });
   if (!q.ok) { return res.status(q.status).json({ ok: false, error: q.error }); }
   return res.status(200).json({
     ok: true,
