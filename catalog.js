@@ -85,7 +85,7 @@ var CATALOG = [
   { cat:"diamond", id:"diamond-royal-eggs-diamond-pearl", name:"Royal Eggs Diamond Pearl",
     temp:"+12°C … +25°C, велостанок, нагрів 90°C (3 хв)", tempEn:"+12°C … +25°C, indoor trainer, heat to 90°C (3 min)", photoKey:null,
     scent:"аромат ванілі", scentEn:"vanilla scent",
-    variants:[{label:"Комплект: 500 г (24 сфери) + 2 шайби-дегризери + 2 сфери по 20 г + фіксатор", labelEn:"Kit: 500 g (24 spheres) + 2 degreaser discs + 2 spheres of 20 g + chain holder", price:2150, eur:46}] },
+    variants:[{label:"Комплект: віск 500 г + дегризер + фіксатор ланцюга + серветка + рукавички", labelEn:"Kit: 500 g wax + degreaser + chain holder + cloth + gloves", price:2150, eur:46}] },
 
   // 5. Дегризери
   { cat:"degreaser", id:"degreaser-degreaser-solid-red", name:"Degreaser Solid Red", temp:"Для нових ланцюгів, літо", tempEn:"For new chains, summer", photoKey:null,
