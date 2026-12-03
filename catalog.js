@@ -73,19 +73,19 @@ var CATALOG = [
     variants:[{label:"NB, 500 г", labelEn:"NB, 500 g", price:1737},{label:"Компенсаційні шарики, 250 г", labelEn:"Top-up balls, 250 g", price:901}] },
 
   // 4. Флагман Royal Eggs Diamond (сторінка /diamond). Нагрів 90°C, 3 хв (як на етикетках).
-  // Ціна 2150 грн; 44 € за курсом НБУ на 04.12.2026 (49,06 грн/€), округлено
+  // Ціна 2150 грн; 46 €: на 1 € дорожче за PRO 1 кг (45 €), рішення власника
   { cat:"diamond", id:"diamond-royal-eggs-black-diamond", name:"Royal Eggs Black Diamond",
     temp:"+15°C … +45°C, нагрів 90°C (3 хв)", tempEn:"+15°C … +45°C, heat to 90°C (3 min)", photoKey:"diamond-red",
     scent:"аромат кави", scentEn:"coffee scent",
-    variants:[{label:"Комплект: 500 г (24 сфери) + 2 шайби-дегризери + 2 сфери по 20 г + фіксатор", labelEn:"Kit: 500 g (24 spheres) + 2 degreaser discs + 2 spheres of 20 g + chain holder", price:2150, eur:44}] },
+    variants:[{label:"Комплект: 500 г (24 сфери) + 2 шайби-дегризери + 2 сфери по 20 г + фіксатор", labelEn:"Kit: 500 g (24 spheres) + 2 degreaser discs + 2 spheres of 20 g + chain holder", price:2150, eur:46}] },
   { cat:"diamond", id:"diamond-royal-eggs-ice-diamond", name:"Royal Eggs Ice Diamond",
     temp:"−10°C … +15°C, нагрів 90°C (3 хв)", tempEn:"−10°C … +15°C, heat to 90°C (3 min)", photoKey:"blue",
     scent:"аромат чорниці", scentEn:"blueberry scent",
-    variants:[{label:"Комплект: 500 г (сині сфери) + 2 шайби-дегризери + 2 сфери по 20 г + фіксатор", labelEn:"Kit: 500 g (blue spheres) + 2 degreaser discs + 2 spheres of 20 g + chain holder", price:2150, eur:44}] },
+    variants:[{label:"Комплект: 500 г (сині сфери) + 2 шайби-дегризери + 2 сфери по 20 г + фіксатор", labelEn:"Kit: 500 g (blue spheres) + 2 degreaser discs + 2 spheres of 20 g + chain holder", price:2150, eur:46}] },
   { cat:"diamond", id:"diamond-royal-eggs-diamond-pearl", name:"Royal Eggs Diamond Pearl",
     temp:"+12°C … +25°C, велостанок, нагрів 90°C (3 хв)", tempEn:"+12°C … +25°C, indoor trainer, heat to 90°C (3 min)", photoKey:null,
     scent:"аромат ванілі", scentEn:"vanilla scent",
-    variants:[{label:"Комплект: 500 г (24 сфери) + 2 шайби-дегризери + 2 сфери по 20 г + фіксатор", labelEn:"Kit: 500 g (24 spheres) + 2 degreaser discs + 2 spheres of 20 g + chain holder", price:2150, eur:44}] },
+    variants:[{label:"Комплект: 500 г (24 сфери) + 2 шайби-дегризери + 2 сфери по 20 г + фіксатор", labelEn:"Kit: 500 g (24 spheres) + 2 degreaser discs + 2 spheres of 20 g + chain holder", price:2150, eur:46}] },
 
   // 5. Дегризери
   { cat:"degreaser", id:"degreaser-degreaser-solid-red", name:"Degreaser Solid Red", temp:"Для нових ланцюгів, літо", tempEn:"For new chains, summer", photoKey:null,
