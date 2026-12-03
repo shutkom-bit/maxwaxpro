@@ -1705,7 +1705,7 @@
     }).then(function(res){
       return res.json().catch(function(){ return {}; }).then(function(d){ return { status: res.status, d: d }; });
     }).then(function(r){
-      if(r.d && r.d.ok && /^https:\/\/[a-z0-9.-]*monobank\.ua\//.test(r.d.pageUrl)){
+      if(r.d && r.d.ok && /^https:\/\/(pay\.mbnk\.biz|([a-z0-9-]+\.)*monobank\.ua)\//.test(r.d.pageUrl)){
         try{ sessionStorage.setItem('mwp-pay', JSON.stringify({ invoiceId: r.d.invoiceId, reference: r.d.reference })); }catch(e){}
         window.location.href = r.d.pageUrl;
         return;
