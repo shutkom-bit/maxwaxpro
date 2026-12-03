@@ -284,6 +284,22 @@
 .rv-video svg{color:var(--red);flex:none;}
 
 /* ---------- Ice Diamond ---------- */
+/* тизер лінійки Diamond (сторінка /diamond) */
+.dmt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center;padding:48px;border-radius:var(--radius);color:#f1ede5;background-color:#0f1012;
+  background-image:radial-gradient(120% 90% at 85% 0%,rgba(255,255,255,.07),transparent 60%),linear-gradient(45deg,rgba(255,255,255,.028) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.028) 75%),linear-gradient(45deg,rgba(255,255,255,.028) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.028) 75%);
+  background-size:auto,8px 8px,8px 8px;background-position:0 0,0 0,4px 4px;}
+.dmt-copy{display:flex;flex-direction:column;gap:18px;align-items:flex-start;}
+.dmt-accent{color:#d4ac5c;}
+.s-ground .dmt-copy p{color:#c9c4ba;max-width:46ch;}
+.dmt-btn{background:#d4ac5c;color:#1d1606;}
+.dmt-btn:hover{filter:brightness(1.08);}
+.dmt-packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end;}
+.dmt-pack{display:flex;flex-direction:column;gap:4px;color:#f1ede5;}
+.dmt-pack img{width:100%;height:auto;aspect-ratio:640/1000;object-fit:cover;border-radius:10px;margin-bottom:8px;box-shadow:0 22px 40px -22px rgba(0,0,0,.9);transition:transform .3s var(--ease-out);}
+.dmt-pack b{font-weight:800;}
+.dmt-pack span{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:#a9a49a;}
+@media (hover:hover){ .dmt-pack:hover img{transform:translateY(-4px);} }
+@media (max-width:880px){ .dmt{grid-template-columns:1fr;padding:32px 22px;gap:28px;} .dmt-packs{gap:10px;} }
 .ice-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center;}
 .accent-ice{color:var(--blue);}
 .ice-section .lede{margin-top:16px;max-width:52ch;}
@@ -335,7 +351,7 @@
 <body>
 
 <div class="announce-bar">
-  <a href="#ice-diamond" class="announce-link" data-uk="Новинка: Royal Eggs Ice Diamond, зимова формула вже в каталозі →" data-en="New: Royal Eggs Ice Diamond, the winter formula is now in the catalogue →">Новинка: Royal Eggs Ice Diamond, зимова формула вже в каталозі →</a>
+  <a href="/diamond" class="announce-link" data-uk="Новинка: лінійка Royal Eggs Diamond. Black, Ice і Pearl для велостанка →" data-en="New: the Royal Eggs Diamond line. Black, Ice and Pearl for indoor trainers →">Новинка: лінійка Royal Eggs Diamond. Black, Ice і Pearl для велостанка →</a>
 </div>
 <a class="sale-bar" href="#products" hidden aria-label="">
   <span class="sale-track" aria-hidden="true"></span>
@@ -349,6 +365,7 @@
     </a>
     <nav class="links">
       <a href="#products" data-uk="Воски" data-en="Waxes">Воски</a>
+      <a href="/diamond">Diamond</a>
       <a href="#how" data-uk="Як варити" data-en="How to wax">Як варити</a>
       <a href="about.html" data-uk="Про нас" data-en="About us">Про нас</a>
       <a href="#dealers" data-uk="Дилерам" data-en="Dealers">Дилерам</a>
@@ -372,6 +389,7 @@
   </div>
   <div class="mobile-panel" id="mobilePanel">
     <a href="#products" data-uk="Воски" data-en="Waxes">Воски</a>
+    <a href="/diamond">Diamond</a>
     <a href="#how" data-uk="Як варити" data-en="How to wax">Як варити</a>
     <a href="about.html" data-uk="Про нас" data-en="About us">Про нас</a>
     <a href="#dealers" data-uk="Дилерам" data-en="Dealers">Дилерам</a>
@@ -589,7 +607,7 @@
           </div>
           <label class="field-label" for="rv-product" data-uk="Яку суміш використовуєте" data-en="Which wax do you use">Яку суміш використовуєте</label>
           <select class="field-input" id="rv-product" name="product" required>
-            <option value="" disabled selected data-uk="Оберіть суміш" data-en="Choose a wax">Оберіть суміш</option><option value="PRO Blue">PRO Blue</option><option value="PRO Green">PRO Green</option><option value="PRO Yellow">PRO Yellow</option><option value="PRO Red">PRO Red</option><option value="Royal Eggs Black Diamond">Royal Eggs Black Diamond</option><option value="Royal Eggs Ice Diamond">Royal Eggs Ice Diamond</option><option value="Інше" data-uk="Інше" data-en="Other">Інше</option>
+            <option value="" disabled selected data-uk="Оберіть суміш" data-en="Choose a wax">Оберіть суміш</option><option value="PRO Blue">PRO Blue</option><option value="PRO Green">PRO Green</option><option value="PRO Yellow">PRO Yellow</option><option value="PRO Red">PRO Red</option><option value="Royal Eggs Black Diamond">Royal Eggs Black Diamond</option><option value="Royal Eggs Ice Diamond">Royal Eggs Ice Diamond</option><option value="Royal Eggs Diamond Pearl">Royal Eggs Diamond Pearl</option><option value="Інше" data-uk="Інше" data-en="Other">Інше</option>
           </select>
           <label class="field-label" for="rv-text" data-uk="Ваш відгук" data-en="Your review">Ваш відгук</label>
           <textarea class="field-input" id="rv-text" name="text" rows="5" minlength="20" maxlength="1500" required data-uk-ph="Скільки проїхали, в якій погоді, як ланцюг поводиться" data-en-ph="How far you rode, in what weather, how the chain behaves" placeholder="Скільки проїхали, в якій погоді, як ланцюг поводиться"></textarea>
@@ -606,28 +624,21 @@
   </section>
 
   <!-- 6. ICE DIAMOND -->
-  <section id="ice-diamond" class="sec s-ground ice-section">
-    <div class="wrap ice-grid">
-      <div>
-        <h2>Royal Eggs <span class="accent-ice">Ice Diamond</span></h2>
-        <p class="lede" data-uk="Зимова формула флагманської лінійки для морозу та міжсезоння. Робочий діапазон −10°C…+15°C, аромат замороженої чорниці, ресурс до 1000 км на одній варці." data-en="A winter formula from the flagship line, for frost and off-season riding. Working range −10°C…+15°C, frozen-blueberry scent, up to 1000 km per treatment.">Зимова формула флагманської лінійки для морозу та міжсезоння. Робочий діапазон −10°C…+15°C, аромат замороженої чорниці, ресурс до 1000 км на одній варці.</p>
-        <ul class="ice-list">
-          <li data-uk="Триступенева синергія присадок: WS₂ + MoS₂ + h-BN дає до +5 Вт потужності" data-en="Three-stage additive synergy: WS₂ + MoS₂ + h-BN for up to +5W of power">Триступенева синергія присадок: WS₂ + MoS₂ + h-BN дає до +5 Вт потужності</li>
-          <li data-uk="Гідрофобна плівка стійка до снігу, соляних реагентів та каші на дорозі" data-en="Hydrophobic film resistant to snow, road salt and slush">Гідрофобна плівка стійка до снігу, соляних реагентів та каші на дорозі</li>
-          <li data-uk="Проварка 3 хвилини за температури 95°C, просто й швидко" data-en="A quick, simple 3-minute treatment at 95°C">Проварка 3 хвилини за температури 95°C, просто й швидко</li>
-        </ul>
-        <div class="ice-price-row">
-          <span class="ice-price" data-ice-price>2 100 грн</span>
-          <button class="btn btn-ice add-to-cart-btn" type="button" data-id="diamond-royal-eggs-ice-diamond" data-v="0" data-uk="У кошик" data-en="Add to cart">У кошик</button>
+  <section id="diamond" class="sec s-ground">
+    <span id="ice-diamond" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="dmt">
+        <div class="dmt-copy">
+          <h2>Royal Eggs <span class="dmt-accent">Diamond</span></h2>
+          <p data-uk="Флагманська лінійка у сферах по 500 г. Black Diamond для тепла, Ice Diamond для морозу і Diamond Pearl для велостанка вдома." data-en="The flagship line, in 500 g of wax spheres. Black Diamond for warm days, Ice Diamond for frost and Diamond Pearl for the indoor trainer.">Флагманська лінійка у сферах по 500 г. Black Diamond для тепла, Ice Diamond для морозу і Diamond Pearl для велостанка вдома.</p>
+          <a class="btn dmt-btn" href="/diamond" data-uk="Дивитися лінійку" data-en="See the line">Дивитися лінійку</a>
         </div>
-        <p class="ice-note" data-uk="У комплекті: 500 г воску (24 порційні сфери), 2 бонусні сфери по 20 г, 2 шайби-дегризери, доступ до відеоінструкцій. Зроблено в Україні." data-en="Included: 500 g of wax (24 portioned spheres), 2 bonus 20 g spheres, 2 degreaser discs, access to video instructions. Made in Ukraine.">У комплекті: 500 г воску (24 порційні сфери), 2 бонусні сфери по 20 г, 2 шайби-дегризери, доступ до відеоінструкцій. Зроблено в Україні.</p>
+        <div class="dmt-packs">
+          <a href="/diamond#ice" class="dmt-pack"><img src="/images/diamond-ice-front.webp" width="640" height="1007" alt="" loading="lazy" decoding="async"><b>Ice</b><span>−10…+15°C</span></a>
+          <a href="/diamond#black" class="dmt-pack"><img src="/images/diamond-black-front.webp" width="640" height="1010" alt="" loading="lazy" decoding="async"><b>Black</b><span>+15…+45°C</span></a>
+          <a href="/diamond#pearl" class="dmt-pack"><img src="/images/diamond-pearl-front.webp" width="640" height="858" alt="" loading="lazy" decoding="async"><b>Pearl</b><span data-uk="велостанок" data-en="trainer">велостанок</span></a>
+        </div>
       </div>
-      <dl class="ice-specs">
-        <div><dt data-uk="Робочий діапазон" data-en="Working range">Робочий діапазон</dt><dd>−10°C … +15°C</dd></div>
-        <div><dt data-uk="Ресурс" data-en="Lifespan">Ресурс</dt><dd data-uk="до 1000 км" data-en="up to 1000 km">до 1000 км</dd></div>
-        <div><dt data-uk="Проварка" data-en="Treatment">Проварка</dt><dd data-uk="3 хв, 95°C" data-en="3 min at 95°C">3 хв, 95°C</dd></div>
-        <div><dt data-uk="Комплект" data-en="Kit">Комплект</dt><dd data-uk="500 г, 24 сфери" data-en="500 g, 24 spheres">500 г, 24 сфери</dd></div>
-      </dl>
     </div>
   </section>
 
@@ -787,7 +798,7 @@
         <div class="foot-col">
           <h4 data-uk="Продукція" data-en="Products">Продукція</h4>
           <div><a href="#products">PRO Blue · Green · Yellow · Red</a></div>
-          <div><a href="#ice-diamond">Royal Eggs Ice Diamond</a></div>
+          <div><a href="/diamond">Royal Eggs Diamond</a></div>
           <div><a href="how.html" data-uk="Як варити" data-en="How to wax">Як варити</a></div>
           <div><a href="faq.html">FAQ</a></div>
         </div>
@@ -1342,6 +1353,8 @@
     if(wasOpen && restore !== false && lastFocus && lastFocus.focus){ lastFocus.focus(); }
   }
   document.getElementById('cartBtn').addEventListener('click', function(){ openCart(); });
+  // з інших сторінок (/diamond) кошик відкривається за посиланням /#cart
+  if(location.hash === '#cart'){ setTimeout(openCart, 0); }
   document.getElementById('cartClose').addEventListener('click', function(){ closeCart(); });
   cartOverlay.addEventListener('click', function(){ closeCart(); });
 

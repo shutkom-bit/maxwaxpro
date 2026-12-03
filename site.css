@@ -72,7 +72,7 @@ p,li{text-wrap:pretty;}
 .btn-accent{background:var(--yellow);color:var(--ink-dark);}
 .btn-accent:hover{background:#ffd24a;}
 .btn-dark{background:var(--page-ink);color:var(--ground);}
-.btn-dark:hover{background:#2a3038;}
+.btn-dark:hover{background:color-mix(in srgb,var(--page-ink) 86%,var(--ground));}
 .btn-line{background:transparent;color:inherit;border-color:currentColor;}
 .btn-line:hover{background:rgba(127,127,127,.12);}
 .btn-outline-dark{background:transparent;color:var(--ink);border-color:var(--border);}

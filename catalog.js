@@ -72,13 +72,19 @@ var CATALOG = [
   { cat:"bn", id:"bn-royal-eggs-nb-blue", name:"Royal Eggs NB Blue", temp:"−20°C … +5°C", photoKey:"blue",
     variants:[{label:"NB, 500 г", labelEn:"NB, 500 g", price:1737},{label:"Компенсаційні шарики, 250 г", labelEn:"Top-up balls, 250 g", price:901}] },
 
-  // 4. Флагман Black Diamond / Ice Diamond
+  // 4. Флагман Royal Eggs Diamond (сторінка /diamond). Нагрів 90°C, 3 хв (як на етикетках)
   { cat:"diamond", id:"diamond-royal-eggs-black-diamond", name:"Royal Eggs Black Diamond",
     temp:"+15°C … +45°C, нагрів 90°C (3 хв)", tempEn:"+15°C … +45°C, heat to 90°C (3 min)", photoKey:"diamond-red",
+    scent:"аромат кави", scentEn:"coffee scent",
     variants:[{label:"Комплект: 500 г + дегризер + 2×20 г + фіксатор", labelEn:"Kit: 500 g + degreaser + 2×20 g + fixative", price:2100, eur:45}] },
   { cat:"diamond", id:"diamond-royal-eggs-ice-diamond", name:"Royal Eggs Ice Diamond",
     temp:"−10°C … +15°C, нагрів 90°C (3 хв)", tempEn:"−10°C … +15°C, heat to 90°C (3 min)", photoKey:"blue",
+    scent:"аромат чорниці", scentEn:"blueberry scent",
     variants:[{label:"Комплект: 500 г (сині кульки) + дегризер + 2×20 г + фіксатор", labelEn:"Kit: 500 g (blue balls) + degreaser + 2×20 g + fixative", price:2100, eur:45}] },
+  { cat:"diamond", id:"diamond-royal-eggs-diamond-pearl", name:"Royal Eggs Diamond Pearl",
+    temp:"+12°C … +25°C, велостанок, нагрів 90°C (3 хв)", tempEn:"+12°C … +25°C, indoor trainer, heat to 90°C (3 min)", photoKey:null,
+    scent:"аромат ванілі", scentEn:"vanilla scent",
+    variants:[{label:"Комплект: 500 г + дегризер + 2×20 г + фіксатор", labelEn:"Kit: 500 g + degreaser + 2×20 g + fixative", price:2100, eur:45}] },
 
   // 5. Дегризери
   { cat:"degreaser", id:"degreaser-degreaser-solid-red", name:"Degreaser Solid Red", temp:"Для нових ланцюгів, літо", tempEn:"For new chains, summer", photoKey:null,
