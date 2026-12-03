@@ -160,7 +160,6 @@
 .panel[data-tone="yellow"] .add-btn{color:var(--yellow);}
 .add-btn:hover{filter:brightness(1.06);}
 .kit-link{font-size:.86rem;color:var(--on-soft);text-decoration:underline;text-underline-offset:3px;width:max-content;}
-.panel .ship-perk{margin:0;font-size:.86rem;color:var(--on-soft);max-width:44ch;}
 .kit-link:hover{color:var(--on);}
 
 @media (max-width:1060px){
@@ -922,8 +921,8 @@
   function renderMosaic(){
     var lang = currentLang();
     var L = lang === 'en'
-      ? { perk:'Delivery costs the same up to 2 kg: 2 bags ship for the price of one.', add:'Add to cart', size:'Pack size', kit:"What's in the box", km:'600+ km per treatment', comp:'WS₂ · MoS₂ · h-BN', compSub:'additives', range:'range', shots:'Photos' }
-      : { perk:'Доставка до 2 кг коштує однаково: 2 пакети їдуть за ціною доставки одного.', add:'У кошик', size:'Фасування', kit:'Що в комплекті', km:'600+ км на одній проварці', comp:'WS₂ · MoS₂ · h-BN', compSub:'присадки', range:'діапазон', shots:'Фото' };
+      ? { add:'Add to cart', size:'Pack size', kit:"What's in the box", km:'600+ km per treatment', comp:'WS₂ · MoS₂ · h-BN', compSub:'additives', range:'range', shots:'Photos' }
+      : { add:'У кошик', size:'Фасування', kit:'Що в комплекті', km:'600+ км на одній проварці', comp:'WS₂ · MoS₂ · h-BN', compSub:'присадки', range:'діапазон', shots:'Фото' };
 
     mosaicEl.innerHTML = PANELS.map(function(p){
       var tone = toneOf(p);
@@ -964,7 +963,6 @@
                 '<span class="price" data-price-for="' + p.id + '">' + priceMarkup(p.variants[vi]) + '</span>' +
                 '<button type="button" class="btn add-btn" data-uid="' + p.id + '">' + L.add + '</button>' +
               '</div>' +
-              '<p class="ship-perk">' + L.perk + '</p>' +
               '<a class="kit-link" href="#kit">' + L.kit + '</a>' +
             '</div>' +
           '</div>' +
