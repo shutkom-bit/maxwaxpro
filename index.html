@@ -747,8 +747,12 @@
       <textarea class="field-input" id="co-comment" maxlength="1000" name="comment" data-uk-ph="Коментар до замовлення (необовʼязково)" data-en-ph="Order comment (optional)" placeholder="Коментар до замовлення (необовʼязково)" rows="2"></textarea>
       <p class="co-error" id="coError" role="alert" hidden></p>
       <button type="submit" class="btn btn-accent full-btn" data-uk="Підтвердити замовлення →" data-en="Confirm order →">Підтвердити замовлення →</button>
-      <button type="button" class="btn btn-outline-dark full-btn co-pay" id="coPayBtn" data-uk="Оплатити карткою онлайн" data-en="Pay by card online">Оплатити карткою онлайн</button>
-      <p class="checkout-note" data-uk="Оплата на захищеній сторінці monobank. Доставка вже в сумі. Дані картки бачить лише банк." data-en="Payment on the secure monobank page. Delivery is included in the total. Only the bank sees your card details.">Оплата на захищеній сторінці monobank. Доставка вже в сумі. Дані картки бачить лише банк.</p>
+      <div class="co-paybox" id="coPayBox" hidden>
+        <p class="co-quote" id="coQuote"></p>
+        <p class="co-hint" id="coDuty" hidden></p>
+        <button type="button" class="btn btn-outline-dark full-btn co-pay" id="coPayBtn">Оплатити карткою онлайн</button>
+        <p class="checkout-note" data-uk="Оплата на захищеній сторінці monobank. Дані картки бачить лише банк." data-en="Payment on the secure monobank page. Only the bank sees your card details.">Оплата на захищеній сторінці monobank. Дані картки бачить лише банк.</p>
+      </div>
       <p class="checkout-note" id="checkoutNote">Замовлення надійде нам напряму із сайту, нічого додатково відправляти не потрібно. Або оплатіть одразу за <a href="requisites.html">реквізитами</a>.</p>
       <p class="checkout-note"><button type="button" class="link-btn" id="policiesBtn" data-uk="Умови та політики" data-en="Terms and policies">Умови та політики</button></p>
     </form>
@@ -1590,6 +1594,70 @@
       });
   });
 
+  // Доставка й сума до оплати (api/quote.js). Немає тарифу для адреси або ваги
+  // товару: блок онлайн-оплати ховаємо, лишається звичайне замовлення.
+  var coQuoteTimer = null, coQuoteSeq = 0, coLastQuote = null;
+  function coMoney(n, cur){
+    var en = currentLang() === 'en';
+    if(cur === 'EUR'){ return en ? '€' + n : n + ' €'; }
+    return n.toLocaleString('uk-UA') + ' ' + (en ? 'UAH' : 'грн');
+  }
+  function coRenderQuote(){
+    var box = document.getElementById('coPayBox');
+    var q = coLastQuote;
+    if(!q){ box.hidden = true; return; }
+    var en = currentLang() === 'en';
+    document.getElementById('coQuote').textContent = en
+      ? 'Nova Post delivery: ' + coMoney(q.shipping, q.currency) + '. Total to pay: ' + coMoney(q.total, q.currency) + '.'
+      : 'Доставка Новою поштою: ' + coMoney(q.shipping, q.currency) + '. Разом до оплати: ' + coMoney(q.total, q.currency) + '.';
+    document.getElementById('coPayBtn').textContent = en ? 'Pay ' + coMoney(q.total, q.currency) + ' by card' : 'Оплатити ' + coMoney(q.total, q.currency) + ' карткою';
+    var duty = document.getElementById('coDuty'), code = coCountryEl.value;
+    if(code === 'UA'){ duty.hidden = true; }
+    else {
+      duty.hidden = false;
+      if(q.eu){
+        duty.textContent = en
+          ? 'Import taxes are not included and are paid by the recipient on delivery: your country\'s VAT, the EU customs duty of €3 and the EU handling fee of €2 per type of product, plus the carrier\'s customs clearance fee.'
+          : 'Податки країни отримувача в суму не входять, їх сплачує отримувач при отриманні: ПДВ вашої країни, мито ЄС 3 € і збір ЄС 2 € за кожен вид товару, а також митне оформлення перевізника.';
+      } else if(code === 'MD'){
+        duty.textContent = en
+          ? 'Import taxes are not included and are paid by the recipient on delivery: 20% VAT in Moldova, plus the carrier\'s customs clearance fee.'
+          : 'Податки країни отримувача в суму не входять, їх сплачує отримувач при отриманні: ПДВ 20% у Молдові, а також митне оформлення перевізника.';
+      } else {
+        duty.textContent = en
+          ? 'Import duties and taxes of your country are not included and are paid by the recipient on delivery.'
+          : 'Мита й податки країни отримувача в суму не входять, їх сплачує отримувач при отриманні.';
+      }
+    }
+    box.hidden = false;
+  }
+  function coFetchQuote(){
+    var seq = ++coQuoteSeq;
+    var f = document.getElementById('checkoutForm');
+    if(!cart.length){ coLastQuote = null; return coRenderQuote(); }
+    fetch('/api/quote', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(coPayload(f))
+    }).then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if(seq !== coQuoteSeq){ return; }
+        coLastQuote = d && d.ok ? d : null;
+        coRenderQuote();
+      })
+      .catch(function(){ if(seq === coQuoteSeq){ coLastQuote = null; coRenderQuote(); } });
+  }
+  function coScheduleQuote(){
+    clearTimeout(coQuoteTimer);
+    coQuoteTimer = setTimeout(coFetchQuote, 200);
+  }
+  document.querySelectorAll('#checkoutForm input[name="delivery"]').forEach(function(r){ r.addEventListener('change', coScheduleQuote); });
+  coCountryEl.addEventListener('change', coScheduleQuote);
+  document.getElementById('checkoutBtn').addEventListener('click', coScheduleQuote);
+  if(window.MutationObserver){
+    new MutationObserver(function(){ if(coLastQuote){ coRenderQuote(); } }).observe(document.documentElement, { attributes:true, attributeFilter:['data-lang'] });
+  }
+
   // Онлайн-оплата monobank (api/pay.js): сервер сам рахує товари й доставку,
   // створює рахунок і повертає адресу захищеної сторінки оплати банку.
   var coPayBtn = document.getElementById('coPayBtn');
@@ -1618,6 +1686,7 @@
         return;
       }
       if(r.status === 409 || r.status === 503){
+        coLastQuote = null; coRenderQuote();
         return again(en
           ? 'Online payment is not available for this address yet. Press "Confirm order" and a manager will calculate delivery and send an invoice.'
           : 'Для цієї адреси онлайн-оплата поки недоступна. Натисніть «Підтвердити замовлення», і менеджер розрахує доставку та надішле рахунок.');

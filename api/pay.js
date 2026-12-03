@@ -1,16 +1,14 @@
 /* ---------------------------------------------------------------
    POST /api/pay: онлайн-оплата карткою через monobank.
    1. Перевіряє замовлення й рахує суму ТІЛЬКИ за catalog.js.
-   2. Додає доставку (lib/shipping.js). Немає тарифу: 409, рахує менеджер.
+   2. Додає доставку (lib/quote.js, lib/shipping.js). Немає тарифу: 409, рахує менеджер.
    3. Створює рахунок monobank і пересилає замовлення в Make
       з позначкою «очікує оплату».
    4. Повертає браузеру адресу сторінки оплати monobank.
    Змінні Vercel: MONO_TOKEN, MAKE_WEBHOOK_URL, MAKE_API_KEY.
    --------------------------------------------------------------- */
 var crypto = require('crypto');
-var CATALOG = require('../catalog.js');
-var buildOrder = require('../lib/order.js').buildOrder;
-var shippingFor = require('../lib/shipping.js').shippingFor;
+var quote = require('../lib/quote.js').quote;
 var mono = require('../lib/mono.js');
 var guard = require('../lib/guard.js');
 var sendToMake = require('../lib/make.js').sendToMake;
@@ -35,18 +33,9 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ ok: false, error: 'bad_request' });
   }
 
-  var result = buildOrder(body, CATALOG);
-  if (!result.ok) { return res.status(400).json({ ok: false, error: result.error }); }
-  if (result.spam) { return res.status(400).json({ ok: false, error: 'bad_request' }); }
-  var order = result.payload;
-
-  var ship = shippingFor({
-    countryCode: order.countryCode,
-    delivery: order.delivery,
-    currency: order.currency,
-    items: (body.items || []).map(function (i) { return { id: i.id, v: Number(i.v) }; })
-  });
-  if (!ship.ok) { return res.status(409).json({ ok: false, error: 'shipping_manual' }); }
+  var q = await quote(body);
+  if (!q.ok) { return res.status(q.status).json({ ok: false, error: q.error }); }
+  var order = q.order, ship = q.ship;
 
   var unit = order.currency === 'EUR' ? ' €' : ' грн';
   var goods = order.total;
@@ -75,6 +64,7 @@ module.exports = async function handler(req, res) {
   order.invoiceId = invoice.invoiceId;
   order.goodsTotal = goods;
   order.shippingCost = ship.amount;
+  order.shippingCostUah = ship.uah;
   order.parcelWeightG = ship.weight;
   order.total = total;
   order.totalText = total + unit;
