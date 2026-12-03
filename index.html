@@ -781,7 +781,6 @@
     <select class="field-input" id="policiesSelect">
       <option value="shipping" data-uk="Доставка, оплата та повернення" data-en="Shipping, payment and returns">Доставка, оплата та повернення</option>
       <option value="privacy" data-uk="Політика конфіденційності" data-en="Privacy policy">Політика конфіденційності</option>
-      <option value="requisites" data-uk="Продавець і контакти" data-en="Seller and contacts">Продавець і контакти</option>
     </select>
     <div class="policies-body prose legal" id="policiesBody" tabindex="0"></div>
   </div>
@@ -820,7 +819,6 @@
         <div class="foot-col">
           <h4 data-uk="Правова інформація" data-en="Legal">Правова інформація</h4>
           <div><a href="privacy.html" data-uk="Політика конфіденційності" data-en="Privacy policy">Політика конфіденційності</a></div>
-          <div><a href="requisites.html" data-uk="Продавець і контакти" data-en="Seller and contacts">Продавець і контакти</a></div>
           <div><a href="/shipping" data-uk="Міжнародна доставка" data-en="International shipping">Міжнародна доставка</a></div>
         </div>
       </div>
@@ -1990,10 +1988,7 @@
       var doc = new DOMParser().parseFromString(html, 'text/html');
       var part;
       if(key === 'shipping'){ part = doc.querySelector(en ? '.legal.only-en' : '.legal.only-uk'); }
-      else if(key === 'requisites'){
-        part = doc.createElement('div');
-        ['.req-card', '.req-note'].forEach(function(sel){ var el = doc.querySelector(sel); if(el){ part.appendChild(el); } });
-      } else { part = doc.querySelector('.legal'); }
+      else { part = doc.querySelector('.legal'); }
       if(!part){ throw new Error('empty'); }
       // мова для блоків із data-uk / data-en
       part.querySelectorAll('[data-en-html]').forEach(function(el){ el.innerHTML = el.getAttribute(en ? 'data-en-html' : 'data-uk-html'); });

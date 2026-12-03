@@ -1,5 +1,8 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/requisites", "destination": "/", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -313,17 +313,9 @@ input,textarea,select{caret-color:var(--yellow);}
 .p-add{min-height:42px;padding:10px 14px;}
 
 /* реквізити */
-.req-card{border-radius:var(--radius);background:var(--card);border:1px solid var(--light-border);border-top:4px solid var(--wall);padding:6px 28px;max-width:720px;}
-.req-row{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--light-border);flex-wrap:wrap;}
-.req-row:last-child{border-bottom:none;}
-.req-k{color:var(--ink-dark-soft);font-size:.9rem;}
-.req-v{font-weight:600;color:var(--page-ink);text-align:right;}
-.req-v.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.02em;font-variant-numeric:tabular-nums;}
-.req-note{margin-top:22px;max-width:62ch;}
 .pay-ref{margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:.9rem;color:var(--ink-soft);}
 .pay-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;}
-.req-note a,.legal a{text-decoration:underline;text-underline-offset:3px;}
-@media (max-width:560px){ .req-card{padding:4px 18px;} .req-row{flex-direction:column;gap:4px;} .req-v{text-align:left;} .req-v.mono{word-break:break-all;} }
+.legal a{text-decoration:underline;text-underline-offset:3px;}
 
 /* юридичний текст */
 .legal h2{font-size:clamp(1.1rem,1.8vw,1.3rem);margin:40px 0 14px;}
@@ -411,7 +403,6 @@ select.field-input{appearance:auto;cursor:pointer;}
 .policies-card{max-width:640px;}
 .policies-body{max-height:60vh;overflow-y:auto;margin-top:6px;padding-right:6px;font-size:.92rem;}
 .policies-body h2{font-size:1.05rem;margin:22px 0 10px;}
-.policies-body .req-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);}
 @media (max-width:420px){ .co-row{grid-template-columns:1fr;gap:0;} }
 
 .co-check{display:flex;align-items:flex-start;gap:10px;font-size:.84rem;color:var(--ink-soft);margin:-2px 0 12px;cursor:pointer;line-height:1.35;}
