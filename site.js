@@ -68,6 +68,30 @@
     }, { threshold:[0, 0.25, 0.5] }).observe(heroEl);
   }
 
+  // Поява блоків під час прокрутки. Лише те, що нижче першого екрана, і без анімації,
+  // якщо людина просила менше руху. Сусідні картки з'являються з невеликим кроком.
+  var REVEAL = '.sec-head,.why-shot,.step,.kit,.kit-extra,.rv-track,.rv-write-head,.ice-specs,.form-card,.card,.p-card,.req-card,.contact-box,.quote,.tone';
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(window.IntersectionObserver && !calm){
+    var revealIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting){ return; }
+        var el = e.target;
+        revealIO.unobserve(el);
+        el.classList.add('in');
+        setTimeout(function(){ el.classList.remove('reveal', 'in'); el.style.removeProperty('--rd'); }, 1000);
+      });
+    }, { rootMargin:'0px 0px -8% 0px' });
+    document.querySelectorAll(REVEAL).forEach(function(el){
+      if(el.closest('[hidden]') || el.getBoundingClientRect().top < window.innerHeight){ return; }
+      var sibs = Array.prototype.filter.call(el.parentNode.children, function(c){ return c.matches(REVEAL); });
+      var i = sibs.indexOf(el);
+      if(i > 0){ el.style.setProperty('--rd', Math.min(i, 4) * 80 + 'ms'); }
+      el.classList.add('reveal');
+      revealIO.observe(el);
+    });
+  }
+
   if(HOME){ return; }
 
   // ---------------- внутрішні сторінки ----------------
