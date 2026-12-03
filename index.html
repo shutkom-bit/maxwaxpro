@@ -727,9 +727,9 @@
       </div>
       <p class="co-hint" id="coLatinHint" hidden data-uk="Для міжнародної накладної заповніть латиницею, як у закордонному паспорті." data-en="Please use Latin letters, as in your passport.">Для міжнародної накладної заповніть латиницею, як у закордонному паспорті.</p>
 
-      <div class="co-abroad" hidden>
+      <div class="co-abroad">
         <div class="co-radio" role="radiogroup" aria-label="Спосіб доставки / Delivery method">
-          <label><input type="radio" name="delivery" value="branch" checked> <span data-uk="Відділення або поштомат Nova Post" data-en="Nova Post branch or parcel locker">Відділення або поштомат Nova Post</span></label>
+          <label><input type="radio" name="delivery" value="branch" checked> <span id="coBranchLabel" data-uk="Відділення або поштомат Nova Post" data-en="Nova Post branch or parcel locker">Відділення або поштомат Nova Post</span></label>
           <label><input type="radio" name="delivery" value="courier"> <span data-uk="Курʼєром на адресу" data-en="Courier to your address">Курʼєром на адресу</span></label>
         </div>
       </div>
@@ -746,14 +746,14 @@
 <div class="hp-field" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
       <textarea class="field-input" id="co-comment" maxlength="1000" name="comment" data-uk-ph="Коментар до замовлення (необовʼязково)" data-en-ph="Order comment (optional)" placeholder="Коментар до замовлення (необовʼязково)" rows="2"></textarea>
       <p class="co-error" id="coError" role="alert" hidden></p>
-      <button type="submit" class="btn btn-accent full-btn" data-uk="Підтвердити замовлення →" data-en="Confirm order →">Підтвердити замовлення →</button>
       <div class="co-paybox" id="coPayBox" hidden>
         <p class="co-quote" id="coQuote"></p>
         <p class="co-hint co-room" id="coRoom" hidden></p>
         <p class="co-hint" id="coDuty" hidden></p>
-        <button type="button" class="btn btn-outline-dark full-btn co-pay" id="coPayBtn">Оплатити карткою онлайн</button>
+        <button type="button" class="btn btn-accent full-btn co-pay" id="coPayBtn">Оплатити карткою онлайн</button>
         <p class="checkout-note" data-uk="Оплата на захищеній сторінці monobank. Дані картки бачить лише банк." data-en="Payment on the secure monobank page. Only the bank sees your card details.">Оплата на захищеній сторінці monobank. Дані картки бачить лише банк.</p>
       </div>
+      <button type="submit" class="btn btn-accent full-btn" id="coSubmitBtn" data-uk="Підтвердити замовлення →" data-en="Confirm order →">Підтвердити замовлення →</button>
       <p class="checkout-note" id="checkoutNote">Замовлення надійде нам напряму із сайту, нічого додатково відправляти не потрібно. Або оплатіть одразу за <a href="requisites.html">реквізитами</a>.</p>
       <p class="checkout-note"><button type="button" class="link-btn" id="policiesBtn" data-uk="Умови та політики" data-en="Terms and policies">Умови та політики</button></p>
     </form>
@@ -1451,18 +1451,22 @@
     if(!coCountryEl){ return; }
     if(!coCountryEl.options.length){ fillCountries(); }
     var en = currentLang() === 'en', abroad = coAbroad(), courier = coDelivery() === 'courier';
-    document.querySelector('.co-abroad').hidden = !abroad;
+    // Спосіб доставки обирають і в Україні: відділення або курʼєр на адресу
+    var bl = document.getElementById('coBranchLabel');
+    bl.setAttribute('data-uk', abroad ? 'Відділення або поштомат Nova Post' : 'Відділення або поштомат Нової пошти');
+    bl.setAttribute('data-en', abroad ? 'Nova Post branch or parcel locker' : 'Nova Poshta branch or parcel locker');
+    bl.textContent = bl.getAttribute(en ? 'data-en' : 'data-uk');
     document.getElementById('coLatinHint').hidden = !abroad;
     var addr = document.getElementById('co-address'), pc = document.getElementById('co-postcode');
     document.getElementById('co-phone').placeholder = abroad ? (en ? 'WhatsApp number with country code' : 'Номер WhatsApp з кодом країни') : (en ? 'Phone' : 'Телефон');
-    if(!abroad){
+    if(!abroad && !courier){
       addr.placeholder = en ? 'Nova Poshta branch or parcel locker number' : 'Номер відділення або поштомата Нової пошти';
     } else if(courier){
       addr.placeholder = en ? 'Street, house, apartment' : 'Вулиця, будинок, квартира';
     } else {
       addr.placeholder = en ? 'Nova Post branch or parcel locker (number or address)' : 'Відділення або поштомат Nova Post (номер або адреса)';
     }
-    addr.setAttribute('autocomplete', abroad && courier ? 'street-address' : 'off');
+    addr.setAttribute('autocomplete', courier ? 'street-address' : 'off');
     pc.parentNode.hidden = !abroad;
   }
   coCountryEl.addEventListener('change', function(){
@@ -1509,8 +1513,8 @@
     var countryCode = coCountryEl.value;
     var name = (f.firstName.value.trim() + ' ' + f.lastName.value.trim()).trim();
     var phone = f.phone.value, email = f.email.value.trim(), comment = f.comment.value;
-    var delivery = abroad ? coDelivery() : 'np';
-    var deliveryUk = abroad ? (delivery === 'courier' ? 'курʼєр' : 'відділення Nova Post') : 'Нова пошта';
+    var delivery = abroad ? coDelivery() : (coDelivery() === 'courier' ? 'courier' : 'np');
+    var deliveryUk = delivery === 'courier' ? 'курʼєр' : (abroad ? 'відділення Nova Post' : 'Нова пошта');
     var city = [countryName(countryCode, 'uk'), (abroad ? f.postcode.value.trim() + ' ' : '') + f.city.value.trim(), f.address.value.trim() + ' (' + deliveryUk + ')'].join(', ');
     var cur = cartCurrency();
     return {
@@ -1544,8 +1548,8 @@
     var countryCode = coCountryEl.value;
     var name = (f.firstName.value.trim() + ' ' + f.lastName.value.trim()).trim();
     var phone = f.phone.value, email = f.email.value.trim(), comment = f.comment.value;
-    var delivery = abroad ? coDelivery() : 'np';
-    var deliveryUk = abroad ? (delivery === 'courier' ? 'курʼєр' : 'відділення Nova Post') : 'Нова пошта';
+    var delivery = abroad ? coDelivery() : (coDelivery() === 'courier' ? 'courier' : 'np');
+    var deliveryUk = delivery === 'courier' ? 'курʼєр' : (abroad ? 'відділення Nova Post' : 'Нова пошта');
     var city = [countryName(countryCode, 'uk'), (abroad ? f.postcode.value.trim() + ' ' : '') + f.city.value.trim(), f.address.value.trim() + ' (' + deliveryUk + ')'].join(', ');
 
     var cur = cartCurrency();
@@ -1606,6 +1610,13 @@
   function coRenderQuote(){
     var box = document.getElementById('coPayBox');
     var q = coLastQuote;
+    // Є онлайн-оплата: головна кнопка «Оплатити», замовлення без оплати другорядне
+    var sb = document.getElementById('coSubmitBtn');
+    sb.classList.toggle('btn-accent', !q);
+    sb.classList.toggle('btn-outline-dark', !!q);
+    sb.setAttribute('data-uk', q ? 'Замовити без онлайн-оплати' : 'Підтвердити замовлення →');
+    sb.setAttribute('data-en', q ? 'Order without paying online' : 'Confirm order →');
+    if(!sb.disabled){ sb.textContent = sb.getAttribute(currentLang() === 'en' ? 'data-en' : 'data-uk'); }
     if(!q){ box.hidden = true; return; }
     var en = currentLang() === 'en';
     document.getElementById('coQuote').textContent = en
