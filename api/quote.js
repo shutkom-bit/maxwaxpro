@@ -28,6 +28,7 @@ module.exports = async function handler(req, res) {
     goods: q.order.total,
     shipping: q.ship.amount,
     total: q.order.total + q.ship.amount,
-    eu: EU.indexOf(q.order.countryCode) !== -1
+    eu: EU.indexOf(q.order.countryCode) !== -1,
+    roomG: q.ship.roomG > 0 ? q.ship.roomG : 0
   });
 };

@@ -401,6 +401,7 @@ select.field-input{appearance:auto;cursor:pointer;}
 .co-paybox{margin-top:14px;padding-top:14px;border-top:1px solid var(--border);}
 .co-quote{font-weight:600;font-size:.92rem;margin:0 0 6px;}
 .co-paybox .co-hint{margin:0 0 4px;}
+.co-paybox .co-room{color:var(--ink);}
 .co-pay{margin-top:10px;}
 .link-btn{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
 .policies-overlay{z-index:210;}

@@ -749,6 +749,7 @@
       <button type="submit" class="btn btn-accent full-btn" data-uk="Підтвердити замовлення →" data-en="Confirm order →">Підтвердити замовлення →</button>
       <div class="co-paybox" id="coPayBox" hidden>
         <p class="co-quote" id="coQuote"></p>
+        <p class="co-hint co-room" id="coRoom" hidden></p>
         <p class="co-hint" id="coDuty" hidden></p>
         <button type="button" class="btn btn-outline-dark full-btn co-pay" id="coPayBtn">Оплатити карткою онлайн</button>
         <p class="checkout-note" data-uk="Оплата на захищеній сторінці monobank. Дані картки бачить лише банк." data-en="Payment on the secure monobank page. Only the bank sees your card details.">Оплата на захищеній сторінці monobank. Дані картки бачить лише банк.</p>
@@ -1611,6 +1612,15 @@
       ? 'Nova Post delivery: ' + coMoney(q.shipping, q.currency) + '. Total to pay: ' + coMoney(q.total, q.currency) + '.'
       : 'Доставка Новою поштою: ' + coMoney(q.shipping, q.currency) + '. Разом до оплати: ' + coMoney(q.total, q.currency) + '.';
     document.getElementById('coPayBtn').textContent = en ? 'Pay ' + coMoney(q.total, q.currency) + ' by card' : 'Оплатити ' + coMoney(q.total, q.currency) + ' карткою';
+    // Коробка до 2 кг коштує однаково: підказуємо, що ще влазить без доплати
+    var room = document.getElementById('coRoom'), g = q.roomG || 0;
+    if(g >= 500){
+      var add = g >= 1000 ? (en ? 'another 1 kg bag' : 'ще пакет 1 кг') : (en ? 'another 500 g bag' : 'ще пакет 500 г');
+      room.textContent = en
+        ? 'Delivery costs the same up to 2 kg, so ' + add + ' ships at no extra delivery cost.'
+        : 'Доставка до 2 кг коштує однаково, тож ' + add + ' поїде без доплати за доставку.';
+      room.hidden = false;
+    } else { room.hidden = true; }
     var duty = document.getElementById('coDuty'), code = coCountryEl.value;
     if(code === 'UA'){ duty.hidden = true; }
     else {
