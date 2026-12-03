@@ -101,7 +101,14 @@ var CATALOG = [
 
   // 6. Набір Ultimate
   { cat:"sets", id:"sets-ultimate-set", name:"Ultimate Set", temp:"Блок 320 г + комплект обслуговування", tempEn:"320 g block + service kit", photoKey:"grey",
-    variants:[{label:"WS₂ + MoS₂ + NB, дегризер, 2×20 г", labelEn:"WS₂ + MoS₂ + NB, degreaser, 2×20 g", price:1700}] }
+    variants:[{label:"WS₂ + MoS₂ + NB, дегризер, 2×20 г", labelEn:"WS₂ + MoS₂ + NB, degreaser, 2×20 g", price:1700}] },
+
+  // 7. ТЕСТ ОПЛАТИ (тимчасово, 03.12.2026). На сайті не видно: з'являється лише за
+  // посиланням /?testpay. Після перевірки оплати monobank видалити цей товар,
+  // його вагу в lib/shipping.js і фото images/test-degreaser-sphere.jpg.
+  { cat:"test", id:"test-degreaser-sphere", name:"Тест оплати: сфера-дегризер", temp:"Тестовий товар для перевірки оплати", tempEn:"Test item for checking payment",
+    gallery:[{src:"images/test-degreaser-sphere.jpg", alt:"сфера-дегризер", altEn:"degreaser sphere"}],
+    variants:[{label:"1 сфера", labelEn:"1 sphere", price:1}] }
 ];
 // Акція. Поки триває (до SALE.until), діє variant.sale замість variant.price.
 // Після дати ціни повертаються самі; щоб прибрати акцію раніше, поставте active:false.
