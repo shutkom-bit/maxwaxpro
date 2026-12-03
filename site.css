@@ -93,7 +93,7 @@ header{background:var(--wall-deep);border-bottom:1px solid var(--border);positio
 .brand-word{font-weight:800;font-size:1.25rem;letter-spacing:-0.01em;color:var(--ink);white-space:nowrap;}
 .brand-word span{color:var(--yellow);}
 nav.links{display:flex;gap:26px;}
-nav.links a{font-size:.92rem;color:var(--ink-soft);padding:6px 0;border-bottom:2px solid transparent;transition:color .15s ease,border-color .15s ease;}
+nav.links a{white-space:nowrap;font-size:.92rem;color:var(--ink-soft);padding:6px 0;border-bottom:2px solid transparent;transition:color .15s ease,border-color .15s ease;}
 nav.links a:hover{color:var(--ink);border-color:var(--yellow);}
 .nav-right{display:flex;align-items:center;gap:12px;}
 .lang-toggle{display:flex;border:1px solid var(--border);border-radius:var(--pill);overflow:hidden;}
@@ -116,14 +116,15 @@ nav.links a:hover{color:var(--ink);border-color:var(--yellow);}
 .mobile-panel a:last-of-type{border-bottom:none;}
 .mobile-panel-lang{display:flex;gap:8px;margin-top:14px;}
 .mobile-panel-lang .lang-btn{flex:1;border:1px solid var(--border);border-radius:var(--pill);padding:10px 0;}
-@media (max-width:860px){
+/* меню довге (PRO Wax, Diamond Wax): гамбургер до 1080px */
+@media (max-width:1080px){
   nav.links{display:none;}
   .nav-right > .lang-toggle{display:none;}
   .menu-toggle{display:flex;}
   .cart-btn > span:not(.cart-count){display:none;}
   .cart-btn{padding:10px 12px;}
 }
-@media (min-width:861px){ .mobile-panel{display:none !important;} }
+@media (min-width:1081px){ .mobile-panel{display:none !important;} }
 @media (max-width:480px){ .logo-mark{height:42px;} .brand-word{font-size:1rem;} .nav{height:64px;} }
 @media (max-width:360px){ .wrap{padding:0 16px;} .logo-mark{height:36px;} .brand-word{font-size:.86rem;} .nav{gap:10px;} .nav-right{gap:8px;} }
 .eyebrow{display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.08em;color:var(--yellow);font-weight:700;margin-bottom:18px;text-transform:uppercase;}
@@ -361,7 +362,7 @@ html[data-theme-eff="dark"] .theme-btn .i-moon{display:none;}
 .mobile-tools{display:flex;gap:8px;margin-top:14px;}
 .mobile-tools .lang-btn{flex:1;border:1px solid var(--border);border-radius:var(--pill);padding:10px 0;min-height:44px;font:600 .85rem 'Inter',sans-serif;}
 .mobile-tools .theme-btn{width:auto;flex:1;height:auto;min-height:44px;gap:8px;display:flex;justify-content:center;align-items:center;font:600 .85rem 'Inter',sans-serif;}
-@media (max-width:860px){ .nav-right > .lang-menu,.nav-right > .theme-btn{display:none;} }
+@media (max-width:1080px){ .nav-right > .lang-menu,.nav-right > .theme-btn{display:none;} }
 
 /* темна тема: змінюється лише світлий ґрунт і картки; рамка, стіна й кольори воску ті самі */
 html[data-theme="dark"]{
