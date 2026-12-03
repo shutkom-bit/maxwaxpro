@@ -1717,7 +1717,8 @@
           : 'Для цієї адреси онлайн-оплата поки недоступна. Натисніть «Підтвердити замовлення», і менеджер розрахує доставку та надішле рахунок.');
       }
       if(r.status === 400){ return again(en ? 'Please check the order details.' : 'Перевірте, будь ласка, дані замовлення.'); }
-      again(en ? 'Payment did not open. Please try again or press "Confirm order".' : 'Оплата не відкрилася. Спробуйте ще раз або натисніть «Підтвердити замовлення».');
+      var code = r.d && typeof r.d.code === 'string' ? ' (' + r.d.code.replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 80) + ')' : '';
+      again((en ? 'Payment did not open. Please try again or press "Confirm order".' : 'Оплата не відкрилася. Спробуйте ще раз або натисніть «Підтвердити замовлення».') + code);
     }).catch(function(){
       again(en ? 'No connection. Please try again.' : 'Немає звʼязку. Спробуйте ще раз.');
     });

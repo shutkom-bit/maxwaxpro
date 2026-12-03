@@ -54,7 +54,10 @@ module.exports = async function handler(req, res) {
       webHookUrl: site + '/api/mono-webhook'
     });
   } catch (e) {
-    return res.status(502).json({ ok: false, error: 'payment_unavailable' });
+    // код помилки без секретів: допомагає зрозуміти причину зі скриншота
+    var code = String((e && (e.code || e.message)) || 'unknown').replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 80);
+    console.error('pay: invoice failed', code);
+    return res.status(502).json({ ok: false, error: 'payment_unavailable', code: code });
   }
 
   order.requestType = 'order';
@@ -75,8 +78,9 @@ module.exports = async function handler(req, res) {
     await sendToMake(order);
   } catch (e) {
     // без запису замовлення гроші не приймаємо
+    console.error('pay: make failed');
     await mono.removeInvoice(invoice.invoiceId);
-    return res.status(502).json({ ok: false, error: 'upstream_error' });
+    return res.status(502).json({ ok: false, error: 'upstream_error', code: 'make' });
   }
   return res.status(200).json({ ok: true, pageUrl: invoice.pageUrl, invoiceId: invoice.invoiceId, reference: reference, total: total, shipping: ship.amount });
 };
