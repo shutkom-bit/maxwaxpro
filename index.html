@@ -747,6 +747,8 @@
       <textarea class="field-input" id="co-comment" maxlength="1000" name="comment" data-uk-ph="Коментар до замовлення (необовʼязково)" data-en-ph="Order comment (optional)" placeholder="Коментар до замовлення (необовʼязково)" rows="2"></textarea>
       <p class="co-error" id="coError" role="alert" hidden></p>
       <button type="submit" class="btn btn-accent full-btn" data-uk="Підтвердити замовлення →" data-en="Confirm order →">Підтвердити замовлення →</button>
+      <button type="button" class="btn btn-outline-dark full-btn co-pay" id="coPayBtn" data-uk="Оплатити карткою онлайн" data-en="Pay by card online">Оплатити карткою онлайн</button>
+      <p class="checkout-note" data-uk="Оплата на захищеній сторінці monobank. Доставка вже в сумі. Дані картки бачить лише банк." data-en="Payment on the secure monobank page. Delivery is included in the total. Only the bank sees your card details.">Оплата на захищеній сторінці monobank. Доставка вже в сумі. Дані картки бачить лише банк.</p>
       <p class="checkout-note" id="checkoutNote">Замовлення надійде нам напряму із сайту, нічого додатково відправляти не потрібно. Або оплатіть одразу за <a href="requisites.html">реквізитами</a>.</p>
       <p class="checkout-note"><button type="button" class="link-btn" id="policiesBtn" data-uk="Умови та політики" data-en="Terms and policies">Умови та політики</button></p>
     </form>
@@ -1496,6 +1498,39 @@
     return true;
   }
 
+  // Дані форми для /api/order і /api/pay (сума рахується на сервері)
+  function coPayload(f){
+    var abroad = coAbroad();
+    var countryCode = coCountryEl.value;
+    var name = (f.firstName.value.trim() + ' ' + f.lastName.value.trim()).trim();
+    var phone = f.phone.value, email = f.email.value.trim(), comment = f.comment.value;
+    var delivery = abroad ? coDelivery() : 'np';
+    var deliveryUk = abroad ? (delivery === 'courier' ? 'курʼєр' : 'відділення Nova Post') : 'Нова пошта';
+    var city = [countryName(countryCode, 'uk'), (abroad ? f.postcode.value.trim() + ' ' : '') + f.city.value.trim(), f.address.value.trim() + ' (' + deliveryUk + ')'].join(', ');
+    var cur = cartCurrency();
+    return {
+      type: 'order',
+      name: name,
+      firstName: f.firstName.value,
+      lastName: f.lastName.value,
+      countryCode: countryCode,
+      country: countryName(countryCode, 'uk'),
+      delivery: delivery,
+      address: f.address.value,
+      town: f.city.value,
+      postcode: abroad ? f.postcode.value : '',
+      phone: phone,
+      email: email,
+      city: city,
+      comment: comment || '',
+      items: cart.map(function(i){ return { id: i.id, v: i.v }; }),
+      currency: cur,
+      optEmail: !!f.optEmail.checked,
+      optPhone: !!f.optPhone.checked,
+      website: f.website ? f.website.value : ''
+    };
+  }
+
   document.getElementById('checkoutForm').addEventListener('submit', function(e){
     e.preventDefault();
     var f = e.target;
@@ -1518,27 +1553,7 @@
     submitBtn.disabled = true;
     submitBtn.textContent = currentLang() === 'en' ? 'Sending…' : 'Надсилаємо…';
 
-    var payload = {
-      type: 'order',
-      name: name,
-      firstName: f.firstName.value,
-      lastName: f.lastName.value,
-      countryCode: countryCode,
-      country: countryName(countryCode, 'uk'),
-      delivery: delivery,
-      address: f.address.value,
-      town: f.city.value,
-      postcode: abroad ? f.postcode.value : '',
-      phone: phone,
-      email: email,
-      city: city,
-      comment: comment || '',
-      items: cart.map(function(i){ return { id: i.id, v: i.v }; }),
-      currency: cur,
-      optEmail: !!f.optEmail.checked,
-      optPhone: !!f.optPhone.checked,
-      website: f.website ? f.website.value : ''
-    };
+    var payload = coPayload(f);
 
     function finishOrder(){
       cart = [];
@@ -1573,6 +1588,45 @@
         window.location.href = 'mailto:maxwaxpro2@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
         finishOrder();
       });
+  });
+
+  // Онлайн-оплата monobank (api/pay.js): сервер сам рахує товари й доставку,
+  // створює рахунок і повертає адресу захищеної сторінки оплати банку.
+  var coPayBtn = document.getElementById('coPayBtn');
+  coPayBtn.addEventListener('click', function(){
+    var f = document.getElementById('checkoutForm');
+    if(!coValidate(f)){ return; }
+    var en = currentLang() === 'en';
+    var label = coPayBtn.textContent;
+    coPayBtn.disabled = true;
+    coPayBtn.textContent = en ? 'Opening payment…' : 'Відкриваємо оплату…';
+    function again(msg){
+      coPayBtn.disabled = false;
+      coPayBtn.textContent = label;
+      coFail(msg);
+    }
+    fetch('/api/pay', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(coPayload(f))
+    }).then(function(res){
+      return res.json().catch(function(){ return {}; }).then(function(d){ return { status: res.status, d: d }; });
+    }).then(function(r){
+      if(r.d && r.d.ok && /^https:\/\/[a-z0-9.-]*monobank\.ua\//.test(r.d.pageUrl)){
+        try{ sessionStorage.setItem('mwp-pay', JSON.stringify({ invoiceId: r.d.invoiceId, reference: r.d.reference })); }catch(e){}
+        window.location.href = r.d.pageUrl;
+        return;
+      }
+      if(r.status === 409 || r.status === 503){
+        return again(en
+          ? 'Online payment is not available for this address yet. Press "Confirm order" and a manager will calculate delivery and send an invoice.'
+          : 'Для цієї адреси онлайн-оплата поки недоступна. Натисніть «Підтвердити замовлення», і менеджер розрахує доставку та надішле рахунок.');
+      }
+      if(r.status === 400){ return again(en ? 'Please check the order details.' : 'Перевірте, будь ласка, дані замовлення.'); }
+      again(en ? 'Payment did not open. Please try again or press "Confirm order".' : 'Оплата не відкрилася. Спробуйте ще раз або натисніть «Підтвердити замовлення».');
+    }).catch(function(){
+      again(en ? 'No connection. Please try again.' : 'Немає звʼязку. Спробуйте ще раз.');
+    });
   });
 
   // ---------------------------------------------------------------

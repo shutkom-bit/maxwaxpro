@@ -320,6 +320,8 @@ input,textarea,select{caret-color:var(--yellow);}
 .req-v{font-weight:600;color:var(--page-ink);text-align:right;}
 .req-v.mono{font-family:'JetBrains Mono',monospace;letter-spacing:.02em;font-variant-numeric:tabular-nums;}
 .req-note{margin-top:22px;max-width:62ch;}
+.pay-ref{margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:.9rem;color:var(--ink-soft);}
+.pay-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;}
 .req-note a,.legal a{text-decoration:underline;text-underline-offset:3px;}
 @media (max-width:560px){ .req-card{padding:4px 18px;} .req-row{flex-direction:column;gap:4px;} .req-v{text-align:left;} .req-v.mono{word-break:break-all;} }
 
@@ -396,6 +398,7 @@ select.field-input{appearance:auto;cursor:pointer;}
 .co-radio label{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:32px;}
 .co-radio input{accent-color:var(--yellow);width:18px;height:18px;}
 .co-error{color:#ff8a7a;font-size:.86rem;margin:0 0 10px;}
+.co-pay{margin-top:10px;}
 .link-btn{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
 .policies-overlay{z-index:210;}
 .policies-card{max-width:640px;}
