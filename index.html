@@ -36,6 +36,10 @@
 .hero .ask{border-left-color:#ffd75e;}
 .hero-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 48px;align-items:end;margin-bottom:26px;}
 .hero h1 .h1-power{display:block;}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;}
+.hero-cta .btn-line{color:#fff;border-color:rgba(255,255,255,.6);}
+.hero-cta .btn-line:hover{border-color:#fff;}
+#mosaic{scroll-margin-top:84px;}
 .hero h1 .unit-note{font-size:.32em;font-weight:600;letter-spacing:0;color:var(--ink-soft);white-space:nowrap;vertical-align:middle;}
 .ask{border-left:2px solid var(--yellow);padding:2px 0 2px 18px;}
 .ask h2{font-size:clamp(1.15rem,1.8vw,1.45rem);margin-bottom:10px;}
@@ -90,6 +94,8 @@
   .hero-head{gap:18px;margin-bottom:18px;}
   .eyebrow{font-size:.66rem;margin-bottom:12px;}
   .hero h1{font-size:1.6rem;}
+  .hero-cta{display:grid;grid-template-columns:1.45fr 1fr;gap:8px;margin-top:16px;}
+  .hero-cta .btn{padding:12px 8px;font-size:.875rem;white-space:nowrap;}
   .ask{padding-left:14px;}
   .ask h2{font-size:1.1rem;margin:0;}
   .ask > p{display:none;}
@@ -176,8 +182,8 @@
   .motif{width:34px;height:34px;}
   .scale{flex-direction:row-reverse;flex:1;justify-content:flex-start;gap:10px;font-size:.92rem;}
   .scale .bar{width:auto;height:2px;flex:none;width:18px;min-height:0;background:var(--on);opacity:.7;}
-  .panel-body{grid-template-columns:118px minmax(0,1fr);gap:16px;padding:16px;}
-  .shot{height:auto;width:118px;aspect-ratio:580/800;align-self:start;}
+  .panel-body{grid-template-columns:84px minmax(0,1fr);gap:14px;padding:14px 16px 16px;}
+  .shot{height:auto;width:84px;aspect-ratio:580/800;align-self:start;}
   .callouts{display:none;}
   .info{gap:11px;justify-content:flex-start;}
   .info h3{font-size:1.2rem;}
@@ -186,9 +192,9 @@
   .thumbs{display:none;}
   .sizes{max-width:none;}
   .size{min-height:44px;font-size:.92rem;}
-  .buy{gap:10px;}
-  .price{font-size:1.35rem;}
-  .add-btn{min-width:0;width:100%;}
+  .buy{gap:8px 10px;}
+  .price{font-size:1.25rem;}
+  .add-btn{min-width:0;flex:1 1 0;padding:12px 10px;white-space:nowrap;}
   @keyframes bodyIn{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:none;}}
 }
 
@@ -223,7 +229,12 @@
 .kit ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--ink-dark-soft);}
 .kit li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:12px;}
 .kit li::before{content:"";width:6px;height:6px;margin-top:9px;background:var(--wall);}
-.kit-note{margin-top:16px;font-size:.88rem;}
+.kit-note{margin-top:auto;padding-top:16px;font-size:.88rem;}
+.kit-buy{padding-top:16px;}
+.kit-buy-btn{width:100%;}
+.kit-blend{margin-top:6px;font-size:.875rem;color:var(--ink-dark-soft);}
+.kit-blend b{color:var(--page-ink);}
+.kit-blend a{display:inline-block;padding:12px 4px;margin:-12px -4px;color:inherit;text-decoration:underline;text-underline-offset:3px;}
 .kit-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px;}
 .kit-extra p{border-radius:var(--radius);padding:18px 20px;border:1px solid var(--light-border);font-size:.95rem;}
 .kit-extra .gift{background:var(--yellow);border-color:var(--yellow);color:var(--ink-dark);font-weight:600;}
@@ -412,6 +423,10 @@
         <div>
           <div class="eyebrow" data-uk="Трибологічна формула нового покоління" data-en="Next-generation tribological formula">Трибологічна формула нового покоління</div>
           <h1><span data-uk-html="Одна проварка. 800+ км тиші. &lt;span class=&quot;h1-power&quot;&gt;До 10+&amp;nbsp;Вт потужності.&lt;/span&gt;" data-en-html="Wax once. Ride 800+ km in silence. &lt;small class=&quot;unit-note&quot;&gt;(≈ 500 miles, UK)&lt;/small&gt; &lt;span class=&quot;h1-power&quot;&gt;Up to 10+&amp;nbsp;W of power.&lt;/span&gt;">Одна проварка. 800+ км тиші. <span class="h1-power">До 10+&nbsp;Вт потужності.</span></span></h1>
+          <div class="hero-cta">
+            <a class="btn btn-accent" href="#mosaic" data-uk="Підібрати суміш →" data-en="Find your blend →">Підібрати суміш →</a>
+            <a class="btn btn-line" href="#how" data-uk="Як варити" data-en="How to wax">Як варити</a>
+          </div>
         </div>
         <div class="ask">
           <h2 id="askTitle" data-uk="Яка у вас погода?" data-en="What's your weather?">Яка у вас погода?</h2>
@@ -513,6 +528,7 @@
             <li data-uk="воскова кулька 20 г з нітридом бору (h-BN), 1 шт." data-en="20 g wax ball with boron nitride (h-BN), 1 pc">воскова кулька 20 г з нітридом бору (h-BN), 1 шт.</li>
           </ul>
           <p class="kit-note" data-uk="Вистачить на 5+ років." data-en="Lasts 5+ years.">Вистачить на 5+ років.</p>
+          <div class="kit-buy" data-kit-buy="0"></div>
         </div>
         <div class="kit best">
           <div class="kit-head"><h3 data-uk="1 кг, вигідніше" data-en="1 kg, better value">1 кг, вигідніше</h3><span class="kit-price" data-kit-price="1">2 120 грн</span></div>
@@ -524,6 +540,7 @@
             <li data-uk="воскова кулька ROYAL EGGS BN-PRO 20 г з нітридом бору (h-BN), 2 шт." data-en="ROYAL EGGS BN-PRO 20 g wax ball with boron nitride (h-BN), 2 pcs">воскова кулька ROYAL EGGS BN-PRO 20 г з нітридом бору (h-BN), 2 шт.</li>
           </ul>
           <p class="kit-note" data-uk="Вистачить на 10+ років." data-en="Lasts 10+ years.">Вистачить на 10+ років.</p>
+          <div class="kit-buy" data-kit-buy="1"></div>
         </div>
       </div>
       <div class="kit-extra">
@@ -987,6 +1004,7 @@
   function openPanel(tone, silent){
     if(state.tone === tone){ return; }
     state.tone = tone;
+    renderKitBuy();
     mosaicEl.querySelectorAll('.panel').forEach(function(el){
       var isOpen = el.getAttribute('data-tone') === tone;
       el.classList.toggle('is-open', isOpen);
@@ -1248,6 +1266,26 @@
     if(ice){ ice.hidden = true; }
   }
 
+  // Кнопки «У кошик» у «Що в комплекті»: беруть відкриту суміш і об'єм картки
+  function plainPrice(v){ return useEur(v) ? fmtPrice(v.eur, 'EUR') : fmtPrice(v.price); }
+  function renderKitBuy(){
+    var p = PANELS.filter(function(x){ return toneOf(x) === state.tone; })[0] || PANELS[0];
+    if(!p){ return; }
+    var en = currentLang() === 'en';
+    document.querySelectorAll('[data-kit-buy]').forEach(function(el){
+      var vi = Number(el.getAttribute('data-kit-buy'));
+      var v = p.variants[vi];
+      if(!v){ el.hidden = true; return; }
+      el.hidden = false;
+      el.innerHTML = '<button type="button" class="btn btn-accent kit-buy-btn" data-uid="' + p.id + '" data-vi="' + vi + '">' + (en ? 'Add to cart' : 'У кошик') + ' · ' + plainPrice(v) + '</button>' +
+        '<p class="kit-blend">' + (en ? 'Blend: ' : 'Суміш: ') + '<b>' + p.name + '</b> · <a href="#mosaic">' + (en ? 'change' : 'змінити') + '</a></p>';
+    });
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.kit-buy-btn');
+    if(b){ addToCart(b.getAttribute('data-uid'), Number(b.getAttribute('data-vi'))); }
+  });
+
   function renderKitPrices(){
     var iceEl = document.querySelector('[data-ice-price]');
     var iceP = findProductByUid('diamond-royal-eggs-ice-diamond');
@@ -1258,6 +1296,7 @@
       var v = ref.variants[Number(el.getAttribute('data-kit-price'))];
       if(v){ el.innerHTML = priceMarkup(v); }
     });
+    renderKitBuy();
   }
 
   // ---------------------------------------------------------------
