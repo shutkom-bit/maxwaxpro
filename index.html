@@ -340,6 +340,11 @@
 .form-card .field-input{background:var(--field);border-color:color-mix(in srgb,var(--page-ink) 22%,transparent);color:var(--page-ink);}
 .form-card .field-input::placeholder{color:var(--ink-dark-soft);}
 .form-card .field-input:focus-visible{border-color:var(--page-ink);}
+.form-card .field-label,.form-card .req-note{color:var(--page-ink);}
+.form-card{--err:#b3261e;}
+html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
+.form-card .field-label.req::after,.form-card .field-err{color:var(--err);}
+.form-card .field-input[aria-invalid="true"]{border-color:var(--err);}
 .form-card h3{margin-bottom:18px;font-size:1.2rem;}
 .dealer-form-success{background:rgba(46,139,87,0.10);border:1px solid rgba(46,139,87,0.45);color:#1d5e39;border-radius:var(--radius);padding:16px 18px;font-size:.95rem;margin:0;}
 @media (max-width:880px){ .dealers-grid{grid-template-columns:1fr;gap:32px;} .form-card{padding:22px 18px;} }
@@ -674,18 +679,19 @@
       </div>
       <div class="form-card">
         <h3 data-uk="Заявка дилера" data-en="Dealer application">Заявка дилера</h3>
-        <form id="dealerForm">
-          <label class="sr-only" for="dl-company" data-uk="Назва компанії/майстерні" data-en="Company / workshop name">Назва компанії/майстерні</label>
-          <input class="field-input" id="dl-company" maxlength="160" name="companyName" autocomplete="organization" data-uk-ph="Назва компанії/майстерні" data-en-ph="Company / workshop name" placeholder="Назва компанії/майстерні" required>
-          <label class="sr-only" for="dl-country" data-uk="Країна" data-en="Country">Країна</label>
-          <input class="field-input" id="dl-country" maxlength="80" name="country" autocomplete="country-name" list="dl-countries" data-uk-ph="Країна" data-en-ph="Country" placeholder="Країна" required>
+        <form id="dealerForm" novalidate>
+          <p class="req-note" data-uk="* обовʼязкові поля" data-en="* required fields">* обовʼязкові поля</p>
+          <label class="field-label req" for="dl-company" data-uk="Назва компанії/майстерні" data-en="Company / workshop name">Назва компанії/майстерні</label>
+          <input class="field-input" id="dl-company" maxlength="160" name="companyName" autocomplete="organization" required data-uk-ph="Наприклад, Velo Service" data-en-ph="e.g. Velo Service" placeholder="Наприклад, Velo Service">
+          <label class="field-label req" for="dl-country" data-uk="Країна" data-en="Country">Країна</label>
+          <input class="field-input" id="dl-country" maxlength="80" name="country" autocomplete="country-name" list="dl-countries" required data-uk-ph="Україна" data-en-ph="Poland" placeholder="Україна">
           <datalist id="dl-countries"><option value="Україна"><option value="Польща"><option value="Німеччина"><option value="Чехія"><option value="Словаччина"><option value="Литва"><option value="Латвія"><option value="Естонія"><option value="Молдова"><option value="Румунія"><option value="Угорщина"><option value="Австрія"><option value="Італія"><option value="Іспанія"><option value="Франція"><option value="Нідерланди"><option value="Бельгія"><option value="Велика Британія"><option value="Ірландія"><option value="Данія"><option value="Швеція"><option value="Норвегія"><option value="Фінляндія"><option value="Швейцарія"><option value="Португалія"><option value="Греція"><option value="Хорватія"><option value="Болгарія"><option value="США"><option value="Канада"></datalist>
-          <label class="sr-only" for="dl-contact" data-uk="Контактна особа" data-en="Contact person">Контактна особа</label>
-          <input class="field-input" id="dl-contact" maxlength="100" name="contactName" autocomplete="name" data-uk-ph="Контактна особа" data-en-ph="Contact person" placeholder="Контактна особа" required>
-          <label class="sr-only" for="dl-email" data-uk="Email" data-en="Email">Email</label>
-          <input class="field-input" id="dl-email" maxlength="120" name="email" type="email" autocomplete="email" placeholder="Email" required>
-          <label class="sr-only" for="dl-phone" data-uk="Телефон" data-en="Phone">Телефон</label>
-          <input class="field-input" id="dl-phone" maxlength="30" pattern="[+0-9 \(\)\-.]{9,30}" name="phone" type="tel" autocomplete="tel" data-uk-ph="Телефон" data-en-ph="Phone" placeholder="Телефон" required>
+          <label class="field-label req" for="dl-contact" data-uk="Контактна особа" data-en="Contact person">Контактна особа</label>
+          <input class="field-input" id="dl-contact" maxlength="100" name="contactName" autocomplete="name" required data-uk-ph="Олена Коваль" data-en-ph="Olena Koval" placeholder="Олена Коваль">
+          <label class="field-label req" for="dl-email" data-uk="Email" data-en="Email">Email</label>
+          <input class="field-input" id="dl-email" maxlength="120" name="email" type="email" autocomplete="email" required data-uk-ph="name@example.com" data-en-ph="name@example.com" placeholder="name@example.com">
+          <label class="field-label req" for="dl-phone" data-uk="Телефон" data-en="Phone">Телефон</label>
+          <input class="field-input" id="dl-phone" maxlength="30" pattern="[+0-9 \(\)\-.]{9,30}" name="phone" type="tel" autocomplete="tel" required data-uk-ph="+380 67 123 45 67" data-en-ph="+48 600 123 456" placeholder="+380 67 123 45 67">
 <div class="hp-field" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
           <button type="submit" class="btn btn-accent full-btn" data-uk="Надіслати заявку →" data-en="Send application →">Надіслати заявку →</button>
         </form>
@@ -724,24 +730,25 @@
       <button class="cart-close" id="checkoutClose" type="button" aria-label="Закрити / Close">✕</button>
     </div>
     <form id="checkoutForm" novalidate>
+      <p class="req-note" data-uk="* обовʼязкові поля" data-en="* required fields">* обовʼязкові поля</p>
       <h4 class="co-sec" data-uk="Контакти" data-en="Contact">Контакти</h4>
-      <label class="sr-only" for="co-email" data-uk="Email" data-en="Email">Email</label>
-      <input class="field-input" id="co-email" maxlength="120" name="email" type="email" autocomplete="email" inputmode="email" data-uk-ph="Email" data-en-ph="Email" placeholder="Email" required>
+      <label class="field-label req" for="co-email" data-uk="Email" data-en="Email">Email</label>
+      <input class="field-input" id="co-email" maxlength="120" name="email" type="email" autocomplete="email" inputmode="email" required data-uk-ph="name@example.com" data-en-ph="name@example.com" placeholder="name@example.com">
       <label class="co-check"><input type="checkbox" name="optEmail"> <span data-uk="Надсилайте мені на email новинки та пропозиції" data-en="Email me news and offers">Надсилайте мені на email новинки та пропозиції</span></label>
-      <label class="sr-only" for="co-phone" data-uk="Телефон" data-en="Phone">Телефон</label>
+      <label class="field-label req" for="co-phone" data-uk="Телефон" data-en="Phone">Телефон</label>
       <input class="field-input" id="co-phone" maxlength="30" name="phone" type="tel" autocomplete="tel" data-uk-ph="Телефон" data-en-ph="Phone" placeholder="Телефон" required>
       <label class="co-check"><input type="checkbox" name="optPhone"> <span data-uk="Пишіть мені у WhatsApp або Telegram про новинки та пропозиції" data-en="Message me news and offers on WhatsApp or Telegram">Пишіть мені у WhatsApp або Telegram про новинки та пропозиції</span></label>
 
       <h4 class="co-sec" data-uk="Доставка" data-en="Delivery">Доставка</h4>
       <div class="co-select">
-        <label for="co-country" data-uk="Країна" data-en="Country">Країна</label>
+        <label class="field-label req" for="co-country" data-uk="Країна" data-en="Country">Країна</label>
         <select class="field-input" id="co-country" name="country" autocomplete="country" required></select>
       </div>
       <div class="co-row">
-        <div><label class="sr-only" for="co-first" data-uk="Імʼя" data-en="First name">Імʼя</label>
-        <input class="field-input" id="co-first" maxlength="60" name="firstName" autocomplete="given-name" data-uk-ph="Імʼя" data-en-ph="First name" placeholder="Імʼя" required></div>
-        <div><label class="sr-only" for="co-last" data-uk="Прізвище" data-en="Last name">Прізвище</label>
-        <input class="field-input" id="co-last" maxlength="60" name="lastName" autocomplete="family-name" data-uk-ph="Прізвище" data-en-ph="Last name" placeholder="Прізвище" required></div>
+        <div><label class="field-label req" for="co-first" data-uk="Імʼя" data-en="First name">Імʼя</label>
+        <input class="field-input" id="co-first" maxlength="60" name="firstName" autocomplete="given-name" required data-uk-ph="Олена" data-en-ph="Olena" placeholder="Олена"></div>
+        <div><label class="field-label req" for="co-last" data-uk="Прізвище" data-en="Last name">Прізвище</label>
+        <input class="field-input" id="co-last" maxlength="60" name="lastName" autocomplete="family-name" required data-uk-ph="Коваль" data-en-ph="Koval" placeholder="Коваль"></div>
       </div>
       <p class="co-hint" id="coLatinHint" hidden data-uk="Для міжнародної накладної заповніть латиницею, як у закордонному паспорті." data-en="Please use Latin letters, as in your passport.">Для міжнародної накладної заповніть латиницею, як у закордонному паспорті.</p>
 
@@ -752,18 +759,18 @@
         </div>
       </div>
       <div class="co-row">
-        <div class="np-wrap"><label class="sr-only" for="co-city" data-uk="Місто" data-en="City">Місто</label>
-        <input class="field-input" id="co-city" maxlength="80" name="city" autocomplete="address-level2" data-uk-ph="Місто" data-en-ph="City" placeholder="Місто" required>
+        <div class="np-wrap"><label class="field-label req" for="co-city" data-uk="Місто" data-en="City">Місто</label>
+        <input class="field-input" id="co-city" maxlength="80" name="city" autocomplete="address-level2" required data-uk-ph="Київ" data-en-ph="Warsaw" placeholder="Київ">
         <ul class="np-list" id="coCityList" role="listbox" hidden></ul></div>
-        <div class="co-postcode"><label class="sr-only" for="co-postcode" data-uk="Поштовий індекс" data-en="Postcode">Поштовий індекс</label>
-        <input class="field-input" id="co-postcode" maxlength="20" name="postcode" autocomplete="postal-code" data-uk-ph="Поштовий індекс" data-en-ph="Postcode" placeholder="Поштовий індекс"></div>
+        <div class="co-postcode"><label class="field-label req" for="co-postcode" data-uk="Поштовий індекс" data-en="Postcode">Поштовий індекс</label>
+        <input class="field-input" id="co-postcode" maxlength="20" name="postcode" autocomplete="postal-code" data-uk-ph="Наприклад, 00-950" data-en-ph="e.g. 00-950" placeholder="Наприклад, 00-950"></div>
       </div>
-      <div class="np-wrap"><label class="sr-only" for="co-address" data-uk="Адреса" data-en="Address">Адреса</label>
+      <div class="np-wrap"><label class="field-label req" for="co-address" data-uk="Адреса" data-en="Address">Адреса</label>
       <input class="field-input" id="co-address" maxlength="160" name="address" autocomplete="street-address" placeholder="Адреса" required>
       <ul class="np-list" id="coAddrList" role="listbox" hidden></ul></div>
 
-      <label class="sr-only" for="co-comment" data-uk="Коментар до замовлення" data-en="Order comment">Коментар до замовлення</label>
-<div class="hp-field" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <div class="hp-field" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <label class="field-label" for="co-comment" data-uk="Коментар до замовлення (необовʼязково)" data-en="Order comment (optional)">Коментар до замовлення (необовʼязково)</label>
       <textarea class="field-input" id="co-comment" maxlength="1000" name="comment" data-uk-ph="Коментар до замовлення (необовʼязково)" data-en-ph="Order comment (optional)" placeholder="Коментар до замовлення (необовʼязково)" rows="2"></textarea>
       <p class="co-error" id="coError" role="alert" hidden></p>
       <div class="co-paybox" id="coPayBox" hidden>
@@ -1510,7 +1517,7 @@
     bl.textContent = bl.getAttribute(en ? 'data-en' : 'data-uk');
     document.getElementById('coLatinHint').hidden = !abroad;
     var addr = document.getElementById('co-address'), pc = document.getElementById('co-postcode');
-    document.getElementById('co-phone').placeholder = abroad ? (en ? 'WhatsApp number with country code' : 'Номер WhatsApp з кодом країни') : (en ? 'Phone' : 'Телефон');
+    document.getElementById('co-phone').placeholder = abroad ? (en ? 'WhatsApp number with country code' : 'Номер WhatsApp з кодом країни') : (en ? '+380 67 123 45 67' : '+380 67 123 45 67');
     if(!abroad && !courier){
       addr.placeholder = en ? 'Nova Poshta branch or parcel locker number' : 'Номер відділення або поштомата Нової пошти';
     } else if(courier){
@@ -1520,6 +1527,10 @@
     }
     addr.setAttribute('autocomplete', courier ? 'street-address' : 'off');
     pc.parentNode.hidden = !abroad;
+    // Приклади імені: за кордоном латиницею, як у паспорті
+    document.getElementById('co-first').placeholder = (abroad || en) ? 'Olena' : 'Олена';
+    document.getElementById('co-last').placeholder = (abroad || en) ? 'Koval' : 'Коваль';
+    document.getElementById('co-city').placeholder = abroad ? 'Warsaw' : (en ? 'Kyiv' : 'Київ');
   }
   coCountryEl.addEventListener('change', function(){
     coCountryTouched = true;
@@ -1629,20 +1640,44 @@
     coCountryEl.addEventListener('change', function(){ cityBox.close(); addrBox.close(); });
   })();
 
+  // Помилка текстом під полем (і aria-invalid для екранних читалок)
+  function fieldError(el, msg){
+    if(!el){ return; }
+    var id = 'err-' + el.id, p = document.getElementById(id);
+    if(!p){
+      p = document.createElement('p');
+      p.className = 'field-err'; p.id = id;
+      el.insertAdjacentElement('afterend', p);
+    }
+    p.textContent = msg;
+    el.setAttribute('aria-invalid', 'true');
+    el.setAttribute('aria-describedby', id);
+  }
+  function clearFieldError(el){
+    var p = document.getElementById('err-' + el.id);
+    if(p){ p.remove(); }
+    el.removeAttribute('aria-invalid');
+    el.removeAttribute('aria-describedby');
+  }
+  ['checkoutForm', 'dealerForm'].forEach(function(fid){
+    var form = document.getElementById(fid);
+    if(form){ form.addEventListener('input', function(e){ if(e.target.id){ clearFieldError(e.target); } }); }
+  });
   function coFail(msg, el){
     var box = document.getElementById('coError');
     box.textContent = msg;
     box.hidden = false;
-    if(el){ el.focus(); }
+    if(el){ fieldError(el, msg); el.focus(); }
     return false;
   }
   function coValidate(f){
     var en = currentLang() === 'en', abroad = coAbroad();
     document.getElementById('coError').hidden = true;
+    f.querySelectorAll('[aria-invalid]').forEach(clearFieldError);
     var req = [f.email, f.phone, f.firstName, f.lastName, f.address, f.city];
     if(abroad){ req.push(f.postcode); }
     for(var i = 0; i < req.length; i++){
-      if(!req[i].value.trim()){ return coFail(en ? 'Please fill in all fields.' : 'Заповніть, будь ласка, усі поля.', req[i]); }
+      if(!req[i].value.trim()){ return coFail(en ? 'Please fill in this field.' : 'Заповніть це поле.', req[i]); }
     }
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())){ return coFail(en ? 'Please check your email.' : 'Перевірте email.', f.email); }
     var digits = f.phone.value.replace(/\D/g, '');
@@ -1877,9 +1912,23 @@
   // ---------------------------------------------------------------
   // Заявка дилера
   // ---------------------------------------------------------------
+  function dealerValidate(f){
+    var en = currentLang() === 'en', first = null;
+    f.querySelectorAll('[aria-invalid]').forEach(clearFieldError);
+    [f.companyName, f.country, f.contactName, f.email, f.phone].forEach(function(el){
+      var v = el.value.trim(), msg = '';
+      if(!v){ msg = en ? 'Please fill in this field.' : 'Заповніть це поле.'; }
+      else if(el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ msg = en ? 'Please check your email.' : 'Перевірте email.'; }
+      else if(el.type === 'tel' && (v.replace(/\D/g, '').length < 9 || !/^[+\d\s()\-.]+$/.test(v))){ msg = en ? 'Please check your phone number.' : 'Перевірте номер телефону.'; }
+      if(msg){ fieldError(el, msg); if(!first){ first = el; } }
+    });
+    if(first){ first.focus(); return false; }
+    return true;
+  }
   document.getElementById('dealerForm').addEventListener('submit', function(e){
     e.preventDefault();
     var f = e.target;
+    if(!dealerValidate(f)){ return; }
     var companyName = f.companyName.value, country = f.country.value, contactName = f.contactName.value, email = f.email.value, phone = f.phone.value;
 
     var submitBtn = f.querySelector('button[type="submit"]');
