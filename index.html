@@ -689,7 +689,7 @@
     <span data-uk="Разом" data-en="Total">Разом</span>
     <span id="cartTotal">0 грн</span>
   </div>
-  <p class="cart-ship-note" id="cartShipNote" hidden data-uk-html="Ціни без доставки. Перед оплатою менеджер напише вам у WhatsApp, розрахує доставку Новою поштою й виставить рахунок (100% передоплата). &lt;a href=&quot;/shipping&quot;&gt;Умови міжнародної доставки&lt;/a&gt;" data-en-html="Prices exclude delivery. Before payment a manager will message you on WhatsApp, calculate Nova Post delivery and send an invoice (100% prepayment). &lt;a href=&quot;/shipping&quot;&gt;International shipping terms&lt;/a&gt;">Ціни без доставки. Перед оплатою менеджер напише вам у WhatsApp, розрахує доставку Новою поштою й виставить рахунок (100% передоплата). <a href="/shipping">Умови міжнародної доставки</a></p>
+  <p class="cart-ship-note" id="cartShipNote" hidden data-uk-html="Ціни без доставки. Для ЄС, Молдови, Норвегії, Швейцарії та Ісландії доставку порахуємо під час оформлення, оплата карткою онлайн. Для інших країн менеджер напише вам у WhatsApp і виставить рахунок (100% передоплата). &lt;a href=&quot;/shipping&quot;&gt;Умови міжнародної доставки&lt;/a&gt;" data-en-html="Prices exclude delivery. For the EU, Moldova, Norway, Switzerland and Iceland, delivery is calculated at checkout and you pay by card online. For other countries a manager will message you on WhatsApp and send an invoice (100% prepayment). &lt;a href=&quot;/shipping&quot;&gt;International shipping terms&lt;/a&gt;">Ціни без доставки. Для ЄС, Молдови, Норвегії, Швейцарії та Ісландії доставку порахуємо під час оформлення, оплата карткою онлайн. Для інших країн менеджер напише вам у WhatsApp і виставить рахунок (100% передоплата). <a href="/shipping">Умови міжнародної доставки</a></p>
   <div class="cur-switch" role="group" aria-label="Валюта / Currency">
     <span data-uk="Валюта" data-en="Currency">Валюта</span>
     <button class="cur-btn" type="button" data-cur="UAH" aria-pressed="true">₴</button>
@@ -2051,8 +2051,8 @@
     var noteEl = document.getElementById('checkoutNote');
     if(noteEl && cartCurrency() === 'EUR'){
       noteEl.innerHTML = lang === 'en'
-        ? 'A manager will message you on WhatsApp, check your shipping details, calculate delivery and send an invoice. We ship after 100% prepayment. <a href="/shipping">International shipping terms</a>.'
-        : 'Менеджер напише вам у WhatsApp, перевірить дані для накладної, розрахує доставку й виставить рахунок. Відправляємо після 100% передоплати. <a href="/shipping">Умови міжнародної доставки</a>.';
+        ? 'EU, Moldova, Norway, Switzerland, Iceland: delivery is calculated here and you pay by card online. Other countries: a manager will message you on WhatsApp, check your shipping details and send an invoice. We ship after 100% prepayment. <a href="/shipping">International shipping terms</a>.'
+        : 'ЄС, Молдова, Норвегія, Швейцарія, Ісландія: доставку порахуємо тут, оплата карткою онлайн. Інші країни: менеджер напише вам у WhatsApp, перевірить дані для накладної й виставить рахунок. Відправляємо після 100% передоплати. <a href="/shipping">Умови міжнародної доставки</a>.';
     } else if(noteEl){
       noteEl.innerHTML = lang === 'en'
         ? 'Your order goes straight to us from the site. Nothing else to send.'
