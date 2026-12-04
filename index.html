@@ -733,14 +733,16 @@
           <label><input type="radio" name="delivery" value="courier"> <span data-uk="Курʼєром на адресу" data-en="Courier to your address">Курʼєром на адресу</span></label>
         </div>
       </div>
-      <label class="sr-only" for="co-address" data-uk="Адреса" data-en="Address">Адреса</label>
-      <input class="field-input" id="co-address" maxlength="160" name="address" autocomplete="street-address" placeholder="Адреса" required>
       <div class="co-row">
-        <div><label class="sr-only" for="co-city" data-uk="Місто" data-en="City">Місто</label>
-        <input class="field-input" id="co-city" maxlength="80" name="city" autocomplete="address-level2" data-uk-ph="Місто" data-en-ph="City" placeholder="Місто" required></div>
+        <div class="np-wrap"><label class="sr-only" for="co-city" data-uk="Місто" data-en="City">Місто</label>
+        <input class="field-input" id="co-city" maxlength="80" name="city" autocomplete="address-level2" data-uk-ph="Місто" data-en-ph="City" placeholder="Місто" required>
+        <ul class="np-list" id="coCityList" role="listbox" hidden></ul></div>
         <div class="co-postcode"><label class="sr-only" for="co-postcode" data-uk="Поштовий індекс" data-en="Postcode">Поштовий індекс</label>
         <input class="field-input" id="co-postcode" maxlength="20" name="postcode" autocomplete="postal-code" data-uk-ph="Поштовий індекс" data-en-ph="Postcode" placeholder="Поштовий індекс"></div>
       </div>
+      <div class="np-wrap"><label class="sr-only" for="co-address" data-uk="Адреса" data-en="Address">Адреса</label>
+      <input class="field-input" id="co-address" maxlength="160" name="address" autocomplete="street-address" placeholder="Адреса" required>
+      <ul class="np-list" id="coAddrList" role="listbox" hidden></ul></div>
 
       <label class="sr-only" for="co-comment" data-uk="Коментар до замовлення" data-en="Order comment">Коментар до замовлення</label>
 <div class="hp-field" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
@@ -1487,6 +1489,105 @@
     if(want !== CURRENCY && window.setCurrencyFromCheckout){ window.setCurrencyFromCheckout(want); }
   });
   document.querySelectorAll('#checkoutForm input[name="delivery"]').forEach(function(r){ r.addEventListener('change', updateCheckoutFields); });
+
+  /* Підказки Нової пошти (лише Україна): спершу місто зі списку, потім відділення
+     або поштомат цього міста. Якщо довідник не відповідає, поля працюють як звичайні. */
+  (function(){
+    var cityEl = document.getElementById('co-city'), addrEl = document.getElementById('co-address');
+    var cityList = document.getElementById('coCityList'), addrList = document.getElementById('coAddrList');
+    var cityRef = '', cache = {};
+    function on(){ return !coAbroad(); }
+    function onBranch(){ return on() && coDelivery() !== 'courier'; }
+    function t(uk, en){ return currentLang() === 'en' ? en : uk; }
+
+    function combo(input, list, load, pick){
+      var items = [], active = -1, timer = null, ctrl = null, seq = 0;
+      input.setAttribute('role', 'combobox');
+      input.setAttribute('aria-autocomplete', 'list');
+      input.setAttribute('aria-controls', list.id);
+      input.setAttribute('aria-expanded', 'false');
+      function close(){
+        list.hidden = true; list.innerHTML = ''; items = []; active = -1;
+        input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant');
+      }
+      function note(text){
+        list.innerHTML = ''; items = []; active = -1;
+        var li = document.createElement('li'); li.className = 'np-note'; li.textContent = text;
+        list.appendChild(li); list.hidden = false; input.setAttribute('aria-expanded', 'true');
+      }
+      function render(arr){
+        list.innerHTML = ''; items = arr; active = -1;
+        if(!arr.length){ return note(t('Нічого не знайдено. Можна вписати вручну.', 'Nothing found. You can type it in.')); }
+        arr.forEach(function(it, i){
+          var li = document.createElement('li');
+          li.id = list.id + '-' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false');
+          li.textContent = it.label || it.name;
+          li.addEventListener('mousedown', function(e){ e.preventDefault(); choose(i); });
+          list.appendChild(li);
+        });
+        list.hidden = false; input.setAttribute('aria-expanded', 'true');
+      }
+      function mark(i){
+        var lis = list.querySelectorAll('[role="option"]');
+        if(!lis.length){ return; }
+        active = (i + lis.length) % lis.length;
+        lis.forEach(function(li, k){ li.setAttribute('aria-selected', k === active ? 'true' : 'false'); });
+        lis[active].scrollIntoView({ block: 'nearest' });
+        input.setAttribute('aria-activedescendant', lis[active].id);
+      }
+      function choose(i){ var it = items[i]; close(); if(it){ pick(it); } }
+      function run(){
+        var req = load(input.value.trim());
+        if(!req){ return close(); }
+        if(req.note){ return note(req.note); }
+        if(cache[req.url]){ return render(cache[req.url]); }
+        if(ctrl){ ctrl.abort(); }
+        ctrl = window.AbortController ? new AbortController() : null;
+        var my = ++seq;
+        fetch(req.url, { signal: ctrl ? ctrl.signal : undefined })
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(d){
+            if(my !== seq || document.activeElement !== input){ return; }
+            if(!d || !d.ok){ return close(); }
+            cache[req.url] = d.items; render(d.items);
+          })
+          .catch(function(){ if(my === seq){ close(); } });
+      }
+      input.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(run, 220); });
+      input.addEventListener('focus', function(){ clearTimeout(timer); timer = setTimeout(run, 0); });
+      input.addEventListener('blur', function(){ clearTimeout(timer); setTimeout(close, 120); });
+      input.addEventListener('keydown', function(e){
+        if(list.hidden){ return; }
+        if(e.key === 'ArrowDown'){ e.preventDefault(); mark(active + 1); }
+        else if(e.key === 'ArrowUp'){ e.preventDefault(); mark(active - 1); }
+        else if(e.key === 'Enter' && active >= 0){ e.preventDefault(); choose(active); }
+        else if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); close(); }
+      });
+      return { close: close };
+    }
+
+    var cityBox = combo(cityEl, cityList, function(q){
+      if(!on() || q.length < 2){ return null; }
+      return { url: '/api/np?type=city&q=' + encodeURIComponent(q) };
+    }, function(it){
+      cityEl.value = (it.label || it.name).slice(0, 80);
+      if(cityRef !== it.ref && addrEl.dataset.np){ addrEl.value = ''; delete addrEl.dataset.np; }
+      cityRef = it.ref;
+      if(onBranch()){ addrEl.focus(); }
+    });
+    var addrBox = combo(addrEl, addrList, function(q){
+      if(!onBranch()){ return null; }
+      if(!cityRef){ return { note: t('Спершу оберіть місто зі списку, тоді тут зʼявляться його відділення.', 'Choose the city from the list first, then its branches appear here.') }; }
+      return { url: '/api/np?type=wh&city=' + cityRef + '&q=' + encodeURIComponent(q.replace(/^(?:відділення|поштомат|№|#)\s*№?\s*(?=\d)/i, '')) };
+    }, function(it){
+      addrEl.value = it.name.slice(0, 160);
+      addrEl.dataset.np = '1';
+    });
+    // Місто вписали вручну: прив'язка до довідника більше не діє
+    cityEl.addEventListener('input', function(){ cityRef = ''; });
+    addrEl.addEventListener('input', function(){ delete addrEl.dataset.np; });
+    coCountryEl.addEventListener('change', function(){ cityBox.close(); addrBox.close(); });
+  })();
 
   function coFail(msg, el){
     var box = document.getElementById('coError');
