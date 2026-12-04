@@ -429,3 +429,21 @@ select.field-input{appearance:auto;cursor:pointer;}
 
 .co-check{display:flex;align-items:flex-start;gap:10px;font-size:.84rem;color:var(--ink-soft);margin:-2px 0 12px;cursor:pointer;line-height:1.35;}
 .co-check input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--yellow);}
+
+/* ---------- доступність: зони натискання від 44 px і помітний фокус ---------- */
+button,input,select,textarea{font-family:inherit;}
+.announce-link{display:inline-block;padding-block:14px;margin-block:-14px;}
+nav.links a{display:flex;align-items:center;min-height:44px;padding:0;}
+.lang-trigger{min-height:44px;}
+.theme-btn{width:44px;height:44px;}
+.cart-btn{min-height:44px;}
+.brand{min-height:44px;}
+.cart-item .rm{width:44px;height:44px;margin:-13px -6px -13px 0;}
+.cur-btn{min-width:44px;min-height:44px;}
+.foot-social a{width:44px;height:44px;}
+.foot-col div a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0;}
+/* посилання в тексті: зона натискання росте вгору й униз, рядки не зсуваються */
+p a:not([class]),li a:not([class]){padding-block:13px;}
+:where(a,button,summary,select,input,textarea,[tabindex]):focus-visible{outline:3px solid #f2c230;outline-offset:2px;box-shadow:0 0 0 5px #1b1f24;}
+.menu-toggle{width:44px;height:44px;padding:0 8px;}
+.crumbs a{display:inline-block;padding-block:14px;margin-block:-14px;}
