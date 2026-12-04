@@ -21,16 +21,44 @@ function cleanQuery(q) {
   return String(q || '').replace(/[^0-9A-Za-zА-ЯЁЄІЇҐа-яёєіїґʼ'’\s.,-]/g, '').replace(/\s+/g, ' ').trim().slice(0, 50);
 }
 
+/* Стан ключа для заголовка X-NP-Key: none | ok | rejected (сам ключ не розкривається) */
+var keyState = 'none';
+
+async function npPost(key, model, method, props, f) {
+  var res;
+  try {
+    res = await f(NP_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ apiKey: key, modelName: model, calledMethod: method, methodProperties: props }),
+      signal: AbortSignal.timeout(7000)
+    });
+  } catch (e) {
+    throw new Error(e && e.name === 'TimeoutError' ? 'np_timeout' : 'np_fetch');
+  }
+  if (!res.ok) { throw new Error('np_http_' + res.status); }
+  return res.json();
+}
+
 async function npCall(model, method, props, fetchImpl) {
   var f = fetchImpl || fetch;
-  var res = await f(NP_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ apiKey: apiKey(), modelName: model, calledMethod: method, methodProperties: props }),
-    signal: AbortSignal.timeout(7000)
-  });
-  if (!res.ok) { throw new Error('np_http_' + res.status); }
-  var data = await res.json();
+  var key = apiKey();
+  var data = null, why = '';
+  if (key) {
+    try { data = await npPost(key, model, method, props, f); } catch (e) { why = e && e.message; }
+    if (data && data.success === true) { keyState = 'ok'; }
+    // Ключ не прийняли (401/403 або success:false): довідник відкритий,
+    // тож пробуємо без ключа, щоб кошик не зламався
+    else if (why !== 'np_timeout') {
+      console.error('np key rejected', why || (data && data.errorCodes ? String(data.errorCodes).slice(0, 80) : ''));
+      keyState = 'rejected';
+      data = null;
+    }
+  }
+  if (!data) {
+    if (!key) { keyState = 'none'; }
+    data = await npPost('', model, method, props, f);
+  }
   if (!data || data.success !== true) {
     var e = new Error('np_fail');
     e.detail = data && data.errorCodes ? String(data.errorCodes).slice(0, 80) : '';
@@ -90,6 +118,7 @@ module.exports = async function handler(req, res) {
     }
     // Довідник змінюється рідко: кешуємо на CDN на годину
     res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+    res.setHeader('X-NP-Key', keyState);
     return res.status(200).json({ ok: true, items: items });
   } catch (e) {
     console.error('np', type, e && e.message, e && e.detail);
