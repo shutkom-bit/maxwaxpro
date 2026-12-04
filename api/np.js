@@ -52,6 +52,12 @@ async function warehouses(cityRef, q, fetchImpl) {
   // Номер відділення шукаємо точно, інше як текст в описі
   if (/^\d{1,5}$/.test(q)) { props.WarehouseId = q; } else if (q) { props.FindByString = q; }
   var data = await npCall('Address', 'getWarehouses', props, fetchImpl);
+  // Точного номера немає (напр. «1» на шляху до «15»): шукаємо як текст
+  if (!data.length && props.WarehouseId) {
+    delete props.WarehouseId;
+    props.FindByString = q;
+    data = await npCall('Address', 'getWarehouses', props, fetchImpl);
+  }
   return data.filter(function (w) { return w && w.Description; })
     .slice(0, 40)
     .map(function (w) {
