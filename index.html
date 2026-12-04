@@ -740,7 +740,6 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
       <h4 class="co-sec" data-uk="Контакти" data-en="Contact">Контакти</h4>
       <label class="field-label req" for="co-email" data-uk="Email" data-en="Email">Email</label>
       <input class="field-input" id="co-email" maxlength="120" name="email" type="email" autocomplete="email" inputmode="email" required data-uk-ph="name@example.com" data-en-ph="name@example.com" placeholder="name@example.com">
-      <label class="co-check"><input type="checkbox" name="optEmail"> <span data-uk="Надсилайте мені на email новинки та пропозиції" data-en="Email me news and offers">Надсилайте мені на email новинки та пропозиції</span></label>
       <label class="field-label req" for="co-phone" data-uk="Телефон" data-en="Phone">Телефон</label>
       <input class="field-input" id="co-phone" maxlength="30" name="phone" type="tel" autocomplete="tel" data-uk-ph="Телефон" data-en-ph="Phone" placeholder="Телефон" required>
 
@@ -777,6 +776,7 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
       <div class="hp-field" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
       <label class="field-label" for="co-comment" data-uk="Коментар до замовлення (необовʼязково)" data-en="Order comment (optional)">Коментар до замовлення (необовʼязково)</label>
       <textarea class="field-input" id="co-comment" maxlength="1000" name="comment" data-uk-ph="Коментар до замовлення (необовʼязково)" data-en-ph="Order comment (optional)" placeholder="Коментар до замовлення (необовʼязково)" rows="2"></textarea>
+      <label class="co-check co-consent"><input type="checkbox" name="consent" id="co-consent" required> <span data-uk-html="Даю згоду на обробку моїх персональних даних для виконання замовлення згідно з &lt;a href=&quot;/privacy&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Політикою конфіденційності&lt;/a&gt;" data-en-html="I agree to the processing of my personal data to fulfil the order in line with the &lt;a href=&quot;/privacy&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Privacy Policy&lt;/a&gt;">Даю згоду на обробку моїх персональних даних для виконання замовлення згідно з <a href="/privacy" target="_blank" rel="noopener">Політикою конфіденційності</a></span></label>
       <p class="co-error" id="coError" role="alert" hidden></p>
       <div class="co-paybox" id="coPayBox" hidden>
         <p class="co-quote" id="coQuote"></p>
@@ -1695,6 +1695,13 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
         if(/[Ѐ-ӿ]/.test(lat[k].value)){ return coFail(en ? 'Please use Latin letters for international shipping.' : 'Для міжнародної накладної заповніть латиницею.', lat[k]); }
       }
     }
+    if(!f.consent.checked){
+      f.consent.setAttribute('aria-invalid', 'true');
+      coFail(en ? 'Please tick your consent to the processing of personal data.' : 'Позначте, будь ласка, згоду на обробку персональних даних.');
+      f.consent.focus();
+      return false;
+    }
+    f.consent.removeAttribute('aria-invalid');
     return true;
   }
 
@@ -1725,7 +1732,7 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
       comment: comment || '',
       items: cart.map(function(i){ return { id: i.id, v: i.v }; }),
       currency: cur,
-      optEmail: !!f.optEmail.checked,
+      optEmail: false,
       optPhone: false,
       website: f.website ? f.website.value : ''
     };
