@@ -452,14 +452,16 @@ p a:not([class]),li a:not([class]){padding-block:13px;}
 .co-consent{margin:4px 0 12px;}
 .co-consent a{text-decoration:underline;text-underline-offset:2px;}
 
-/* смуга «Новинка»: велосипедист і механік */
+/* смуга «Новинка»: велосипедист везе текст через смугу, у кінці велосипедист на станку */
 .announce-bar{overflow:hidden;}
 .announce-link{display:inline-flex;align-items:center;gap:10px;max-width:100%;vertical-align:top;}
 .ride-text{min-width:0;}
-.ride-bike,.ride-stand{flex:none;width:40px;height:26px;margin-block:-6px;color:#ffd75e;}
-.ride-bike .ride-body{animation:ride-bob .45s ease-in-out infinite alternate;}
+.ride-bike,.ride-trainer{flex:none;width:40px;height:26px;margin-block:-6px;color:#ffd75e;}
+.ride-body{animation:ride-bob .45s ease-in-out infinite alternate;}
 @keyframes ride-bob{from{transform:translateY(0);}to{transform:translateY(-.6px);}}
-.announce-link.ride-in{animation:ride-in 3.2s cubic-bezier(.22,.68,.28,1) .3s both;}
-@keyframes ride-in{from{transform:translateX(100vw);}to{transform:translateX(0);}}
-@media (max-width:560px){ .announce-link{gap:6px;} .ride-bike,.ride-stand{width:32px;height:21px;margin-block:-4px;} }
-@media (prefers-reduced-motion:reduce){ .announce-link.ride-in{animation:none;} .ride-bike .ride-body{animation:none;} }
+.announce-bar.ride-loop{text-align:left;padding-inline:0;white-space:nowrap;}
+.ride-loop .announce-link{max-width:none;will-change:transform;animation:ride-loop var(--ride-dur,24s) linear infinite;}
+.ride-loop:hover .announce-link,.ride-loop .announce-link:focus-visible{animation-play-state:paused;}
+@keyframes ride-loop{from{transform:translateX(100vw);}to{transform:translateX(-100%);}}
+@media (max-width:560px){ .announce-link{gap:6px;} .ride-bike,.ride-trainer{width:32px;height:21px;margin-block:-4px;} }
+@media (prefers-reduced-motion:reduce){ .ride-body{animation:none;} }
