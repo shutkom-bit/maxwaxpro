@@ -407,6 +407,18 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
 #kit .kit-extra{gap:16px;margin-top:16px;}
 #kit .kit-extra p{padding:14px 18px;font-size:var(--fs-14);line-height:1.45;}
 @media (max-width:760px){ #kit .kit-grid,#kit .kit-extra{gap:12px;} #kit .kit{padding:18px 16px;} }
+/* «Як варити»: той самий формат, що й «Що в комплекті» */
+#how .sec-head{margin-bottom:24px;}
+#how .steps{gap:16px;}
+#how .step{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n n" "t k" "p p";align-items:baseline;column-gap:12px;align-content:start;padding:20px 22px;border-top-width:4px;}
+#how .step-n{grid-area:n;margin-bottom:8px;}
+#how .step h3{grid-area:t;font-size:var(--fs-20);margin:0 0 10px;}
+#how .step-k{grid-area:k;font-family:inherit;font-weight:800;font-size:var(--fs-20);letter-spacing:0;margin:0 0 10px;white-space:nowrap;}
+#how .step p{grid-area:p;font-size:var(--fs-14);line-height:1.45;color:var(--ink-dark-soft);}
+#how .how-links{margin-top:16px;}
+#how .how-links .btn{padding-block:12px;}
+@media (max-width:860px){ #how .steps{gap:12px;} }
+@media (max-width:760px){ #how .step{padding:18px 16px;} }
 /* доступність: зони натискання від 44 px */
 .kit-link{padding:12px 0;margin:-12px 0;}
 .rv-arrow{width:44px;height:44px;}
