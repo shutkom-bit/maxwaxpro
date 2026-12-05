@@ -370,6 +370,16 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
 .drop-tag span{font-weight:500;opacity:.9;}
 .drop-tile.is-light .drop-tag{color:var(--ink-dark);}
 @media (max-width:900px){ .why-shot.why-mosaic{max-width:none;} }
+/* «Чому віск»: компактні переваги, 2×2 на широкому екрані */
+#why .sec-head{margin-bottom:20px;}
+#why .points{grid-template-columns:1fr 1fr;gap:0 24px;border-top:none;}
+#why .points li{grid-template-columns:12px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--light-border);border-bottom:none;}
+#why .points li::before{width:10px;height:10px;margin-top:5px;}
+#why .points strong{font-size:var(--fs-16);margin-bottom:2px;}
+#why .points div{font-size:var(--fs-14);line-height:1.45;}
+#why .why-grid{gap:48px;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);}
+@media (max-width:900px){ #why .why-grid{grid-template-columns:1fr;gap:28px;} }
+@media (max-width:560px){ #why .points{grid-template-columns:1fr;} }
 /* доступність: зони натискання від 44 px */
 .kit-link{padding:12px 0;margin:-12px 0;}
 .rv-arrow{width:44px;height:44px;}
@@ -474,13 +484,13 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
       <div>
         <div class="sec-head">
           <h2 data-uk="Чому гарячий віск, а не олива" data-en="Why hot wax, not oil">Чому гарячий віск, а не олива</h2>
-          <p data-uk="Олива лишається липкою і збирає пил. Гарячий віск застигає сухим, тож бруду просто нема за що вчепитися." data-en="Oil stays sticky and collects dust. Hot wax sets dry, so grime has nothing to cling to.">Олива лишається липкою і збирає пил. Гарячий віск застигає сухим, тож бруду просто нема за що вчепитися.</p>
+          <p data-uk="Олива липка і збирає пил. Віск застигає сухим, бруду нема за що вчепитися." data-en="Oil stays sticky and collects dust. Wax sets dry, so grime has nothing to cling to.">Олива липка і збирає пил. Віск застигає сухим, бруду нема за що вчепитися.</p>
         </div>
         <ul class="points">
-          <li><div data-uk-html="&lt;strong&gt;Чисті руки.&lt;/strong&gt; Руки, одяг і ноги лишаються чистими. Нічого не капає, коли везете велосипед в авто чи несете на собі." data-en-html="&lt;strong&gt;Clean hands.&lt;/strong&gt; Hands, clothes and legs stay clean. Nothing drips when you put the bike in the car or carry it."><strong>Чисті руки.</strong> Руки, одяг і ноги лишаються чистими. Нічого не капає, коли везете велосипед в авто чи несете на собі.</div></li>
-          <li><div data-uk-html="&lt;strong&gt;Пісок не налипає.&lt;/strong&gt; Суміш відштовхує воду й захищає ланцюг від солі та реагентів." data-en-html="&lt;strong&gt;Sand doesn't stick.&lt;/strong&gt; The mix repels water and protects the chain from salt and de-icers."><strong>Пісок не налипає.</strong> Суміш відштовхує воду й захищає ланцюг від солі та реагентів.</div></li>
-          <li><div data-uk-html="&lt;strong&gt;Ресурс у 2–3 рази довший.&lt;/strong&gt; Менше абразивного зносу, тож ланцюг і касета служать значно довше." data-en-html="&lt;strong&gt;2–3x longer life.&lt;/strong&gt; Less abrasive wear, so your chain and cassette last much longer."><strong>Ресурс у 2–3 рази довший.</strong> Менше абразивного зносу, тож ланцюг і касета служать значно довше.</div></li>
-          <li><div data-uk-html="&lt;strong&gt;800+ км на одній проварці.&lt;/strong&gt; Витрата 5 г на обробку. Суміш не парафінова, тому не обсипається пластівцями." data-en-html="&lt;strong&gt;800+ km per treatment.&lt;/strong&gt; Uses 5 g per treatment. The mix is not paraffin-based, so it doesn't flake off."><strong>800+ км на одній проварці.</strong> Витрата 5 г на обробку. Суміш не парафінова, тому не обсипається пластівцями.</div></li>
+          <li><div data-uk-html="&lt;strong&gt;Чисті руки.&lt;/strong&gt; Нічого не капає на руки, одяг чи салон авто." data-en-html="&lt;strong&gt;Clean hands.&lt;/strong&gt; Nothing drips on your hands, clothes or car."><strong>Чисті руки.</strong> Нічого не капає на руки, одяг чи салон авто.</div></li>
+          <li><div data-uk-html="&lt;strong&gt;Пісок не налипає.&lt;/strong&gt; Відштовхує воду, захищає від солі й реагентів." data-en-html="&lt;strong&gt;Sand doesn't stick.&lt;/strong&gt; Repels water, protects against salt and de-icers."><strong>Пісок не налипає.</strong> Відштовхує воду, захищає від солі й реагентів.</div></li>
+          <li><div data-uk-html="&lt;strong&gt;Ресурс у 2–3 рази довший.&lt;/strong&gt; Ланцюг і касета зношуються повільніше." data-en-html="&lt;strong&gt;2–3x longer life.&lt;/strong&gt; Chain and cassette wear more slowly."><strong>Ресурс у 2–3 рази довший.</strong> Ланцюг і касета зношуються повільніше.</div></li>
+          <li><div data-uk-html="&lt;strong&gt;800+ км на одній проварці.&lt;/strong&gt; 5 г на обробку. Не парафін, тож не обсипається." data-en-html="&lt;strong&gt;800+ km per treatment.&lt;/strong&gt; 5 g per treatment. No paraffin, so no flaking."><strong>800+ км на одній проварці.</strong> 5 г на обробку. Не парафін, тож не обсипається.</div></li>
         </ul>
       </div>
       <figure class="why-shot why-mosaic">
