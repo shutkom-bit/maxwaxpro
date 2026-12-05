@@ -361,6 +361,15 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
 .sale-bar:focus-visible{outline:2px solid #111;outline-offset:-4px;}
 @keyframes sale-scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 @media (prefers-reduced-motion:reduce){ .sale-track{animation:none;width:100%;justify-content:center;} .sale-item ~ .sale-item{display:none;} }
+/* «Чому віск»: мозаїка дропсів чотирьох сумішей */
+.why-shot.why-mosaic{aspect-ratio:auto;}
+.drops-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.drop-tile{position:relative;aspect-ratio:1;border-radius:var(--radius-sm);overflow:hidden;background:#dcdcdc;}
+.why-shot .drop-tile img{border-radius:0;object-position:50% 58%;}
+.drop-tag{position:absolute;left:8px;bottom:8px;display:flex;gap:6px;align-items:baseline;padding:5px 9px;border-radius:var(--pill);background:var(--c);color:#fff;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:var(--fs-12);line-height:1.2;}
+.drop-tag span{font-weight:500;opacity:.9;}
+.drop-tile.is-light .drop-tag{color:var(--ink-dark);}
+@media (max-width:900px){ .why-shot.why-mosaic{max-width:none;} }
 /* доступність: зони натискання від 44 px */
 .kit-link{padding:12px 0;margin:-12px 0;}
 .rv-arrow{width:44px;height:44px;}
@@ -474,14 +483,13 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
           <li><div data-uk-html="&lt;strong&gt;800+ км на одній проварці.&lt;/strong&gt; Витрата 5 г на обробку. Суміш не парафінова, тому не обсипається пластівцями." data-en-html="&lt;strong&gt;800+ km per treatment.&lt;/strong&gt; Uses 5 g per treatment. The mix is not paraffin-based, so it doesn't flake off."><strong>800+ км на одній проварці.</strong> Витрата 5 г на обробку. Суміш не парафінова, тому не обсипається пластівцями.</div></li>
         </ul>
       </div>
-      <figure class="why-shot">
-        <img src="images/pro-green-drops.jpg" width="580" height="1100" loading="lazy" decoding="async" alt="Дропси PRO Green у відкритому пакеті" data-uk-alt="Дропси PRO Green у відкритому пакеті" data-en-alt="PRO Green pellets in an open bag">
-        <div class="callouts" aria-hidden="true">
-          <span class="co l" style="--x:34%;--y:22%"><span class="ln"></span><span class="lb">WS₂</span></span>
-          <span class="co r" style="--x:66%;--y:40%"><span class="ln"></span><span class="lb">MoS₂</span></span>
-          <span class="co l" style="--x:40%;--y:60%"><span class="ln"></span><span class="lb">h-BN</span></span>
-          <span class="co r" style="--x:62%;--y:78%"><span class="ln"></span><span class="lb" data-uk="не парафін" data-en="no paraffin">не парафін</span></span>
-        </div>
+      <figure class="why-shot why-mosaic">
+        <ul class="drops-grid">
+          <li class="drop-tile" style="--c:var(--blue)"><img src="images/pro-blue-drops.jpg" width="580" height="1100" loading="lazy" decoding="async" alt="Дропси PRO Blue у відкритому пакеті" data-uk-alt="Дропси PRO Blue у відкритому пакеті" data-en-alt="PRO Blue pellets in an open bag"><span class="drop-tag">Blue <span>−20…+5°C</span></span></li>
+          <li class="drop-tile" style="--c:var(--green-txt)"><img src="images/pro-green-drops.jpg" width="580" height="1100" loading="lazy" decoding="async" alt="Дропси PRO Green у відкритому пакеті" data-uk-alt="Дропси PRO Green у відкритому пакеті" data-en-alt="PRO Green pellets in an open bag"><span class="drop-tag">Green <span>+5…+18°C</span></span></li>
+          <li class="drop-tile is-light" style="--c:var(--yellow)"><img src="images/pro-yellow-drops.jpg" width="580" height="1100" loading="lazy" decoding="async" alt="Дропси PRO Yellow у відкритому пакеті" data-uk-alt="Дропси PRO Yellow у відкритому пакеті" data-en-alt="PRO Yellow pellets in an open bag"><span class="drop-tag">Yellow <span>+18…+25°C</span></span></li>
+          <li class="drop-tile" style="--c:var(--red-txt)"><img src="images/pro-red-drops.jpg" width="580" height="1100" loading="lazy" decoding="async" alt="Дропси PRO Red у відкритому пакеті" data-uk-alt="Дропси PRO Red у відкритому пакеті" data-en-alt="PRO Red pellets in an open bag"><span class="drop-tag">Red <span>+25…+45°C</span></span></li>
+        </ul>
         <figcaption data-uk="Склад: дисульфід вольфраму (WS₂), дисульфід молібдену (MoS₂) і нітрид бору (h-BN) у восковій основі." data-en="Composition: tungsten disulfide (WS₂), molybdenum disulfide (MoS₂) and boron nitride (h-BN) in a wax base.">Склад: дисульфід вольфраму (WS₂), дисульфід молібдену (MoS₂) і нітрид бору (h-BN) у восковій основі.</figcaption>
       </figure>
     </div>
