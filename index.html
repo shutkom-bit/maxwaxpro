@@ -361,15 +361,28 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
 .sale-bar:focus-visible{outline:2px solid #111;outline-offset:-4px;}
 @keyframes sale-scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 @media (prefers-reduced-motion:reduce){ .sale-track{animation:none;width:100%;justify-content:center;} .sale-item ~ .sale-item{display:none;} }
-/* «Чому віск»: мозаїка дропсів чотирьох сумішей */
+/* «Чому віск»: карусель дропсів чотирьох сумішей */
 .why-shot.why-mosaic{aspect-ratio:auto;}
-.drops-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.drop-tile{position:relative;aspect-ratio:1;border-radius:var(--radius-sm);overflow:hidden;background:#dcdcdc;}
-.why-shot .drop-tile img{border-radius:0;object-position:50% 50%;}
-.drop-tag{position:absolute;left:8px;top:8px;display:flex;gap:6px;align-items:baseline;padding:5px 9px;border-radius:var(--pill);background:var(--c);color:#fff;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:var(--fs-12);line-height:1.2;}
+.drops-stage{position:relative;aspect-ratio:1;border-radius:var(--radius-sm);overflow:hidden;background:#2a2c2f;}
+.why-shot .drops-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;opacity:0;transform:scale(1.06);transition:opacity .7s ease,transform 4.2s cubic-bezier(.2,.6,.3,1);}
+.why-shot .drops-stage img.is-on{opacity:1;transform:scale(1);}
+.drop-tag{position:absolute;left:12px;top:12px;z-index:1;display:flex;gap:6px;align-items:baseline;padding:6px 10px;border-radius:var(--pill);background:var(--c);color:#fff;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:var(--fs-12);line-height:1.2;transition:background-color .5s ease,color .5s ease;}
 .drop-tag span{font-weight:500;opacity:.9;}
-.drop-tile.is-light .drop-tag{color:var(--ink-dark);}
+.drop-tag.is-light{color:var(--ink-dark);}
+.drops-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;}
+.drops-tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;padding:8px 10px 10px;border:1px solid var(--light-border);border-radius:var(--radius-sm);background:transparent;color:var(--ink-soft);cursor:pointer;overflow:hidden;text-align:left;font-family:'JetBrains Mono',monospace;font-size:var(--fs-12);line-height:1.25;transition:border-color .3s ease,color .3s ease;}
+.drops-tab b{display:flex;align-items:center;gap:6px;color:var(--page-ink);font-weight:700;}
+.drops-tab b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none;}
+.drops-tab::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--c);transform:scaleX(0);transform-origin:left;}
+.drops-tab[aria-selected="true"]{border-color:var(--c);}
+.drops-tab[aria-selected="true"]::after{transform:scaleX(1);}
+.drops-car.is-playing .drops-tab[aria-selected="true"]::after{animation:drops-fill var(--dur,4s) linear both;}
+.drops-car.is-paused .drops-tab[aria-selected="true"]::after{animation-play-state:paused;}
+@keyframes drops-fill{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+@media (hover:hover){ .drops-tab:hover{border-color:var(--c);} }
 @media (max-width:900px){ .why-shot.why-mosaic{max-width:none;} }
+@media (max-width:420px){ .drops-tab{padding:8px 6px 10px;font-size:.6875rem;} .drops-tab span{font-size:.6875rem;} }
+@media (prefers-reduced-motion:reduce){ .why-shot .drops-stage img{transition:opacity .2s linear;transform:none;} .why-shot .drops-stage img.is-on{transform:none;} .drops-car.is-playing .drops-tab[aria-selected="true"]::after{animation:none;} }
 /* «Чому віск»: компактні переваги, 2×2 на широкому екрані */
 #why .sec-head{margin-bottom:20px;}
 #why .points{grid-template-columns:1fr 1fr;gap:0 24px;border-top:none;}
@@ -493,13 +506,20 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
           <li><div data-uk-html="&lt;strong&gt;800+ км на одній проварці.&lt;/strong&gt; 5 г на обробку. Не парафін, тож не обсипається." data-en-html="&lt;strong&gt;800+ km per treatment.&lt;/strong&gt; 5 g per treatment. No paraffin, so no flaking."><strong>800+ км на одній проварці.</strong> 5 г на обробку. Не парафін, тож не обсипається.</div></li>
         </ul>
       </div>
-      <figure class="why-shot why-mosaic">
-        <ul class="drops-grid">
-          <li class="drop-tile" style="--c:var(--blue)"><img src="images/drops-tray-blue.jpg" width="640" height="860" loading="lazy" decoding="async" alt="Дропси PRO Blue в металевому лотку" data-uk-alt="Дропси PRO Blue в металевому лотку" data-en-alt="PRO Blue pellets in a metal tray"><span class="drop-tag">Blue <span>−20…+5°C</span></span></li>
-          <li class="drop-tile" style="--c:var(--green-txt)"><img src="images/drops-tray-green.jpg" width="616" height="660" loading="lazy" decoding="async" alt="Дропси PRO Green в металевому лотку" data-uk-alt="Дропси PRO Green в металевому лотку" data-en-alt="PRO Green pellets in a metal tray"><span class="drop-tag">Green <span>+5…+18°C</span></span></li>
-          <li class="drop-tile is-light" style="--c:var(--yellow)"><img src="images/drops-tray-yellow.jpg" width="644" height="660" loading="lazy" decoding="async" alt="Дропси PRO Yellow в металевому лотку" data-uk-alt="Дропси PRO Yellow в металевому лотку" data-en-alt="PRO Yellow pellets in a metal tray"><span class="drop-tag">Yellow <span>+18…+25°C</span></span></li>
-          <li class="drop-tile" style="--c:var(--red-txt)"><img src="images/drops-tray-red.jpg" width="618" height="660" loading="lazy" decoding="async" alt="Дропси PRO Red в металевому лотку" data-uk-alt="Дропси PRO Red в металевому лотку" data-en-alt="PRO Red pellets in a metal tray"><span class="drop-tag">Red <span>+25…+45°C</span></span></li>
-        </ul>
+      <figure class="why-shot why-mosaic drops-car" aria-roledescription="carousel" data-uk-aria="Дропси чотирьох сумішей" aria-label="Дропси чотирьох сумішей" data-en-aria="Pellets of four blends">
+        <div class="drops-stage">
+            <img class="is-on" src="images/drops-tray-blue.jpg" width="720" height="720" decoding="async" alt="Дропси PRO Blue в металевому лотку" data-uk-alt="Дропси PRO Blue в металевому лотку" data-en-alt="PRO Blue pellets in a metal tray">
+            <img aria-hidden="true" src="images/drops-tray-green.jpg" width="720" height="720" loading="lazy" decoding="async" alt="Дропси PRO Green в металевому лотку" data-uk-alt="Дропси PRO Green в металевому лотку" data-en-alt="PRO Green pellets in a metal tray">
+            <img aria-hidden="true" src="images/drops-tray-yellow.jpg" width="720" height="720" loading="lazy" decoding="async" alt="Дропси PRO Yellow в металевому лотку" data-uk-alt="Дропси PRO Yellow в металевому лотку" data-en-alt="PRO Yellow pellets in a metal tray">
+            <img aria-hidden="true" src="images/drops-tray-red.jpg" width="720" height="720" loading="lazy" decoding="async" alt="Дропси PRO Red в металевому лотку" data-uk-alt="Дропси PRO Red в металевому лотку" data-en-alt="PRO Red pellets in a metal tray">
+            <span class="drop-tag" aria-hidden="true" style="--c:var(--blue)">Blue <span>−20…+5°C</span></span>
+        </div>
+        <div class="drops-tabs" role="tablist" aria-label="Суміш" data-uk-aria="Суміш" data-en-aria="Blend">
+          <button type="button" class="drops-tab" role="tab" id="drops-tab-blue" aria-selected="true" style="--c:var(--blue)" data-i="0" data-light="0"><b>Blue</b><span>−20…+5°C</span></button>
+          <button type="button" class="drops-tab" role="tab" id="drops-tab-green" aria-selected="false" style="--c:var(--green-txt)" data-i="1" data-light="0"><b>Green</b><span>+5…+18°C</span></button>
+          <button type="button" class="drops-tab" role="tab" id="drops-tab-yellow" aria-selected="false" style="--c:var(--yellow)" data-i="2" data-light="1"><b>Yellow</b><span>+18…+25°C</span></button>
+          <button type="button" class="drops-tab" role="tab" id="drops-tab-red" aria-selected="false" style="--c:var(--red-txt)" data-i="3" data-light="0"><b>Red</b><span>+25…+45°C</span></button>
+        </div>
         <figcaption data-uk="Склад: дисульфід вольфраму (WS₂), дисульфід молібдену (MoS₂) і нітрид бору (h-BN) у восковій основі." data-en="Composition: tungsten disulfide (WS₂), molybdenum disulfide (MoS₂) and boron nitride (h-BN) in a wax base.">Склад: дисульфід вольфраму (WS₂), дисульфід молібдену (MoS₂) і нітрид бору (h-BN) у восковій основі.</figcaption>
       </figure>
     </div>
@@ -2276,5 +2296,52 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
 })();
 </script>
 
+<script>
+/* «Чому віск»: карусель дропсів (автоперемикання, пауза при наведенні й поза екраном) */
+(function(){
+  var car = document.querySelector('.drops-car'); if(!car){ return; }
+  var imgs = car.querySelectorAll('.drops-stage img'), tabs = car.querySelectorAll('.drops-tab'), tag = car.querySelector('.drop-tag');
+  var DUR = 4000, cur = 0, timer = null, visible = false, hold = false;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  car.style.setProperty('--dur', DUR + 'ms');
+  function show(i){
+    cur = (i + imgs.length) % imgs.length;
+    for(var k = 0; k < imgs.length; k++){
+      var on = k === cur;
+      imgs[k].classList.toggle('is-on', on);
+      if(on){ imgs[k].removeAttribute('aria-hidden'); } else { imgs[k].setAttribute('aria-hidden', 'true'); }
+      tabs[k].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[k].tabIndex = on ? 0 : -1;
+    }
+    var t = tabs[cur];
+    tag.style.setProperty('--c', t.style.getPropertyValue('--c'));
+    tag.classList.toggle('is-light', t.getAttribute('data-light') === '1');
+    tag.innerHTML = t.querySelector('b').textContent + ' <span>' + t.querySelector('span').textContent + '</span>';
+    // перезапуск смужки прогресу
+    t.style.animation = 'none'; void t.offsetWidth; t.style.animation = '';
+  }
+  function stop(){ clearTimeout(timer); timer = null; }
+  function tick(){ stop(); if(!playing()){ return; } timer = setTimeout(function(){ show(cur + 1); tick(); }, DUR); }
+  function playing(){ return visible && !hold && !still.matches && !document.hidden; }
+  function sync(){ car.classList.toggle('is-playing', !still.matches); car.classList.toggle('is-paused', !playing()); if(playing()){ if(!timer){ tick(); } } else { stop(); } }
+  for(var k = 0; k < tabs.length; k++){
+    tabs[k].addEventListener('click', function(){ show(Number(this.getAttribute('data-i'))); stop(); sync(); });
+  }
+  car.querySelector('.drops-tabs').addEventListener('keydown', function(e){
+    var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if(!d){ return; }
+    e.preventDefault(); show(cur + d); tabs[cur].focus();
+  });
+  car.addEventListener('mouseenter', function(){ hold = true; sync(); });
+  car.addEventListener('mouseleave', function(){ hold = false; sync(); });
+  car.addEventListener('focusin', function(){ hold = true; sync(); });
+  car.addEventListener('focusout', function(e){ if(!car.contains(e.relatedTarget)){ hold = false; sync(); } });
+  document.addEventListener('visibilitychange', sync);
+  if(still.addEventListener){ still.addEventListener('change', sync); }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ visible = es[0].isIntersecting; sync(); }, { threshold: .35 }).observe(car);
+  } else { visible = true; }
+  sync();
+})();
+</script>
 </body>
 </html>
