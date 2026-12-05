@@ -393,6 +393,20 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
 #why .why-grid{gap:48px;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);}
 @media (max-width:900px){ #why .why-grid{grid-template-columns:1fr;gap:28px;} }
 @media (max-width:560px){ #why .points{grid-template-columns:1fr;} }
+/* «Що в комплекті»: компактніше */
+#kit .sec-head{margin-bottom:24px;}
+#kit .kit-grid{gap:16px;}
+#kit .kit{padding:20px 22px;border-top-width:4px;}
+#kit .kit-head{margin-bottom:10px;}
+#kit .kit ul{gap:3px;font-size:var(--fs-14);line-height:1.45;}
+#kit .kit li{gap:10px;}
+#kit .kit li::before{width:5px;height:5px;margin-top:8px;}
+#kit .kit-note{padding-top:10px;font-size:var(--fs-14);}
+#kit .kit-buy{padding-top:12px;}
+#kit .kit-buy-btn{padding-block:12px;}
+#kit .kit-extra{gap:16px;margin-top:16px;}
+#kit .kit-extra p{padding:14px 18px;font-size:var(--fs-14);line-height:1.45;}
+@media (max-width:760px){ #kit .kit-grid,#kit .kit-extra{gap:12px;} #kit .kit{padding:18px 16px;} }
 /* доступність: зони натискання від 44 px */
 .kit-link{padding:12px 0;margin:-12px 0;}
 .rv-arrow{width:44px;height:44px;}
