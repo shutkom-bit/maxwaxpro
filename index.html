@@ -1027,6 +1027,20 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
     return { lo: (parts[0] || '').trim(), hi: (parts[1] || '').trim() };
   }
 
+  var PERKS = [
+    { uk:'Відправка за 1–2 робочі дні', en:'Ships in 1–2 working days', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v9H2zM13 9h4l3 3v3h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></svg>' },
+    { uk:'Картка, Apple Pay, Google Pay', en:'Card, Apple Pay, Google Pay', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg>' },
+    { uk:'Повернення 14 днів, якщо пакет не відкрито', en:'14-day returns on unopened packs', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>' }
+  ];
+  function perksMarkup(lang){
+    return '<ul class="perks">' + PERKS.map(function(k){ return '<li>' + k.icon + '<span>' + (lang === 'en' ? k.en : k.uk) + '</span></li>'; }).join('') + '</ul>';
+  }
+  // Рядок під назвою: що це, форма, фасування (дані з catalog.js)
+  function productLine(p, lang){
+    var sizes = p.variants.map(function(v){ return (lang === 'en' && v.shortEn) ? v.shortEn : (v.short || v.label); }).join(' / ');
+    return (lang === 'en' ? 'Chain wax · Pellets · ' : 'Віск для ланцюга · Дропси · ') + sizes;
+  }
+
   var mosaicEl = document.getElementById('mosaic');
 
   function renderMosaic(){
@@ -1062,6 +1076,7 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
             '</figure>' +
             '<div class="info">' +
               '<h3>' + p.name + '</h3>' +
+              '<p class="p-line">' + productLine(p, lang) + '</p>' +
               '<div class="t">' + p.temp + '</div>' +
               '<p class="meta">' + (scent ? '<span class="scent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SCENT_ICONS[tone] + '</svg>' + scent.charAt(0).toUpperCase() + scent.slice(1) + '.</span> ' : '') + L.km + '.</p>' +
               (gallery.length > 1 ? '<div class="thumbs" role="group" aria-label="' + L.shots + '">' + gallery.map(function(g, i){
@@ -1074,6 +1089,7 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
                 '<span class="price" data-price-for="' + p.id + '">' + priceMarkup(p.variants[vi]) + '</span>' +
                 '<button type="button" class="btn add-btn" data-uid="' + p.id + '">' + L.add + '</button>' +
               '</div>' +
+              perksMarkup(lang) +
               '<a class="kit-link" href="#kit">' + L.kit + '</a>' +
             '</div>' +
           '</div>' +
