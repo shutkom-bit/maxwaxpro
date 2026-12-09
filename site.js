@@ -184,7 +184,7 @@
    Скрипт Google вантажимо лише тоді, коли людина почала заповнювати форму.
    Порожній ключ = перевірка вимкнена, форми працюють як раніше. */
 (function(){
-  var SITE_KEY = '';
+  var SITE_KEY = '6LecgUMuAAAAAJkNgFjc3Y_9WSZt1ROLTX9L64Ge';
   var loading = null;
   function load(){
     if(!SITE_KEY){ return Promise.resolve(null); }
