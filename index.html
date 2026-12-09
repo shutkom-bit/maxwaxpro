@@ -1038,7 +1038,7 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
   }
   // Рядок під назвою: що це, форма, фасування (дані з catalog.js)
   function productLine(p, lang){
-    var sizes = p.variants.map(function(v){ return (lang === 'en' && v.shortEn) ? v.shortEn : (v.short || v.label); }).join(' / ');
+    var sizes = p.variants.map(function(v){ return ((lang === 'en' && v.shortEn) ? v.shortEn : (v.short || v.label)).replace(/ /g, '\u00a0'); }).join(' / ');
     return (lang === 'en' ? 'Chain wax · Pellets · ' : 'Віск для ланцюга · Дропси · ') + sizes;
   }
 
