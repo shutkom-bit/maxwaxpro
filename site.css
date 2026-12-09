@@ -480,3 +480,7 @@ p a:not([class]),li a:not([class]){padding-block:13px;}
   .info .p-line{margin-top:-6px;font-size:var(--fs-12);}
   .perks{flex-direction:column;gap:5px;}
 }
+
+/* Відстеження посилки на початку умов доставки */
+.track-note{padding:14px 16px;border-radius:12px;border:1px solid var(--light-border,#d6d2c8);background:var(--card,#fff);margin-bottom:18px;}
+.track-note a{text-decoration:underline;text-underline-offset:3px;}
