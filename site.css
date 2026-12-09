@@ -474,6 +474,8 @@ p a:not([class]),li a:not([class]){padding-block:13px;}
 .perks li{display:flex;align-items:center;gap:6px;}
 .perks svg{width:18px;height:18px;flex:none;color:var(--on);}
 @media (min-width:761px) and (max-width:1280px){ .panel-body .info{gap:10px;} .info .p-line{margin-top:-4px;} }
+/* вузький планшет: колонка тексту в панелі надто вузька, переваги не вміщаються */
+@media (min-width:761px) and (max-width:1000px){ .panel-body .perks{display:none;} }
 @media (max-width:760px){
   .info .p-line{margin-top:-6px;font-size:var(--fs-12);}
   .perks{flex-direction:column;gap:5px;}
