@@ -179,3 +179,36 @@
   openHashDetails();
   window.addEventListener('hashchange', openHashDetails);
 })();
+
+/* Невидима Google reCAPTCHA v3 для форм (замовлення, оплата, дилер, відгук).
+   Скрипт Google вантажимо лише тоді, коли людина почала заповнювати форму.
+   Порожній ключ = перевірка вимкнена, форми працюють як раніше. */
+(function(){
+  var SITE_KEY = '';
+  var loading = null;
+  function load(){
+    if(!SITE_KEY){ return Promise.resolve(null); }
+    if(loading){ return loading; }
+    loading = new Promise(function(resolve){
+      var s = document.createElement('script');
+      s.src = 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(SITE_KEY);
+      s.async = true;
+      s.onload = function(){ window.grecaptcha.ready(function(){ resolve(window.grecaptcha); }); };
+      s.onerror = function(){ loading = null; resolve(null); };
+      document.head.appendChild(s);
+    });
+    return loading;
+  }
+  // Токен живе 2 хвилини, тому беремо його безпосередньо перед відправленням.
+  window.mwpCaptcha = function(action){
+    var done = load().then(function(g){
+      if(!g){ return ''; }
+      return g.execute(SITE_KEY, { action: action }).then(function(t){ return t || ''; }, function(){ return ''; });
+    });
+    var timeout = new Promise(function(resolve){ setTimeout(function(){ resolve(''); }, 8000); });
+    return Promise.race([done, timeout]);
+  };
+  document.addEventListener('focusin', function(e){
+    if(e.target && e.target.closest && e.target.closest('form')){ load(); }
+  });
+})();

@@ -5,13 +5,14 @@
    3. Створює рахунок monobank і пересилає замовлення в Make
       з позначкою «очікує оплату».
    4. Повертає браузеру адресу сторінки оплати monobank.
-   Змінні Vercel: MONO_TOKEN, MAKE_WEBHOOK_URL, MAKE_API_KEY.
+   Змінні Vercel: MONO_TOKEN, MAKE_WEBHOOK_URL, MAKE_API_KEY, RECAPTCHA_SECRET.
    --------------------------------------------------------------- */
 var crypto = require('crypto');
 var quote = require('../lib/quote.js').quote;
 var mono = require('../lib/mono.js');
 var guard = require('../lib/guard.js');
 var sendToMake = require('../lib/make.js').sendToMake;
+var checkCaptcha = require('../lib/captcha.js').checkCaptcha;
 
 var limited = guard.limiter(5, 10 * 60 * 1000);
 
@@ -32,6 +33,9 @@ module.exports = async function handler(req, res) {
   if (!body || typeof body !== 'object' || JSON.stringify(body).length > 20000) {
     return res.status(400).json({ ok: false, error: 'bad_request' });
   }
+
+  var captcha = await checkCaptcha(body.captcha, 'pay', guard.clientIp(req));
+  if (!captcha.ok) { return res.status(403).json({ ok: false, error: 'captcha' }); }
 
   var q = await quote(body);
   if (!q.ok) { return res.status(q.status).json({ ok: false, error: q.error }); }

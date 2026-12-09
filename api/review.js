@@ -5,6 +5,7 @@
    Змінні середовища ті самі: MAKE_WEBHOOK_URL, MAKE_API_KEY.
    --------------------------------------------------------------- */
 var buildReview = require('../lib/review.js').buildReview;
+var checkCaptcha = require('../lib/captcha.js').checkCaptcha;
 
 var ALLOWED_HOSTS = ['maxwaxpro.com', 'www.maxwaxpro.com', 'localhost'];
 var RATE_WINDOW_MS = 10 * 60 * 1000;
@@ -58,6 +59,11 @@ module.exports = async function handler(req, res) {
   if (result.spam) {
     // бот заповнив приховане поле: відповідаємо "ок", але нікуди не пересилаємо
     return res.status(200).json({ ok: true });
+  }
+
+  var captcha = await checkCaptcha(body.captcha, 'review', ip);
+  if (!captcha.ok) {
+    return res.status(403).json({ ok: false, error: 'captcha' });
   }
 
   var webhook = process.env.MAKE_WEBHOOK_URL;
