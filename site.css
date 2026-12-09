@@ -512,3 +512,6 @@ p a:not([class]),li a:not([class]){padding-block:13px;}
 .blend-list b{font-size:var(--fs-16);color:var(--page-ink);}
 .blend-list span{font-size:var(--fs-14);font-weight:600;}
 .blend-list em{font-style:normal;font-size:var(--fs-12);color:var(--ink-dark-soft);}
+
+/* Меню шапки тим самим шрифтом, що й футер */
+nav.links a,.mobile-panel > a{font-family:'JetBrains Mono',monospace;}
