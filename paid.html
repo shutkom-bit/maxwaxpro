@@ -159,6 +159,7 @@
   function done(s){
     state = s;
     if(s === 'success'){
+      if(window.mwpTrack && pay){ window.mwpTrack('purchase', { transaction_id: pay.reference || pay.invoiceId, value: pay.value || 0, currency: pay.currency || 'UAH', payment_type: 'card' }); }
       try{ localStorage.removeItem('mwp-cart-v2'); sessionStorage.removeItem('mwp-pay'); }catch(e){}
     }
     show();

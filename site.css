@@ -516,3 +516,14 @@ p a:not([class]),li a:not([class]){padding-block:13px;}
 /* Меню шапки тим самим шрифтом, що й футер */
 nav.links a,.mobile-panel > a{font-family:'JetBrains Mono',monospace;}
 
+
+/* Банер згоди на cookie */
+.consent{position:fixed;left:20px;bottom:20px;z-index:120;max-width:420px;padding:16px 18px;border-radius:var(--radius);background:var(--wall-deep);color:var(--ink);border:1px solid var(--border);box-shadow:0 12px 32px rgba(0,0,0,.35);font-size:var(--fs-14);line-height:1.5;}
+.consent p{margin:0 0 12px;color:var(--ink-soft);}
+.consent a{color:var(--ink);text-decoration:underline;text-underline-offset:2px;}
+.consent-btns{display:flex;gap:8px;}
+.consent .btn{min-height:40px;padding:9px 18px;}
+.consent-no{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.4);}
+.consent-no:hover{border-color:#fff;}
+@media (max-width:620px){ .consent{left:12px;right:12px;bottom:12px;max-width:none;} .consent-btns .btn{flex:1;} }
+.consent-link{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-weight:600;}

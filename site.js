@@ -212,3 +212,80 @@
     if(e.target && e.target.closest && e.target.closest('form')){ load(); }
   });
 })();
+
+/* ---------------------------------------------------------------
+   Google Analytics 4. Вмикається лише після згоди відвідувача
+   (банер внизу). Вибір зберігається в localStorage 'mwp-consent'.
+   Події з інших скриптів: window.mwpTrack('add_to_cart', {...}).
+   --------------------------------------------------------------- */
+(function(){
+  var GA_ID = 'G-2M352EE4J2';
+  var KEY = 'mwp-consent';
+  var loaded = false;
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  function get(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
+  function put(v){ try{ localStorage.setItem(KEY, v); }catch(e){} }
+  function load(){
+    if(loaded){ gtag('consent', 'update', { analytics_storage: 'granted' }); return; }
+    loaded = true;
+    window.gtag = gtag;
+    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+  function revoke(){
+    if(loaded){ gtag('consent', 'update', { analytics_storage: 'denied' }); }
+    // прибираємо cookie Google Analytics, якщо вони вже встигли зʼявитися
+    document.cookie.split(';').forEach(function(c){
+      var n = c.split('=')[0].trim();
+      if(/^_ga/.test(n)){
+        var host = location.hostname.replace(/^www\./, '');
+        ['', '; domain=.' + host, '; domain=' + location.hostname].forEach(function(d){
+          document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+        });
+      }
+    });
+  }
+  window.mwpTrack = function(name, params){
+    if(loaded && get() === 'granted'){ gtag('event', name, params || {}); }
+  };
+
+  var T = {
+    uk: { text: 'Ми використовуємо cookie Google Analytics, щоб бачити, як працює сайт і звідки приходять покупці. Без вашої згоди вони не вмикаються.', more: 'Детальніше', yes: 'Прийняти', no: 'Відхилити' },
+    en: { text: 'We use Google Analytics cookies to see how the site works and where customers come from. They stay off without your consent.', more: 'Learn more', yes: 'Accept', no: 'Decline' }
+  };
+  var bar = null;
+  function hide(){ if(bar){ bar.remove(); bar = null; } }
+  function show(){
+    if(bar){ return; }
+    var l = document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'uk';
+    bar = document.createElement('div');
+    bar.className = 'consent';
+    bar.setAttribute('role', 'dialog');
+    bar.setAttribute('aria-label', 'Cookie');
+    bar.innerHTML =
+      '<p><span data-uk="' + T.uk.text + '" data-en="' + T.en.text + '">' + T[l].text + '</span> ' +
+      '<a href="/privacy#cookies" data-uk="' + T.uk.more + '" data-en="' + T.en.more + '">' + T[l].more + '</a></p>' +
+      '<div class="consent-btns">' +
+      '<button type="button" class="btn btn-accent consent-yes" data-uk="' + T.uk.yes + '" data-en="' + T.en.yes + '">' + T[l].yes + '</button>' +
+      '<button type="button" class="btn consent-no" data-uk="' + T.uk.no + '" data-en="' + T.en.no + '">' + T[l].no + '</button>' +
+      '</div>';
+    document.body.appendChild(bar);
+    bar.querySelector('.consent-yes').addEventListener('click', function(){ put('granted'); hide(); load(); });
+    bar.querySelector('.consent-no').addEventListener('click', function(){ put('denied'); hide(); revoke(); });
+  }
+  // кнопка «Змінити вибір cookie» в політиці конфіденційності
+  window.mwpConsent = show;
+  document.querySelectorAll('[data-consent-open]').forEach(function(b){ b.addEventListener('click', show); });
+
+  var c = get();
+  if(c === 'granted'){ load(); }
+  else if(c !== 'denied'){
+    if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', show); } else { show(); }
+  }
+})();

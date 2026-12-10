@@ -1150,7 +1150,7 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
 
   mosaicEl.addEventListener('click', function(e){
     var toggle = e.target.closest('.panel-toggle');
-    if(toggle){ state.touched = true; openPanel(toggle.closest('.panel').getAttribute('data-tone')); return; }
+    if(toggle){ state.touched = true; var tn = toggle.closest('.panel').getAttribute('data-tone'); openPanel(tn); if(window.mwpTrack){ window.mwpTrack('view_item', { items: [{ item_id: 'pro-pro-' + tn, item_name: 'PRO ' + tn.charAt(0).toUpperCase() + tn.slice(1) }] }); } return; }
 
     var size = e.target.closest('.size');
     if(size){
@@ -1479,6 +1479,10 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
     cart.push({ id:id, v:v });
     saveCart(cart);
     renderCart();
+    if(window.mwpTrack){
+      var gaCur = cartCurrency();
+      window.mwpTrack('add_to_cart', { currency: gaCur === 'EUR' ? 'EUR' : 'UAH', value: itemPrice({ id:id, v:v }, gaCur) || 0, items: [{ item_id: id, item_name: itemName({ id:id, v:v }, 'uk') }] });
+    }
     var cb = document.getElementById('cartBtn');
     cb.classList.remove('bump'); void cb.offsetWidth; cb.classList.add('bump');
     openCart();
@@ -1588,6 +1592,7 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
       alert(currentLang() === 'en' ? 'Your cart is empty. Add products before checking out.' : 'Кошик порожній. Додайте товари перед оформленням.');
       return;
     }
+    if(window.mwpTrack){ var gc = cartCurrency(); window.mwpTrack('begin_checkout', { currency: gc === 'EUR' ? 'EUR' : 'UAH', value: cartTotal(gc) || 0 }); }
     closeCart(false); // закриваємо кошик, щоб він не перекривав форму замовлення
     resetCheckoutModal();
     checkoutOverlay.classList.add('open');
@@ -1915,8 +1920,9 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
       document.getElementById('checkoutSuccessClose').focus();
     }
 
+    var gaOrder = { currency: cur === 'EUR' ? 'EUR' : 'UAH', value: total || 0, payment_type: 'manager', transaction_id: 'site-' + Date.now() };
     postForm(payload)
-      .then(finishOrder)
+      .then(function(){ if(window.mwpTrack){ window.mwpTrack('purchase', gaOrder); } finishOrder(); })
       .catch(function(){
         // Якщо вебхук недоступний: не втрачаємо замовлення, підстраховуємось через mailto.
         var itemsText = orderLines.join('\n');
@@ -2043,7 +2049,8 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
       return res.json().catch(function(){ return {}; }).then(function(d){ return { status: res.status, d: d }; });
     }).then(function(r){
       if(r.d && r.d.ok && /^https:\/\/(pay\.mbnk\.biz|([a-z0-9-]+\.)*monobank\.ua)\//.test(r.d.pageUrl)){
-        try{ sessionStorage.setItem('mwp-pay', JSON.stringify({ invoiceId: r.d.invoiceId, reference: r.d.reference })); }catch(e){}
+        var pc = cartCurrency();
+        try{ sessionStorage.setItem('mwp-pay', JSON.stringify({ invoiceId: r.d.invoiceId, reference: r.d.reference, value: cartTotal(pc) || 0, currency: pc === 'EUR' ? 'EUR' : 'UAH' })); }catch(e){}
         window.location.href = r.d.pageUrl;
         return;
       }
@@ -2099,6 +2106,7 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
     };
 
     function finishDealerForm(){
+      if(window.mwpTrack){ window.mwpTrack('generate_lead', { lead_source: 'dealer_form' }); }
       f.reset();
       f.style.display = 'none';
       var successMsg = document.createElement('p');
@@ -2214,6 +2222,7 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
           if(!res.ok || !data.ok){ throw new Error(data.error || 'other'); }
         });
       }).then(function(){
+        if(window.mwpTrack){ window.mwpTrack('review_submit'); }
         form.reset();
         form.hidden = true;
         openBtn.hidden = true;
