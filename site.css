@@ -516,6 +516,3 @@ p a:not([class]),li a:not([class]){padding-block:13px;}
 /* Меню шапки тим самим шрифтом, що й футер */
 nav.links a,.mobile-panel > a{font-family:'JetBrains Mono',monospace;}
 
-/* Реквізити продавця у футері */
-.foot-req{flex-basis:100%;order:3;}
-.foot-req a{color:inherit;text-decoration:underline;text-underline-offset:2px;}
