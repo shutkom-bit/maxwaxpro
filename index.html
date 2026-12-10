@@ -869,7 +869,7 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
       <div class="hp-field" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
       <label class="field-label" for="co-comment" data-uk="Коментар до замовлення (необовʼязково)" data-en="Order comment (optional)">Коментар до замовлення (необовʼязково)</label>
       <textarea class="field-input" id="co-comment" maxlength="1000" name="comment" data-uk-ph="Коментар до замовлення (необовʼязково)" data-en-ph="Order comment (optional)" placeholder="Коментар до замовлення (необовʼязково)" rows="2"></textarea>
-      <label class="co-check co-consent"><input type="checkbox" name="consent" id="co-consent" required> <span data-uk-html="Даю згоду на обробку моїх персональних даних для виконання замовлення згідно з &lt;a href=&quot;/privacy&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Політикою конфіденційності&lt;/a&gt;" data-en-html="I agree to the processing of my personal data to fulfil the order in line with the &lt;a href=&quot;/privacy&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Privacy Policy&lt;/a&gt;">Даю згоду на обробку моїх персональних даних для виконання замовлення згідно з <a href="/privacy" target="_blank" rel="noopener">Політикою конфіденційності</a></span></label>
+      <label class="co-check co-consent"><input type="checkbox" name="consent" id="co-consent" required> <span data-uk-html="Даю згоду на обробку моїх персональних даних для виконання замовлення згідно з &lt;a href=&quot;/privacy&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Політикою конфіденційності&lt;/a&gt; і приймаю умови &lt;a href=&quot;/offer&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Публічної оферти&lt;/a&gt;" data-en-html="I agree to the processing of my personal data to fulfil the order in line with the &lt;a href=&quot;/privacy&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Privacy Policy&lt;/a&gt; and accept the &lt;a href=&quot;/offer&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Public offer&lt;/a&gt;">Даю згоду на обробку моїх персональних даних для виконання замовлення згідно з <a href="/privacy" target="_blank" rel="noopener">Політикою конфіденційності</a> і приймаю умови <a href="/offer" target="_blank" rel="noopener">Публічної оферти</a></span></label>
       <p class="co-error" id="coError" role="alert" hidden></p>
       <div class="co-paybox" id="coPayBox" hidden>
         <p class="co-quote" id="coQuote"></p>
@@ -908,7 +908,9 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
     </div>
     <label class="sr-only" for="policiesSelect" data-uk="Розділ" data-en="Section">Розділ</label>
     <select class="field-input" id="policiesSelect">
-      <option value="shipping" data-uk="Доставка, оплата та повернення" data-en="Shipping, payment and returns">Доставка, оплата та повернення</option>
+      <option value="delivery" data-uk="Оплата, доставка і повернення (Україна)" data-en="Payment, delivery and returns (Ukraine)">Оплата, доставка і повернення (Україна)</option>
+      <option value="shipping" data-uk="Міжнародна доставка" data-en="International shipping">Міжнародна доставка</option>
+      <option value="offer" data-uk="Публічна оферта" data-en="Public offer">Публічна оферта</option>
       <option value="privacy" data-uk="Політика конфіденційності" data-en="Privacy policy">Політика конфіденційності</option>
     </select>
     <div class="policies-body prose legal" id="policiesBody" tabindex="0"></div>
@@ -948,13 +950,16 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
         <div class="foot-col">
           <h4 data-uk="Довідка" data-en="Help">Довідка</h4>
           <div><a href="/faq" data-uk="Питання" data-en="FAQ">Питання</a></div>
+          <div><a href="/delivery" data-uk="Оплата і доставка" data-en="Payment and delivery">Оплата і доставка</a></div>
           <div><a href="/shipping" data-uk="Міжнародна доставка" data-en="International shipping">Міжнародна доставка</a></div>
+          <div><a href="/offer" data-uk="Публічна оферта" data-en="Public offer">Публічна оферта</a></div>
           <div><a href="/privacy" data-uk="Політика конфіденційності" data-en="Privacy policy">Політика конфіденційності</a></div>
         </div>
       </div>
     </div>
     <div class="foot-bottom">
       <span data-uk="© 2026 MAX WAX PRO. Торгова марка MAX WAX PRO. Усі права захищені." data-en="© 2026 MAX WAX PRO. MAX WAX PRO is a trademark. All rights reserved.">© 2026 MAX WAX PRO. Торгова марка MAX WAX PRO. Усі права захищені.</span>
+      <span class="foot-req">ФОП Тесленко І. В. · ІПН 2254719589 · <a href="tel:+380968949414">+380 96 894 94 14</a> · <a href="mailto:maxwaxpro2@gmail.com">maxwaxpro2@gmail.com</a></span>
       <ul class="pay-marks pay-marks--foot" aria-label="Apple Pay, Google Pay, Visa, Mastercard">
         <li><img src="/images/pay/apple-pay.svg" alt="Apple Pay" width="34" height="14" loading="lazy"></li>
         <li><img src="/images/pay/google-pay.svg" alt="Google Pay" width="35" height="14" loading="lazy"></li>
@@ -2338,13 +2343,13 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
     req.then(function(html){
       var doc = new DOMParser().parseFromString(html, 'text/html');
       var part;
-      if(key === 'shipping'){ part = doc.querySelector(en ? '.legal.only-en' : '.legal.only-uk'); }
+      if(key === 'shipping' || key === 'delivery'){ part = doc.querySelector(en ? '.legal.only-en' : '.legal.only-uk'); }
       else { part = doc.querySelector('.legal'); }
       if(!part){ throw new Error('empty'); }
       // мова для блоків із data-uk / data-en
       part.querySelectorAll('[data-en-html]').forEach(function(el){ el.innerHTML = el.getAttribute(en ? 'data-en-html' : 'data-uk-html'); });
       part.querySelectorAll('[data-en]').forEach(function(el){ el.textContent = el.getAttribute(en ? 'data-en' : 'data-uk'); });
-      var note = (key === 'privacy' && en) ? '<p><em>The privacy policy is available in Ukrainian.</em></p>' : '';
+      var note = ((key === 'privacy' || key === 'offer') && en) ? '<p><em>This document is available in Ukrainian.</em></p>' : '';
       policiesBody.innerHTML = note + part.innerHTML + '<p><a href="/' + key + '" target="_blank" rel="noopener">' + (en ? 'Open as a page' : 'Відкрити окремою сторінкою') + '</a></p>';
       policiesBody.scrollTop = 0;
     }).catch(function(){
@@ -2362,7 +2367,10 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
     policiesOverlay.classList.remove('open');
     document.getElementById('policiesBtn').focus();
   }
-  document.getElementById('policiesBtn').addEventListener('click', function(){ openPolicies('shipping'); });
+  document.getElementById('policiesBtn').addEventListener('click', function(){
+    var c = document.getElementById('co-country');
+    openPolicies(c && c.value && c.value !== 'UA' ? 'shipping' : 'delivery');
+  });
   document.getElementById('policiesClose').addEventListener('click', closePolicies);
   policiesSelect.addEventListener('change', function(){ loadPolicy(policiesSelect.value); });
   policiesOverlay.addEventListener('click', function(e){ if(e.target === policiesOverlay){ closePolicies(); } });
