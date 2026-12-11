@@ -13,10 +13,10 @@
 <meta property="og:title" content="Wax Warmer: віск для воскоплаву | MAX WAX PRO">
 <meta property="og:description" content="Віск для велоланцюга MAX WAX PRO Wax Warmer: шайба 320 г для воскоплаву + 2 кульки по 20 г і фіксатори ланцюга. Альтернатива парафіну, 600–800 км на одній проварці. Зроблено в Україні.">
 <meta property="og:url" content="https://www.maxwaxpro.com/warmer">
-<meta property="og:image" content="https://www.maxwaxpro.com/images/warmer-yellow.webp">
-<meta property="og:image:width" content="900">
-<meta property="og:image:height" content="768">
-<meta property="og:image:alt" content="Шайба Wax Warmer Yellow, 320 г">
+<meta property="og:image" content="https://www.maxwaxpro.com/images/og-warmer.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Комплект Wax Warmer: шайба 320 г, дві кульки по 20 г і фіксатор ланцюга">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -37,6 +37,14 @@
 .ww-shot{margin:0;position:relative;aspect-ratio:900/760;background:#f1f1ef;border-radius:var(--radius);overflow:hidden;}
 .ww-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .25s ease;}
 .ww-shot.is-swapping img{opacity:.25;}
+.ww-media{display:flex;flex-direction:column;gap:10px;min-width:0;}
+.ww-thumbs{display:flex;gap:8px;}
+.ww-thumbs[hidden]{display:none;}
+.ww-thumb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);color:var(--ink-soft);font-size:var(--fs-14);transition:border-color .15s ease,color .15s ease;}
+.ww-thumb img{width:40px;height:40px;object-fit:cover;border-radius:50%;background:#f1f1ef;}
+.ww-thumb:hover{border-color:var(--ink);color:var(--ink);}
+.ww-thumb[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);font-weight:600;}
+.ww-thumb:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
 .ww-shot figcaption{position:absolute;left:14px;bottom:12px;font-family:'JetBrains Mono',monospace;font-size:var(--fs-12);color:#5b5f66;}
 .ww-info{display:flex;flex-direction:column;gap:14px;min-width:0;}
 .ww-info h2{font-family:'Unbounded','Inter',sans-serif;font-size:clamp(var(--fs-24),2.4vw,var(--fs-32));line-height:1.05;}
@@ -165,7 +173,7 @@
       </div>
 
       <div class="ww-prod" id="wwProd">
-        <figure class="ww-shot" id="wwShot"><img id="wwImg" src="/images/warmer-yellow.webp" width="900" height="760" alt="Шайба Wax Warmer Yellow, 320 г" decoding="async" fetchpriority="high"><figcaption data-uk="Шайба 320 г" data-en="320 g puck">Шайба 320 г</figcaption></figure>
+        <div class="ww-media"><figure class="ww-shot" id="wwShot"><img id="wwImg" src="/images/warmer-yellow.webp" width="900" height="760" alt="Шайба Wax Warmer Yellow, 320 г" decoding="async" fetchpriority="high"><figcaption id="wwCap">Шайба 320 г</figcaption></figure><div class="ww-thumbs" id="wwThumbs" role="group" aria-label="Фото" data-aria-uk="Фото" data-aria-en="Photos"><button type="button" class="ww-thumb" data-view="puck" aria-pressed="true"><img id="wwThumbPuck" src="/images/warmer-yellow.webp" alt="" loading="lazy" decoding="async"><span data-uk="Шайба" data-en="Puck">Шайба</span></button><button type="button" class="ww-thumb" data-view="kit" aria-pressed="false"><img src="/images/warmer-kit-red.webp" alt="" loading="lazy" decoding="async"><span data-uk="Комплект" data-en="Kit">Комплект</span></button></div></div>
         <div class="ww-info">
           <h2 id="wwName">Wax Warmer Yellow</h2>
           <p class="p-line" data-uk="Віск для воскоплаву · Шайба 320 г + 2 кульки по 20 г" data-en="Wax pot chain wax · 320 g puck + 2 balls of 20 g">Віск для воскоплаву · Шайба 320 г + 2 кульки по 20 г</p>
@@ -281,7 +289,8 @@
   var D = {"red": {"name": "Red", "tu": "+25°C … +45°C", "te": "+25°C … +45°C", "su": "Аромат полуниці.", "se": "Strawberry scent.", "mu": "Спека і сухі дороги.", "me": "Heat and dry roads."}, "yellow": {"name": "Yellow", "tu": "+18°C … +25°C", "te": "+18°C … +25°C", "su": "Аромат лимона.", "se": "Lemon scent.", "mu": "Комфортна погода, основний сезон.", "me": "Comfortable weather, the main season."}, "green": {"name": "Green", "tu": "+5°C … +18°C", "te": "+5°C … +18°C", "su": "Аромат кави.", "se": "Coffee scent.", "mu": "Міжсезоння: прохолода і мокрі дороги.", "me": "Shoulder season: cool air and wet roads."}, "blue": {"name": "Blue", "tu": "−20°C … +5°C", "te": "−20°C … +5°C", "su": "Аромат кокоса.", "se": "Coconut scent.", "mu": "Зима і мороз.", "me": "Winter and frost."}, "power": {"name": "Power", "tu": "E-Bike", "te": "E-Bike", "su": "", "se": "", "mu": "Для електровелосипедів: більша тяга і навантаження на ланцюг.", "me": "For e-bikes: more torque and more load on the chain."}, "gravel": {"name": "Gravel", "tu": "МТБ · гревел", "te": "MTB · gravel", "su": "", "se": "", "mu": "Бездоріжжя: пил, бруд і волога.", "me": "Off-road: dust, mud and water."}, "ultimate": {"name": "Ultimate", "tu": "MoS₂ · WS₂ · BN x2", "te": "MoS₂ · WS₂ · BN x2", "su": "", "se": "", "mu": "Посилена формула з подвійною дозою присадок і розширений комплект.", "me": "A reinforced formula with a double dose of additives and an extended kit."}};
   var root = document.documentElement;
   var CART_KEY = 'mwp-cart-v2', CURRENCY_KEY = 'mwp-currency', GEO_KEY = 'mwp-geo-country';
-  var currency = 'UAH', key = 'yellow';
+  var currency = 'UAH', key = 'yellow', view = 'puck';
+  var KIT_SRC = '/images/warmer-kit-red.webp';
   var prod = document.getElementById('wwProd'), img = document.getElementById('wwImg'), shot = document.getElementById('wwShot');
   function lang(){ return root.getAttribute('data-lang') === 'en' ? 'en' : 'uk'; }
   function find(id){ for(var i = 0; i < C.length; i++){ if(C[i].id === id){ return C[i]; } } return null; }
@@ -296,8 +305,15 @@
     document.getElementById('wwTemp').textContent = en ? d.te : d.tu;
     document.getElementById('wwScent').textContent = en ? d.se : d.su;
     document.getElementById('wwMeta').textContent = en ? d.me : d.mu;
-    img.alt = (en ? 'Wax Warmer ' + d.name + ' puck, 320 g' : 'Шайба Wax Warmer ' + d.name + ', 320 г');
     var ult = key === 'ultimate';
+    // Фото комплекту поки одне (червоне); для інших кольорів показуємо його з підписом. Ultimate має інший комплект: лише шайба.
+    var kit = view === 'kit' && !ult;
+    img.alt = kit ? (en ? 'Wax Warmer kit: 320 g puck, two 20 g balls and a chain holder (Red shown)' : 'Комплект Wax Warmer: шайба 320 г, дві кульки по 20 г і фіксатор ланцюга (на прикладі Red)')
+                  : (en ? 'Wax Warmer ' + d.name + ' puck, 320 g' : 'Шайба Wax Warmer ' + d.name + ', 320 г');
+    document.getElementById('wwCap').textContent = kit ? (key === 'red' ? (en ? 'Kit' : 'Комплект') : (en ? 'Kit, Red shown' : 'Комплект (на прикладі Red)')) : (en ? '320 g puck' : 'Шайба 320 г');
+    document.getElementById('wwThumbs').hidden = ult;
+    document.getElementById('wwThumbPuck').src = '/images/warmer-' + key + '.webp';
+    document.querySelectorAll('.ww-thumb').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === (kit ? 'kit' : 'puck'))); });
     prod.classList.toggle('is-ult', ult);
     document.getElementById('wwKitStd').hidden = ult;
     document.getElementById('wwKitUlt').hidden = !ult;
@@ -314,16 +330,23 @@
     }
     document.querySelectorAll('.sw').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-key') === key)); });
   }
-  function select(k, user){
-    if(!D[k] || k === key && !user){ render(); return; }
-    key = k;
-    var next = '/images/warmer-' + k + '.webp';
+  function showImg(){
+    var next = (view === 'kit' && key !== 'ultimate') ? KIT_SRC : '/images/warmer-' + key + '.webp';
     if(img.getAttribute('src') !== next){
       shot.classList.add('is-swapping');
       var pre = new Image();
       pre.onload = pre.onerror = function(){ img.src = next; shot.classList.remove('is-swapping'); };
       pre.src = next;
     }
+  }
+  document.getElementById('wwThumbs').addEventListener('click', function(e){
+    var b = e.target.closest('.ww-thumb'); if(!b){ return; }
+    view = b.getAttribute('data-view'); showImg(); render();
+  });
+  function select(k, user){
+    if(!D[k] || k === key && !user){ render(); return; }
+    key = k;
+    showImg();
     render();
     if(user && history.replaceState){ history.replaceState(null, '', '#' + k); }
   }
