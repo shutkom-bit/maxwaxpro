@@ -97,6 +97,22 @@
 .ult-shot img{width:100%;height:auto;display:block;}
 @media (max-width:980px){ .ult{grid-template-columns:1fr;padding:32px 22px;gap:24px;} .ult-shot{order:-1;} }
 @media (max-width:600px){ .ult-form{grid-template-columns:1fr;} .sw[data-key="ultimate"]{margin-left:0;} .sw[data-key="ultimate"]::before{display:none;} }
+.ww-video{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:40px;}
+.ww-video-frame{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#111;}
+.ww-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.ww-play{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center;}
+.ww-play img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.8);transition:filter .2s ease;}
+.ww-play-btn{position:relative;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:#1b1f24;box-shadow:0 12px 30px -10px rgba(0,0,0,.6);transition:transform .2s var(--ease-out);}
+.ww-play-btn svg{margin-left:4px;}
+.ww-play:hover img{filter:brightness(.9);}
+.ww-play:hover .ww-play-btn{transform:scale(1.06);}
+.ww-play:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px;}
+.ww-video-copy{display:flex;flex-direction:column;gap:10px;color:var(--page-ink);}
+.ww-video-copy h3{font-size:var(--fs-20);}
+.ww-video-copy p{font-size:var(--fs-14);color:var(--ink-dark-soft);}
+.ww-video-src a{color:var(--page-ink);text-decoration:underline;text-underline-offset:3px;font-weight:600;}
+.ww-video-note{font-size:var(--fs-12)!important;}
+@media (max-width:980px){ .ww-video{grid-template-columns:1fr;gap:18px;} }
 .ww-feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
 .ww-feat li,.ww-specs,.dm-steps li,.dm-notes{background:var(--card);border:1px solid var(--light-border);border-radius:var(--radius);color:var(--page-ink);}
 .ww-feat li{display:flex;flex-direction:column;gap:6px;padding:20px 20px 22px;}
@@ -255,6 +271,22 @@
       </div>
     </div>
     <div class="wrap">
+      <div class="ww-video">
+        <div class="ww-video-frame" id="wwVideo">
+          <button type="button" class="ww-play" id="wwPlay" aria-label="Дивитися відео: варіння ланцюга у воскоплаві" data-aria-uk="Дивитися відео: варіння ланцюга у воскоплаві" data-aria-en="Watch the video: waxing a chain in a wax pot">
+            <img src="/images/og-warmer.jpg" width="1200" height="630" alt="" loading="lazy" decoding="async">
+            <span class="ww-play-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          </button>
+        </div>
+        <div class="ww-video-copy">
+          <h3 data-uk="Як це виглядає у воскоплаві" data-en="What it looks like in a wax pot">Як це виглядає у воскоплаві</h3>
+          <p data-uk="Тест MAX WAX PRO у звичайному воскоплаві: як варити ланцюг і що виходить після проварки." data-en="A MAX WAX PRO test in an ordinary wax pot: how the chain is waxed and what you get afterwards.">Тест MAX WAX PRO у звичайному воскоплаві: як варити ланцюг і що виходить після проварки.</p>
+          <p class="ww-video-src"><span data-uk="Відео: YouTube-канал" data-en="Video: YouTube channel">Відео: YouTube-канал</span> <a href="https://www.youtube.com/watch?v=eXokPu4hsKw" target="_blank" rel="noopener">GRAVEL TRAVEL</a></p>
+          <p class="ww-video-note" data-uk="Відео відкривається з YouTube після натискання кнопки." data-en="The video loads from YouTube only after you press play.">Відео відкривається з YouTube після натискання кнопки.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
       <div class="dm-more">
         <a class="btn btn-dark" href="/how" data-uk="Детальна інструкція" data-en="Full instructions">Детальна інструкція</a>
         <a class="btn btn-line-dark" href="/#products" data-uk="Лінійка PRO: дропси" data-en="PRO line: pellets">Лінійка PRO: дропси</a>
@@ -394,6 +426,16 @@
   document.getElementById('ultPick').addEventListener('click', function(){
     select('ultimate', true);
     prod.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
+  document.getElementById('wwPlay').addEventListener('click', function(){
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/eXokPu4hsKw?autoplay=1&rel=0&playsinline=1';
+    f.title = lang() === 'en' ? 'Waxing a chain in a wax pot, MAX WAX PRO test' : 'Варіння ланцюга у воскоплаві, тест MAX WAX PRO';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    var box = document.getElementById('wwVideo'); box.innerHTML = ''; box.appendChild(f);
+    if(window.mwpTrack){ window.mwpTrack('video_play', { video_id: 'eXokPu4hsKw' }); }
   });
   function select(k, user){
     if(!D[k] || k === key && !user){ render(); return; }
