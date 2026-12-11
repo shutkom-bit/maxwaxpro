@@ -70,7 +70,7 @@ var CATALOG = [
   { cat:"warmer", id:"warmer-gravel", name:"Wax Warmer Gravel", temp:"Бездоріжжя, пил, волога", tempEn:"Off-road, dust, wet",
     gallery:[{src:"images/warmer-gravel.webp", alt:"шайба 320 г", altEn:"320 g puck"}],
     variants:[{label:"Шайба 320 г + 2 компенсаційні кульки по 20 г + фіксатори ланцюга", labelEn:"320 g puck + 2 top-up balls of 20 g + chain holders", short:"360 г", shortEn:"360 g", price:1350, eur:29}] },
-  { cat:"warmer", id:"warmer-ultimate", name:"Wax Warmer Ultimate", temp:"+20°C … +45°C, WS₂ + MoS₂ + BN, нагрів 85°C", tempEn:"+20°C … +45°C, WS₂ + MoS₂ + BN, melt at 85°C", scent:"аромат кави і чорниці", scentEn:"coffee and blueberry scent",
+  { cat:"warmer", id:"warmer-ultimate", name:"Wax Warmer Ultimate", temp:"+20°C … +45°C, WS₂ + MoS₂ + BN, нагрів 95°C", tempEn:"+20°C … +45°C, WS₂ + MoS₂ + BN, melt at 95°C", scent:"аромат кави і чорниці", scentEn:"coffee and blueberry scent",
     gallery:[{src:"images/warmer-ultimate.webp", alt:"шайба 320 г", altEn:"320 g puck"}],
     variants:[{label:"Шайба 320 г (WS₂ + MoS₂ + BN) + 2 кульки Royal Eggs Black Diamond + дегризер 2×25 г + фіксатор ланцюга", labelEn:"320 g puck (WS₂ + MoS₂ + BN) + 2 Royal Eggs Black Diamond balls + degreaser 2×25 g + chain holder", short:"360 г", shortEn:"360 g", price:1700, eur:36}] },
 
