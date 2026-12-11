@@ -13,7 +13,7 @@ var CATALOG = [
     gallery:[
       {src:"images/pro-red-front.jpg", alt:"пакет, фронт", altEn:"bag, front"},
       {src:"images/pro-red-back.jpg", alt:"пакет, зворот з етикеткою", altEn:"bag, back label"},
-      {src:"images/pro-red-drops.jpg", alt:"дропси у відкритому пакеті", altEn:"pellets in an open bag"}
+      {src:"images/pro-red-drops.webp", alt:"дропси крупним планом", altEn:"pellets close up"}
     ],
     variants:[
       {label:"Дропси, 500 г", labelEn:"Pellets, 500 g", short:"500 г", shortEn:"500 g", price:1620, sale:1136, eur:34},
@@ -23,7 +23,7 @@ var CATALOG = [
     gallery:[
       {src:"images/pro-yellow-front.jpg", alt:"пакет, фронт", altEn:"bag, front"},
       {src:"images/pro-yellow-back.jpg", alt:"пакет, зворот з етикеткою", altEn:"bag, back label"},
-      {src:"images/pro-yellow-drops.jpg", alt:"дропси у відкритому пакеті", altEn:"pellets in an open bag"}
+      {src:"images/pro-yellow-drops.webp", alt:"дропси крупним планом", altEn:"pellets close up"}
     ],
     variants:[
       {label:"Дропси, 500 г", labelEn:"Pellets, 500 g", short:"500 г", shortEn:"500 g", price:1620, sale:1136, eur:34},
@@ -33,7 +33,7 @@ var CATALOG = [
     gallery:[
       {src:"images/pro-green-front.jpg", alt:"пакет, фронт", altEn:"bag, front"},
       {src:"images/pro-green-back.jpg", alt:"пакет, зворот з етикеткою", altEn:"bag, back label"},
-      {src:"images/pro-green-drops.jpg", alt:"дропси у відкритому пакеті", altEn:"pellets in an open bag"}
+      {src:"images/pro-green-drops.webp", alt:"дропси крупним планом", altEn:"pellets close up"}
     ],
     variants:[
       {label:"Дропси, 500 г", labelEn:"Pellets, 500 g", short:"500 г", shortEn:"500 g", price:1620, sale:1136, eur:34},
@@ -43,7 +43,7 @@ var CATALOG = [
     gallery:[
       {src:"images/pro-blue-front.jpg", alt:"пакет, фронт", altEn:"bag, front"},
       {src:"images/pro-blue-back.jpg", alt:"пакет, зворот з етикеткою", altEn:"bag, back label"},
-      {src:"images/pro-blue-drops.jpg", alt:"дропси у відкритому пакеті", altEn:"pellets in an open bag"}
+      {src:"images/pro-blue-drops.webp", alt:"дропси крупним планом", altEn:"pellets close up"}
     ],
     variants:[
       {label:"Дропси, 500 г", labelEn:"Pellets, 500 g", short:"500 г", shortEn:"500 g", price:1620, sale:1136, eur:34},
