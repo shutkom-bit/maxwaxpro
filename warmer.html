@@ -113,6 +113,9 @@
 .ww-video-src a{color:var(--page-ink);text-decoration:underline;text-underline-offset:3px;font-weight:600;}
 .ww-video-note{font-size:var(--fs-12)!important;}
 @media (max-width:980px){ .ww-video{grid-template-columns:1fr;gap:18px;} }
+.ww-pot{margin:0 0 16px;border-radius:var(--radius);overflow:hidden;background:#eee;position:relative;}
+.ww-pot img{width:100%;height:auto;display:block;}
+.ww-pot figcaption{padding:12px 16px;font-size:var(--fs-14);color:var(--ink-dark-soft);background:var(--card);border:1px solid var(--light-border);border-top:0;border-radius:0 0 var(--radius) var(--radius);}
 .ww-feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
 .ww-feat li,.ww-specs,.dm-steps li,.dm-notes{background:var(--card);border:1px solid var(--light-border);border-radius:var(--radius);color:var(--page-ink);}
 .ww-feat li{display:flex;flex-direction:column;gap:6px;padding:20px 20px 22px;}
@@ -215,7 +218,7 @@
       </div>
 
       <div class="ww-prod" id="wwProd">
-        <div class="ww-media"><figure class="ww-shot" id="wwShot"><img id="wwImg" src="/images/warmer-yellow.webp" width="900" height="760" alt="Шайба Wax Warmer Yellow, 320 г" decoding="async" fetchpriority="high"><figcaption id="wwCap">Шайба 320 г, Ø 100 × 48 мм</figcaption></figure><div class="ww-thumbs" id="wwThumbs" role="group" aria-label="Фото" data-aria-uk="Фото" data-aria-en="Photos"><button type="button" class="ww-thumb" data-view="puck" aria-pressed="true"><img id="wwThumbPuck" src="/images/warmer-yellow.webp" alt="" loading="lazy" decoding="async"><span data-uk="Шайба" data-en="Puck">Шайба</span></button><button type="button" class="ww-thumb" data-view="kit" aria-pressed="false"><img src="/images/warmer-kit-red.webp" alt="" loading="lazy" decoding="async"><span data-uk="Комплект" data-en="Kit">Комплект</span></button></div></div>
+        <div class="ww-media"><figure class="ww-shot" id="wwShot"><img id="wwImg" src="/images/warmer-yellow.webp" width="900" height="760" alt="Шайба Wax Warmer Yellow, 320 г" decoding="async" fetchpriority="high"><figcaption id="wwCap">Шайба 320 г, Ø 100 × 48 мм</figcaption></figure><div class="ww-thumbs" id="wwThumbs" role="group" aria-label="Фото" data-aria-uk="Фото" data-aria-en="Photos"><button type="button" class="ww-thumb" data-view="puck" aria-pressed="true"><img id="wwThumbPuck" src="/images/warmer-yellow.webp" alt="" loading="lazy" decoding="async"><span data-uk="Шайба" data-en="Puck">Шайба</span></button><button type="button" class="ww-thumb" data-view="kit" aria-pressed="false"><img id="wwThumbKit" src="/images/warmer-kit-yellow.webp" alt="" loading="lazy" decoding="async"><span data-uk="Комплект" data-en="Kit">Комплект</span></button></div></div>
         <div class="ww-info">
           <h2 id="wwName">Wax Warmer Yellow</h2>
           <p class="p-line" data-uk="Віск для воскоплаву · Шайба 320 г + 2 кульки по 20 г" data-en="Wax pot chain wax · 320 g puck + 2 balls of 20 g">Віск для воскоплаву · Шайба 320 г + 2 кульки по 20 г</p>
@@ -253,6 +256,7 @@
       <div class="sec-head">
         <h2 data-uk="Чому райдери переходять з парафіну на Wax Warmer" data-en="Why riders switch from paraffin to Wax Warmer">Чому райдери переходять з парафіну на Wax Warmer</h2>
       </div>
+      <figure class="ww-pot"><img src="/images/warmer-in-pot.webp" width="1600" height="900" alt="Шайби Wax Warmer шести кольорів у чашах стандартних воскоплавів, поруч кульки і фіксатори" data-alt-uk="Шайби Wax Warmer шести кольорів у чашах стандартних воскоплавів, поруч кульки і фіксатори" data-alt-en="Wax Warmer pucks in six colours in standard wax pot bowls, with balls and chain holders" loading="lazy" decoding="async"><figcaption data-uk="Шайба Ø 100 × 48 мм у чаші стандартного воскоплаву. Воскоплав у комплект не входить." data-en="A Ø 100 × 48 mm puck in a standard wax pot bowl. The wax pot is not included.">Шайба Ø 100 × 48 мм у чаші стандартного воскоплаву. Воскоплав у комплект не входить.</figcaption></figure>
       <ul class="ww-feat"><li><b data-uk="Шайба під воскоплав" data-en="Made for the wax pot">Шайба під воскоплав</b><span data-uk="Шайба діаметром 100 мм і висотою 48 мм лягає в чашу стандартного воскоплаву, і для ланцюга лишається місце. Без крихт, без розминання руками і без дозування на око." data-en="The 100 mm wide, 48 mm high puck sits in a standard wax pot bowl with room left for the chain. No crumbs, no breaking it up by hand, no guessing the dose.">Шайба діаметром 100 мм і висотою 48 мм лягає в чашу стандартного воскоплаву, і для ланцюга лишається місце. Без крихт, без розминання руками і без дозування на око.</span></li><li><b data-uk="600–800 км на проварці" data-en="600–800 km per treatment">600–800 км на проварці</b><span data-uk="До 1000 км на одній проварці. Цифри з реальних поїздок, ми уточнюємо їх з кожним сезоном." data-en="Up to 1000 km per treatment. The figures come from real rides, and we refine them every season.">До 1000 км на одній проварці. Цифри з реальних поїздок, ми уточнюємо їх з кожним сезоном.</span></li><li><b data-uk="Близько 5 г на ланцюг" data-en="About 5 g per chain">Близько 5 г на ланцюг</b><span data-uk="На одну проварку йде приблизно 5 г суміші, тому шайби вистачає надовго. Кульки по 20 г доливають рівень." data-en="One treatment uses about 5 g of wax, so a puck lasts a long time. The 20 g balls top the level back up.">На одну проварку йде приблизно 5 г суміші, тому шайби вистачає надовго. Кульки по 20 г доливають рівень.</span></li><li><b data-uk="Без парафіну і бджолиного воску" data-en="No paraffin, no beeswax">Без парафіну і бджолиного воску</b><span data-uk="Плівка лишається еластичною: не дубіє на морозі, не кришиться і не сиплеться на підлогу чи раму." data-en="The film stays flexible: it does not stiffen in the cold, crack or flake onto the floor or frame.">Плівка лишається еластичною: не дубіє на морозі, не кришиться і не сиплеться на підлогу чи раму.</span></li><li><b data-uk="Нітрид бору (BN)" data-en="Boron nitride (BN)">Нітрид бору (BN)</b><span data-uk="Знижує тертя, робить трансмісію тихішою і захищає ланцюг від води та абразиву." data-en="Cuts friction, quietens the drivetrain and protects the chain from water and grit.">Знижує тертя, робить трансмісію тихішою і захищає ланцюг від води та абразиву.</span></li><li><b data-uk="Шість сумішей і Ultimate" data-en="Six blends and Ultimate">Шість сумішей і Ultimate</b><span data-uk="Чотири суміші за температурою, Power для електровелосипедів, Gravel для бездоріжжя. Ultimate має три присадки: WS₂, MoS₂ і BN." data-en="Four blends by temperature, Power for e-bikes, Gravel for off-road. Ultimate has three additives: WS₂, MoS₂ and BN.">Чотири суміші за температурою, Power для електровелосипедів, Gravel для бездоріжжя. Ultimate має три присадки: WS₂, MoS₂ і BN.</span></li></ul>
     </div>
   </section>
@@ -365,7 +369,6 @@
   var root = document.documentElement;
   var CART_KEY = 'mwp-cart-v2', CURRENCY_KEY = 'mwp-currency', GEO_KEY = 'mwp-geo-country';
   var currency = 'UAH', key = 'yellow', view = 'puck';
-  var KIT_SRC = '/images/warmer-kit-red.webp';
   var prod = document.getElementById('wwProd'), img = document.getElementById('wwImg'), shot = document.getElementById('wwShot');
   function lang(){ return root.getAttribute('data-lang') === 'en' ? 'en' : 'uk'; }
   function find(id){ for(var i = 0; i < C.length; i++){ if(C[i].id === id){ return C[i]; } } return null; }
@@ -381,12 +384,13 @@
     document.getElementById('wwScent').textContent = en ? d.se : d.su;
     document.getElementById('wwMeta').textContent = en ? d.me : d.mu;
     var ult = key === 'ultimate';
-    // Фото комплекту поки одне (червоне); для інших кольорів показуємо його з підписом. Ultimate має інший комплект: лише шайба.
+    // Фото комплекту для кожного кольору (images/warmer-kit-<колір>.webp). Ultimate має інший комплект: поки лише шайба.
     var kit = view === 'kit' && !ult;
-    img.alt = kit ? (en ? 'Wax Warmer kit: 320 g puck, two 20 g balls and a chain holder (Red shown)' : 'Комплект Wax Warmer: шайба 320 г, дві кульки по 20 г і фіксатор ланцюга (на прикладі Red)')
+    img.alt = kit ? (en ? 'Wax Warmer ' + d.name + ' kit: 320 g puck, two 20 g balls and a chain holder' : 'Комплект Wax Warmer ' + d.name + ': шайба 320 г, дві кульки по 20 г і фіксатор ланцюга')
                   : (en ? 'Wax Warmer ' + d.name + ' puck, 320 g' : 'Шайба Wax Warmer ' + d.name + ', 320 г');
-    document.getElementById('wwCap').textContent = kit ? (key === 'red' ? (en ? 'Kit' : 'Комплект') : (en ? 'Kit, Red shown' : 'Комплект (на прикладі Red)')) : (en ? '320 g puck, Ø 100 × 48 mm' : 'Шайба 320 г, Ø 100 × 48 мм');
+    document.getElementById('wwCap').textContent = kit ? (en ? 'Kit: puck, 2 balls, chain holder' : 'Комплект: шайба, 2 кульки, фіксатор') : (en ? '320 g puck, Ø 100 × 48 mm' : 'Шайба 320 г, Ø 100 × 48 мм');
     document.getElementById('wwThumbs').hidden = ult;
+    if(!ult){ document.getElementById('wwThumbKit').src = '/images/warmer-kit-' + key + '.webp'; }
     document.getElementById('wwAddv').textContent = ult
       ? (en ? 'Additives: tungsten disulfide (WS₂), molybdenum disulfide (MoS₂), boron nitride (BN)' : 'Присадки: дисульфід вольфраму (WS₂), дисульфід молібдену (MoS₂), нітрид бору (BN)')
       : (en ? 'Additive: boron nitride (BN)' : 'Присадка: нітрид бору (BN)');
@@ -411,7 +415,7 @@
     document.querySelectorAll('.sw').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-key') === key)); });
   }
   function showImg(){
-    var next = (view === 'kit' && key !== 'ultimate') ? KIT_SRC : '/images/warmer-' + key + '.webp';
+    var next = (view === 'kit' && key !== 'ultimate') ? '/images/warmer-kit-' + key + '.webp' : '/images/warmer-' + key + '.webp';
     if(img.getAttribute('src') !== next){
       shot.classList.add('is-swapping');
       var pre = new Image();
@@ -477,6 +481,7 @@
   function syncAria(){
     var en = lang() === 'en';
     document.querySelectorAll('[data-aria-uk]').forEach(function(e){ e.setAttribute('aria-label', e.getAttribute(en ? 'data-aria-en' : 'data-aria-uk')); });
+    document.querySelectorAll('img[data-alt-uk]').forEach(function(i){ i.alt = i.getAttribute(en ? 'data-alt-en' : 'data-alt-uk'); });
   }
   syncAria();
   if(window.MutationObserver){ new MutationObserver(function(){ render(); syncAria(); }).observe(root, { attributes:true, attributeFilter:['data-lang'] }); }
