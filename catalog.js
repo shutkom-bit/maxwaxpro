@@ -50,17 +50,29 @@ var CATALOG = [
       {label:"Дропси, 1 кг", labelEn:"Pellets, 1 kg", short:"1 кг", shortEn:"1 kg", price:2320, sale:1696, eur:49}
     ] },
 
-  // 2. Wax Warmer (блоки для воскоплавів)
-  { cat:"warmer", id:"warmer-wax-warmer-red", name:"Wax Warmer Red", temp:"+25°C … +45°C", photoKey:"red",
-    variants:[{label:"Блок 320 г", labelEn:"Block, 320 g", price:1173}] },
-  { cat:"warmer", id:"warmer-wax-warmer-yellow", name:"Wax Warmer Yellow", temp:"+18°C … +25°C", photoKey:"yellow",
-    variants:[{label:"Блок 320 г", labelEn:"Block, 320 g", price:1173}] },
-  { cat:"warmer", id:"warmer-wax-warmer-green", name:"Wax Warmer Green", temp:"+5°C … +18°C", photoKey:"green",
-    variants:[{label:"Блок 320 г", labelEn:"Block, 320 g", price:1173}] },
-  { cat:"warmer", id:"warmer-wax-warmer-blue", name:"Wax Warmer Blue", temp:"−20°C … +5°C", photoKey:"blue",
-    variants:[{label:"Блок 320 г", labelEn:"Block, 320 g", price:1173}] },
-  { cat:"warmer", id:"warmer-wax-warmer-power", name:"Wax Warmer Power (E-Bike)", tempEn:"For e-bikes", temp:"Для електротяги", photoKey:"grey",
-    variants:[{label:"Блок 320 г", labelEn:"Block, 320 g", price:1173}] },
+  // 2. Wax Warmer (шайба 320 г для воскоплаву + 2 кульки по 20 г; сторінка /warmer).
+  // Усі 7 шайб, включно з Ultimate: 1350 грн / 29 € (рішення власника 2026-12-11, курс ~47 грн/€ як у PRO і Diamond).
+  { cat:"warmer", id:"warmer-red", name:"Wax Warmer Red", temp:"+25°C … +45°C", tempEn:"+25°C … +45°C", scent:"аромат полуниці", scentEn:"strawberry scent",
+    gallery:[{src:"images/warmer-red.webp", alt:"шайба 320 г", altEn:"320 g puck"}],
+    variants:[{label:"Шайба 320 г + 2 компенсаційні кульки по 20 г + фіксатори ланцюга", labelEn:"320 g puck + 2 top-up balls of 20 g + chain holders", short:"360 г", shortEn:"360 g", price:1350, eur:29}] },
+  { cat:"warmer", id:"warmer-yellow", name:"Wax Warmer Yellow", temp:"+18°C … +25°C", tempEn:"+18°C … +25°C", scent:"аромат лимона", scentEn:"lemon scent",
+    gallery:[{src:"images/warmer-yellow.webp", alt:"шайба 320 г", altEn:"320 g puck"}],
+    variants:[{label:"Шайба 320 г + 2 компенсаційні кульки по 20 г + фіксатори ланцюга", labelEn:"320 g puck + 2 top-up balls of 20 g + chain holders", short:"360 г", shortEn:"360 g", price:1350, eur:29}] },
+  { cat:"warmer", id:"warmer-green", name:"Wax Warmer Green", temp:"+5°C … +18°C", tempEn:"+5°C … +18°C", scent:"аромат кави", scentEn:"coffee scent",
+    gallery:[{src:"images/warmer-green.webp", alt:"шайба 320 г", altEn:"320 g puck"}],
+    variants:[{label:"Шайба 320 г + 2 компенсаційні кульки по 20 г + фіксатори ланцюга", labelEn:"320 g puck + 2 top-up balls of 20 g + chain holders", short:"360 г", shortEn:"360 g", price:1350, eur:29}] },
+  { cat:"warmer", id:"warmer-blue", name:"Wax Warmer Blue", temp:"−20°C … +5°C", tempEn:"−20°C … +5°C", scent:"аромат кокоса", scentEn:"coconut scent",
+    gallery:[{src:"images/warmer-blue.webp", alt:"шайба 320 г", altEn:"320 g puck"}],
+    variants:[{label:"Шайба 320 г + 2 компенсаційні кульки по 20 г + фіксатори ланцюга", labelEn:"320 g puck + 2 top-up balls of 20 g + chain holders", short:"360 г", shortEn:"360 g", price:1350, eur:29}] },
+  { cat:"warmer", id:"warmer-power", name:"Wax Warmer Power", temp:"Для електровелосипедів", tempEn:"For e-bikes",
+    gallery:[{src:"images/warmer-power.webp", alt:"шайба 320 г", altEn:"320 g puck"}],
+    variants:[{label:"Шайба 320 г + 2 компенсаційні кульки по 20 г + фіксатори ланцюга", labelEn:"320 g puck + 2 top-up balls of 20 g + chain holders", short:"360 г", shortEn:"360 g", price:1350, eur:29}] },
+  { cat:"warmer", id:"warmer-gravel", name:"Wax Warmer Gravel", temp:"Бездоріжжя, пил, волога", tempEn:"Off-road, dust, wet",
+    gallery:[{src:"images/warmer-gravel.webp", alt:"шайба 320 г", altEn:"320 g puck"}],
+    variants:[{label:"Шайба 320 г + 2 компенсаційні кульки по 20 г + фіксатори ланцюга", labelEn:"320 g puck + 2 top-up balls of 20 g + chain holders", short:"360 г", shortEn:"360 g", price:1350, eur:29}] },
+  { cat:"warmer", id:"warmer-ultimate", name:"Wax Warmer Ultimate", temp:"Посилена формула, присадки x2", tempEn:"Reinforced formula, 2x additives",
+    gallery:[{src:"images/warmer-ultimate.webp", alt:"шайба 320 г", altEn:"320 g puck"}],
+    variants:[{label:"Шайба 320 г (MoS₂ + WS₂ + BN x2) + 2 кульки Royal Eggs Black Diamond + дегризер + фіксатори ланцюга", labelEn:"320 g puck (2x MoS₂ + WS₂ + BN) + 2 Royal Eggs Black Diamond balls + degreaser + chain holders", short:"360 г", shortEn:"360 g", price:1350, eur:29}] },
 
   // 3. Royal Eggs NB (з нітридом бору)
   { cat:"bn", id:"bn-royal-eggs-nb-red", name:"Royal Eggs NB Red", temp:"+25°C … +45°C", photoKey:"red",
@@ -97,11 +109,7 @@ var CATALOG = [
   { cat:"degreaser", id:"degreaser-degreaser-solid-blue", name:"Degreaser Solid Blue", temp:"Для нових ланцюгів, холод", tempEn:"For new chains, cold", photoKey:null,
     variants:[{label:"Твердий, 2×25 г", labelEn:"Solid, 2×25 g", price:479}] },
   { cat:"degreaser", id:"degreaser-active-foam-degreaser", name:"Active Foam Degreaser", temp:"Концентрат для б/у ланцюгів і касет", tempEn:"Concentrate for used chains and cassettes", photoKey:null,
-    variants:[{label:"Рідкий концентрат, 500 мл", labelEn:"Liquid concentrate, 500 ml", price:814}] },
-
-  // 6. Набір Ultimate
-  { cat:"sets", id:"sets-ultimate-set", name:"Ultimate Set", temp:"Блок 320 г + комплект обслуговування", tempEn:"320 g block + service kit", photoKey:"grey",
-    variants:[{label:"WS₂ + MoS₂ + NB, дегризер, 2×20 г", labelEn:"WS₂ + MoS₂ + NB, degreaser, 2×20 g", price:1700}] }
+    variants:[{label:"Рідкий концентрат, 500 мл", labelEn:"Liquid concentrate, 500 ml", price:814}] }
 ];
 // Акція. Поки триває (до SALE.until), діє variant.sale замість variant.price.
 // Після дати ціни повертаються самі; щоб прибрати акцію раніше, поставте active:false.
