@@ -335,6 +335,18 @@
 .wwt-puck .wwt-ult{color:#b8893a;}
 @media (hover:hover){ .wwt-puck:hover img{transform:translateY(-3px);} }
 @media (max-width:880px){ .wwt{grid-template-columns:1fr;padding:28px 22px;gap:24px;} }
+/* тизер Chain De-Waxer (сторінка /dewaxer) */
+.dwt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center;margin-top:16px;padding:40px 48px;border-radius:var(--radius);background:#0b0c0e;color:#f1ede5;}
+.dwt-copy{display:flex;flex-direction:column;gap:16px;align-items:flex-start;}
+.s-ground .dwt-copy p{color:#c9c4ba;max-width:46ch;}
+.dwt-copy .btn{background:var(--yellow);color:#1b1f24;}
+.dwt-packs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.dwt-pack{display:flex;flex-direction:column;gap:2px;color:#f1ede5;font-size:var(--fs-12);}
+.dwt-pack img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:10px;margin-bottom:6px;transition:transform .3s var(--ease-out);}
+.dwt-pack b{font-size:var(--fs-14);}
+.dwt-pack span{font-family:'JetBrains Mono',monospace;color:#a9a49a;}
+@media (hover:hover){ .dwt-pack:hover img{transform:translateY(-3px);} }
+@media (max-width:880px){ .dwt{grid-template-columns:1fr;padding:28px 22px;gap:24px;} }
 .ice-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center;}
 .accent-ice{color:var(--blue);}
 .ice-section .lede{margin-top:16px;max-width:52ch;}
@@ -471,6 +483,7 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
       <a href="#products">PRO Wax</a>
       <a href="/diamond">Diamond Wax</a>
       <a href="/warmer">Warmer Wax</a>
+      <a href="/dewaxer">De-Waxer</a>
       <a href="#how" data-uk="Як варити" data-en="How to wax">Як варити</a>
       <a href="about.html" data-uk="Про нас" data-en="About us">Про нас</a>
       <a href="#dealers" data-uk="Дилерам" data-en="Dealers">Дилерам</a>
@@ -496,6 +509,7 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
     <a href="#products">PRO Wax</a>
     <a href="/diamond">Diamond Wax</a>
     <a href="/warmer">Warmer Wax</a>
+    <a href="/dewaxer">De-Waxer</a>
     <a href="#how" data-uk="Як варити" data-en="How to wax">Як варити</a>
     <a href="about.html" data-uk="Про нас" data-en="About us">Про нас</a>
     <a href="#dealers" data-uk="Дилерам" data-en="Dealers">Дилерам</a>
@@ -774,6 +788,16 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
           <a href="/warmer#ultimate" class="wwt-puck"><img src="/images/warmer-ultimate.webp" width="900" height="760" alt="Шайба Wax Warmer Ultimate" loading="lazy" decoding="async"><b class="wwt-ult">Ultimate</b><span>WS₂ · MoS₂ · BN</span></a>
         </div>
       </div>
+      <div class="dwt">
+        <div class="dwt-copy">
+          <h2>Chain <span style="white-space:nowrap">De-Waxer</span></h2>
+          <p data-uk="Новий ланцюг на віск без знежирення. Шайба в розплавлений віск PRO або Wax Warmer, 10 хвилин проварки, і заводське мастило стає частиною воскової плівки. 4 шайби по 25 г, на 8 нових ланцюгів." data-en="A new chain on wax with no degreasing. Drop a disc into melted PRO or Wax Warmer wax, soak for 10 minutes, and the factory grease becomes part of the wax film. 4 discs of 25 g, for 8 new chains.">Новий ланцюг на віск без знежирення. Шайба в розплавлений віск PRO або Wax Warmer, 10 хвилин проварки, і заводське мастило стає частиною воскової плівки. 4 шайби по 25 г, на 8 нових ланцюгів.</p>
+          <a class="btn" href="/dewaxer" data-uk="Дивитися De-Waxer" data-en="See De-Waxer">Дивитися De-Waxer</a>
+        </div>
+        <div class="dwt-packs">
+          <a href="/dewaxer#red" class="dwt-pack"><img src="/images/dewaxer-red.webp" width="900" height="1200" alt="Пакет Chain De-Waxer Red" loading="lazy" decoding="async"><b>Red</b><span>+25…+45°C</span></a><a href="/dewaxer#yellow" class="dwt-pack"><img src="/images/dewaxer-yellow.webp" width="900" height="1200" alt="Пакет Chain De-Waxer Yellow" loading="lazy" decoding="async"><b>Yellow</b><span>+18…+25°C</span></a><a href="/dewaxer#green" class="dwt-pack"><img src="/images/dewaxer-green.webp" width="900" height="1200" alt="Пакет Chain De-Waxer Green" loading="lazy" decoding="async"><b>Green</b><span>+5…+18°C</span></a><a href="/dewaxer#blue" class="dwt-pack"><img src="/images/dewaxer-blue.webp" width="900" height="1200" alt="Пакет Chain De-Waxer Blue" loading="lazy" decoding="async"><b>Blue</b><span>−20…+5°C</span></a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -969,6 +993,7 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
           <div><a href="#products">PRO Wax: Blue · Green · Yellow · Red</a></div>
           <div><a href="/diamond">Diamond Wax: Black · Ice · Pearl</a></div>
           <div><a href="/warmer" data-uk="Warmer Wax: шайби для воскоплаву" data-en="Warmer Wax: pucks for wax pots">Warmer Wax: шайби для воскоплаву</a></div>
+          <div><a href="/dewaxer" data-uk="De-Waxer: для нового ланцюга" data-en="De-Waxer: for a new chain">De-Waxer: для нового ланцюга</a></div>
           <div><a href="how.html" data-uk="Як варити" data-en="How to wax">Як варити</a></div>
           <div><a href="/blog" data-uk="Блог" data-en="Blog">Блог</a></div>
         </div>
