@@ -332,6 +332,7 @@
 .wwt-puck{display:flex;flex-direction:column;gap:2px;color:var(--page-ink);font-size:var(--fs-12);}
 .wwt-puck img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#f1f1ef;border-radius:10px;margin-bottom:6px;transition:transform .3s var(--ease-out);}
 .wwt-puck b{font-size:var(--fs-14);}
+.wwt-puck .wwt-ult{color:#b8893a;}
 @media (hover:hover){ .wwt-puck:hover img{transform:translateY(-3px);} }
 @media (max-width:880px){ .wwt{grid-template-columns:1fr;padding:28px 22px;gap:24px;} }
 .ice-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center;}
@@ -760,7 +761,7 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
       <div class="wwt">
         <div class="wwt-copy">
           <h2>Wax Warmer</h2>
-          <p data-uk="Шайба 320 г для воскоплаву і 2 кульки по 20 г. Шість сумішей за погодою і стилем катання та Ultimate з подвійною дозою присадок." data-en="A 320 g puck for your wax pot plus 2 balls of 20 g. Six blends for weather and riding style, and Ultimate with a double dose of additives.">Шайба 320 г для воскоплаву і 2 кульки по 20 г. Шість сумішей за погодою і стилем катання та Ultimate з подвійною дозою присадок.</p>
+          <p data-uk="Шайба 320 г для воскоплаву і 2 кульки по 20 г. Шість сумішей за погодою і стилем катання та Ultimate з трьома присадками: WS₂, MoS₂ і BN." data-en="A 320 g puck for your wax pot plus 2 balls of 20 g. Six blends for weather and riding style, and Ultimate with three additives: WS₂, MoS₂ and BN.">Шайба 320 г для воскоплаву і 2 кульки по 20 г. Шість сумішей за погодою і стилем катання та Ultimate з трьома присадками: WS₂, MoS₂ і BN.</p>
           <a class="btn btn-dark" href="/warmer" data-uk="Дивитися шайби" data-en="See the pucks">Дивитися шайби</a>
         </div>
         <div class="wwt-pucks">
@@ -770,7 +771,7 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
           <a href="/warmer#blue" class="wwt-puck"><img src="/images/warmer-blue.webp" width="900" height="760" alt="Шайба Wax Warmer Blue" loading="lazy" decoding="async"><b>Blue</b><span>−20…+5°C</span></a>
           <a href="/warmer#power" class="wwt-puck"><img src="/images/warmer-power.webp" width="900" height="760" alt="Шайба Wax Warmer Power" loading="lazy" decoding="async"><b>Power</b><span>E-Bike</span></a>
           <a href="/warmer#gravel" class="wwt-puck"><img src="/images/warmer-gravel.webp" width="900" height="760" alt="Шайба Wax Warmer Gravel" loading="lazy" decoding="async"><b>Gravel</b><span>MTB · gravel</span></a>
-          <a href="/warmer#ultimate" class="wwt-puck"><img src="/images/warmer-ultimate.webp" width="900" height="760" alt="Шайба Wax Warmer Ultimate" loading="lazy" decoding="async"><b>Ultimate</b><span>BN x2</span></a>
+          <a href="/warmer#ultimate" class="wwt-puck"><img src="/images/warmer-ultimate.webp" width="900" height="760" alt="Шайба Wax Warmer Ultimate" loading="lazy" decoding="async"><b class="wwt-ult">Ultimate</b><span>WS₂ · MoS₂ · BN</span></a>
         </div>
       </div>
     </div>
