@@ -99,15 +99,20 @@ var CATALOG = [
     scent:"аромат ванілі", scentEn:"vanilla scent",
     variants:[{label:"Комплект: віск 500 г + дегризер + фіксатор ланцюга + серветка + рукавички", labelEn:"Kit: 500 g wax + degreaser + chain holder + cloth + gloves", price:2350, eur:50}] },
 
-  // 5. Дегризери
-  { cat:"degreaser", id:"degreaser-degreaser-solid-red", name:"Degreaser Solid Red", temp:"Для нових ланцюгів, літо", tempEn:"For new chains, summer", photoKey:null,
-    variants:[{label:"Твердий, 2×25 г", labelEn:"Solid, 2×25 g", price:479}] },
-  { cat:"degreaser", id:"degreaser-degreaser-solid-yellow", name:"Degreaser Solid Yellow", temp:"Для нових ланцюгів, помірний клімат", tempEn:"For new chains, mild climate", photoKey:null,
-    variants:[{label:"Твердий, 2×25 г", labelEn:"Solid, 2×25 g", price:479}] },
-  { cat:"degreaser", id:"degreaser-degreaser-solid-green", name:"Degreaser Solid Green", temp:"Для нових ланцюгів, міжсезоння", tempEn:"For new chains, off-season", photoKey:null,
-    variants:[{label:"Твердий, 2×25 г", labelEn:"Solid, 2×25 g", price:479}] },
-  { cat:"degreaser", id:"degreaser-degreaser-solid-blue", name:"Degreaser Solid Blue", temp:"Для нових ланцюгів, холод", tempEn:"For new chains, cold", photoKey:null,
-    variants:[{label:"Твердий, 2×25 г", labelEn:"Solid, 2×25 g", price:479}] },
+  // 5. CHAIN DE-WAXER (New Chain Activator), сторінка /dewaxer. Тверда присадка для нових ланцюгів.
+  // Упаковка 4 шайби по 25 г (100 г), як на фото пакета; 480 грн / 15 € (рішення власника 2026-12-11). Колір під сезон, як віск.
+  { cat:"degreaser", id:"dewaxer-red", name:"Chain De-Waxer Red", temp:"+25°C … +45°C, літо", tempEn:"+25°C … +45°C, summer",
+    gallery:[{src:"images/dewaxer-red.webp", alt:"пакет 100 г і шайба 25 г", altEn:"100 g pouch and a 25 g disc"}],
+    variants:[{label:"4 шайби по 25 г (100 г), на 8 нових ланцюгів", labelEn:"4 discs of 25 g (100 g), for 8 new chains", short:"100 г", shortEn:"100 g", price:480, eur:15}] },
+  { cat:"degreaser", id:"dewaxer-yellow", name:"Chain De-Waxer Yellow", temp:"+18°C … +25°C, помірна погода", tempEn:"+18°C … +25°C, mild weather",
+    gallery:[{src:"images/dewaxer-yellow.webp", alt:"пакет 100 г і шайба 25 г", altEn:"100 g pouch and a 25 g disc"}],
+    variants:[{label:"4 шайби по 25 г (100 г), на 8 нових ланцюгів", labelEn:"4 discs of 25 g (100 g), for 8 new chains", short:"100 г", shortEn:"100 g", price:480, eur:15}] },
+  { cat:"degreaser", id:"dewaxer-green", name:"Chain De-Waxer Green", temp:"+5°C … +18°C, міжсезоння", tempEn:"+5°C … +18°C, shoulder season",
+    gallery:[{src:"images/dewaxer-green.webp", alt:"пакет 100 г і шайба 25 г", altEn:"100 g pouch and a 25 g disc"}],
+    variants:[{label:"4 шайби по 25 г (100 г), на 8 нових ланцюгів", labelEn:"4 discs of 25 g (100 g), for 8 new chains", short:"100 г", shortEn:"100 g", price:480, eur:15}] },
+  { cat:"degreaser", id:"dewaxer-blue", name:"Chain De-Waxer Blue", temp:"−20°C … +5°C, холод", tempEn:"−20°C … +5°C, cold",
+    gallery:[{src:"images/dewaxer-blue.webp", alt:"пакет 100 г і шайба 25 г", altEn:"100 g pouch and a 25 g disc"}],
+    variants:[{label:"4 шайби по 25 г (100 г), на 8 нових ланцюгів", labelEn:"4 discs of 25 g (100 g), for 8 new chains", short:"100 г", shortEn:"100 g", price:480, eur:15}] },
   { cat:"degreaser", id:"degreaser-active-foam-degreaser", name:"Active Foam Degreaser", temp:"Концентрат для б/у ланцюгів і касет", tempEn:"Concentrate for used chains and cassettes", photoKey:null,
     variants:[{label:"Рідкий концентрат, 500 мл", labelEn:"Liquid concentrate, 500 ml", price:814}] }
 ];

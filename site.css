@@ -118,8 +118,8 @@ nav.links a:hover{color:var(--ink);border-color:var(--yellow);}
 .mobile-panel a:last-of-type{border-bottom:none;}
 .mobile-panel-lang{display:flex;gap:8px;margin-top:14px;}
 .mobile-panel-lang .lang-btn{flex:1;border:1px solid var(--border);border-radius:var(--pill);padding:10px 0;}
-/* меню довге (PRO Wax, Diamond Wax, Wax Warmer): гамбургер до 1180px */
-@media (max-width:1180px){
+/* меню довге (PRO, Diamond, Warmer, De-Waxer): гамбургер до 1280px */
+@media (max-width:1280px){
   nav.links{display:none;}
   .nav-right > .lang-toggle{display:none;}
   .menu-toggle{display:flex;}
@@ -360,7 +360,7 @@ html[data-theme-eff="dark"] .theme-btn .i-moon{display:none;}
 .mobile-tools{display:flex;gap:8px;margin-top:14px;}
 .mobile-tools .lang-btn{flex:1;border:1px solid var(--border);border-radius:var(--pill);padding:10px 0;min-height:44px;font:600 var(--fs-14) 'Inter',sans-serif;}
 .mobile-tools .theme-btn{width:auto;flex:1;height:auto;min-height:44px;gap:8px;display:flex;justify-content:center;align-items:center;font:600 var(--fs-14) 'Inter',sans-serif;}
-@media (max-width:1180px){ .nav-right > .lang-menu,.nav-right > .theme-btn{display:none;} }
+@media (max-width:1280px){ .nav-right > .lang-menu,.nav-right > .theme-btn{display:none;} }
 
 /* темна тема: змінюється лише світлий ґрунт і картки; рамка, стіна й кольори воску ті самі */
 html[data-theme="dark"]{
