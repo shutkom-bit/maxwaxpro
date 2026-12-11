@@ -16,8 +16,8 @@ var CATALOG = [
       {src:"images/pro-red-drops.jpg", alt:"дропси у відкритому пакеті", altEn:"pellets in an open bag"}
     ],
     variants:[
-      {label:"Дропси, 500 г", labelEn:"Pellets, 500 g", short:"500 г", shortEn:"500 g", price:1620, sale:1136, eur:30},
-      {label:"Дропси, 1 кг", labelEn:"Pellets, 1 kg", short:"1 кг", shortEn:"1 kg", price:2320, sale:1696, eur:45}
+      {label:"Дропси, 500 г", labelEn:"Pellets, 500 g", short:"500 г", shortEn:"500 g", price:1620, sale:1136, eur:34},
+      {label:"Дропси, 1 кг", labelEn:"Pellets, 1 kg", short:"1 кг", shortEn:"1 kg", price:2320, sale:1696, eur:49}
     ] },
   { cat:"pro", id:"pro-pro-yellow", name:"PRO Yellow", temp:"+18°C … +25°C", scent:"аромат лимона", scentEn:"lemon scent",
     gallery:[
@@ -26,8 +26,8 @@ var CATALOG = [
       {src:"images/pro-yellow-drops.jpg", alt:"дропси у відкритому пакеті", altEn:"pellets in an open bag"}
     ],
     variants:[
-      {label:"Дропси, 500 г", labelEn:"Pellets, 500 g", short:"500 г", shortEn:"500 g", price:1620, sale:1136, eur:30},
-      {label:"Дропси, 1 кг", labelEn:"Pellets, 1 kg", short:"1 кг", shortEn:"1 kg", price:2320, sale:1696, eur:45}
+      {label:"Дропси, 500 г", labelEn:"Pellets, 500 g", short:"500 г", shortEn:"500 g", price:1620, sale:1136, eur:34},
+      {label:"Дропси, 1 кг", labelEn:"Pellets, 1 kg", short:"1 кг", shortEn:"1 kg", price:2320, sale:1696, eur:49}
     ] },
   { cat:"pro", id:"pro-pro-green", name:"PRO Green", temp:"+5°C … +18°C", scent:"аромат кави", scentEn:"coffee scent",
     gallery:[
@@ -36,8 +36,8 @@ var CATALOG = [
       {src:"images/pro-green-drops.jpg", alt:"дропси у відкритому пакеті", altEn:"pellets in an open bag"}
     ],
     variants:[
-      {label:"Дропси, 500 г", labelEn:"Pellets, 500 g", short:"500 г", shortEn:"500 g", price:1620, sale:1136, eur:30},
-      {label:"Дропси, 1 кг", labelEn:"Pellets, 1 kg", short:"1 кг", shortEn:"1 kg", price:2320, sale:1696, eur:45}
+      {label:"Дропси, 500 г", labelEn:"Pellets, 500 g", short:"500 г", shortEn:"500 g", price:1620, sale:1136, eur:34},
+      {label:"Дропси, 1 кг", labelEn:"Pellets, 1 kg", short:"1 кг", shortEn:"1 kg", price:2320, sale:1696, eur:49}
     ] },
   { cat:"pro", id:"pro-pro-blue", name:"PRO Blue", temp:"−20°C … +5°C", scent:"аромат кокосу", scentEn:"coconut scent",
     gallery:[
@@ -46,8 +46,8 @@ var CATALOG = [
       {src:"images/pro-blue-drops.jpg", alt:"дропси у відкритому пакеті", altEn:"pellets in an open bag"}
     ],
     variants:[
-      {label:"Дропси, 500 г", labelEn:"Pellets, 500 g", short:"500 г", shortEn:"500 g", price:1620, sale:1136, eur:30},
-      {label:"Дропси, 1 кг", labelEn:"Pellets, 1 kg", short:"1 кг", shortEn:"1 kg", price:2320, sale:1696, eur:45}
+      {label:"Дропси, 500 г", labelEn:"Pellets, 500 g", short:"500 г", shortEn:"500 g", price:1620, sale:1136, eur:34},
+      {label:"Дропси, 1 кг", labelEn:"Pellets, 1 kg", short:"1 кг", shortEn:"1 kg", price:2320, sale:1696, eur:49}
     ] },
 
   // 2. Wax Warmer (блоки для воскоплавів)
@@ -73,19 +73,19 @@ var CATALOG = [
     variants:[{label:"NB, 500 г", labelEn:"NB, 500 g", price:1737},{label:"Компенсаційні шарики, 250 г", labelEn:"Top-up balls, 250 g", price:901}] },
 
   // 4. Флагман Royal Eggs Diamond (сторінка /diamond). Нагрів 90°C, 3 хв (як на етикетках).
-  // Ціна 2350 грн; 46 €: на 1 € дорожче за PRO 1 кг (45 €), рішення власника
+  // Ціна 2350 грн; 50 €: на 1 € дорожче за PRO 1 кг (49 €), рішення власника
   { cat:"diamond", id:"diamond-royal-eggs-black-diamond", name:"Royal Eggs Black Diamond",
     temp:"+15°C … +45°C, нагрів 90°C (3 хв)", tempEn:"+15°C … +45°C, heat to 90°C (3 min)", photoKey:"diamond-red",
     scent:"аромат кави", scentEn:"coffee scent",
-    variants:[{label:"Комплект: 500 г (24 сфери) + 2 шайби-дегризери + 2 сфери по 20 г + фіксатор", labelEn:"Kit: 500 g (24 spheres) + 2 degreaser discs + 2 spheres of 20 g + chain holder", price:2350, eur:46}] },
+    variants:[{label:"Комплект: 500 г (24 сфери) + 2 шайби-дегризери + 2 сфери по 20 г + фіксатор", labelEn:"Kit: 500 g (24 spheres) + 2 degreaser discs + 2 spheres of 20 g + chain holder", price:2350, eur:50}] },
   { cat:"diamond", id:"diamond-royal-eggs-ice-diamond", name:"Royal Eggs Ice Diamond",
     temp:"−10°C … +15°C, нагрів 90°C (3 хв)", tempEn:"−10°C … +15°C, heat to 90°C (3 min)", photoKey:"blue",
     scent:"аромат чорниці", scentEn:"blueberry scent",
-    variants:[{label:"Комплект: 500 г (сині сфери) + 2 шайби-дегризери + 2 сфери по 20 г + фіксатор", labelEn:"Kit: 500 g (blue spheres) + 2 degreaser discs + 2 spheres of 20 g + chain holder", price:2350, eur:46}] },
+    variants:[{label:"Комплект: 500 г (сині сфери) + 2 шайби-дегризери + 2 сфери по 20 г + фіксатор", labelEn:"Kit: 500 g (blue spheres) + 2 degreaser discs + 2 spheres of 20 g + chain holder", price:2350, eur:50}] },
   { cat:"diamond", id:"diamond-royal-eggs-diamond-pearl", name:"Royal Eggs Diamond Pearl",
     temp:"+12°C … +25°C, велостанок, нагрів 90°C (3 хв)", tempEn:"+12°C … +25°C, indoor trainer, heat to 90°C (3 min)", photoKey:null,
     scent:"аромат ванілі", scentEn:"vanilla scent",
-    variants:[{label:"Комплект: віск 500 г + дегризер + фіксатор ланцюга + серветка + рукавички", labelEn:"Kit: 500 g wax + degreaser + chain holder + cloth + gloves", price:2350, eur:46}] },
+    variants:[{label:"Комплект: віск 500 г + дегризер + фіксатор ланцюга + серветка + рукавички", labelEn:"Kit: 500 g wax + degreaser + chain holder + cloth + gloves", price:2350, eur:50}] },
 
   // 5. Дегризери
   { cat:"degreaser", id:"degreaser-degreaser-solid-red", name:"Degreaser Solid Red", temp:"Для нових ланцюгів, літо", tempEn:"For new chains, summer", photoKey:null,
