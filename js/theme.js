@@ -1,0 +1,1 @@
+(function(){var r=document.documentElement,t=null;try{t=localStorage.getItem('mwp-theme');}catch(e){}if(t==='dark'||t==='light'){r.setAttribute('data-theme',t);}var d=t||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.setAttribute('data-theme-eff',d);})();
