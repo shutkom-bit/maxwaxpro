@@ -71,8 +71,13 @@ module.exports = async function handler(req, res) {
     console.error('MAKE_WEBHOOK_URL is not set');
     return res.status(500).json({ ok: false, error: 'not_configured' });
   }
-  var headers = { 'Content-Type': 'application/json' };
-  if (process.env.MAKE_API_KEY) { headers['x-make-apikey'] = process.env.MAKE_API_KEY; }
+  // без ключа вебхук Make лишився б незахищеним, тому не відправляємо взагалі
+  var makeKey = String(process.env.MAKE_API_KEY || '').trim();
+  if (!makeKey) {
+    console.error('MAKE_API_KEY is not set');
+    return res.status(500).json({ ok: false, error: 'not_configured' });
+  }
+  var headers = { 'Content-Type': 'application/json', 'x-make-apikey': makeKey };
 
   try {
     var makeRes = await fetch(webhook, {

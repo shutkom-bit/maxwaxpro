@@ -4,7 +4,7 @@
    Адреса вебхука Make більше не видна в коді сторінки: вона
    лежить у змінних середовища Vercel.
      MAKE_WEBHOOK_URL — адреса вебхука Make (обов'язково)
-     MAKE_API_KEY     — ключ вебхука Make, якщо ввімкнено
+     MAKE_API_KEY     — ключ вебхука Make (обов'язковий)
                         автентифікацію (заголовок x-make-apikey)
    --------------------------------------------------------------- */
 var CATALOG = require('../catalog.js');
@@ -75,8 +75,13 @@ module.exports = async function handler(req, res) {
     console.error('MAKE_WEBHOOK_URL is not set');
     return res.status(500).json({ ok: false, error: 'not_configured' });
   }
-  var headers = { 'Content-Type': 'application/json' };
-  if (process.env.MAKE_API_KEY) { headers['x-make-apikey'] = process.env.MAKE_API_KEY; }
+  // без ключа вебхук Make лишився б незахищеним, тому не відправляємо взагалі
+  var makeKey = String(process.env.MAKE_API_KEY || '').trim();
+  if (!makeKey) {
+    console.error('MAKE_API_KEY is not set');
+    return res.status(500).json({ ok: false, error: 'not_configured' });
+  }
+  var headers = { 'Content-Type': 'application/json', 'x-make-apikey': makeKey };
 
   try {
     var makeRes = await fetch(webhook, {

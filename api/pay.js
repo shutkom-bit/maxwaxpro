@@ -61,7 +61,9 @@ module.exports = async function handler(req, res) {
     // код помилки без секретів: допомагає зрозуміти причину зі скриншота
     var code = String((e && (e.code || e.message)) || 'unknown').replace(/[^A-Za-z0-9_.-]/g, '').slice(0, 80);
     console.error('pay: invoice failed', code);
-    return res.status(502).json({ ok: false, error: 'payment_unavailable', code: code });
+    // подробиці про токен (довжина, позиція символу) лишаються тільки в лозі Vercel
+    var publicCode = /^token_/.test(code) ? 'token_invalid' : code;
+    return res.status(502).json({ ok: false, error: 'payment_unavailable', code: publicCode });
   }
 
   order.requestType = 'order';

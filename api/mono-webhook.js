@@ -8,6 +8,15 @@
    --------------------------------------------------------------- */
 var mono = require('../lib/mono.js');
 var sendToMake = require('../lib/make.js').sendToMake;
+var clientIp = require('../lib/guard.js').clientIp;
+
+/* Ліміт лише на запити з невірним підписом: справжні сповіщення банку не рахуються.
+   Понад 20 невдалих спроб з одного IP за 10 хвилин — відповідаємо 429 без перевірки. */
+var BAD_MAX = 20, BAD_WINDOW_MS = 10 * 60 * 1000;
+var badSigns = new Map(); // ip -> [час невдалих спроб]
+function recentBad(ip, now) {
+  return (badSigns.get(ip) || []).filter(function (t) { return now - t < BAD_WINDOW_MS; });
+}
 
 var FORWARD = ['success', 'failure', 'reversed', 'expired', 'hold'];
 var seen = new Map(); // invoiceId:status:modifiedDate, щоб не дублювати в межах інстансу
@@ -36,9 +45,19 @@ module.exports = async function handler(req, res) {
   var raw;
   try { raw = await readRaw(req); } catch (e) { return res.status(413).end(); }
 
+  var ip = clientIp(req);
+  if (recentBad(ip, Date.now()).length >= BAD_MAX) { return res.status(429).end(); }
+
   var ok = false;
   try { ok = await mono.verifyWebhook(raw, req.headers['x-sign']); } catch (e) { return res.status(500).end(); }
-  if (!ok) { return res.status(401).end(); }
+  if (!ok) {
+    var now = Date.now();
+    var list = recentBad(ip, now);
+    list.push(now);
+    badSigns.set(ip, list);
+    if (badSigns.size > 5000) { badSigns.clear(); }
+    return res.status(401).end();
+  }
 
   var event;
   try { event = JSON.parse(raw.toString('utf8')); } catch (e) { return res.status(400).end(); }
