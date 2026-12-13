@@ -325,16 +325,19 @@
 @media (hover:hover){ .dmt-pack:hover img{transform:translateY(-4px);} }
 @media (max-width:880px){ .dmt{grid-template-columns:1fr;padding:32px 22px;gap:28px;} .dmt-packs{gap:10px;} }
 /* тизер Wax Warmer (сторінка /warmer) */
-.wwt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center;margin-top:16px;padding:40px 48px;border-radius:var(--radius);background:var(--card);border:1px solid var(--light-border);color:var(--page-ink);}
-.wwt-copy{display:flex;flex-direction:column;gap:16px;align-items:flex-start;}
-.s-ground .wwt-copy p{color:var(--ink-dark-soft);max-width:46ch;}
-.wwt-pucks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.wwt{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;margin-top:16px;padding:36px 48px;border-radius:var(--radius);background:var(--card);border:1px solid var(--light-border);color:var(--page-ink);}
+.wwt-copy{display:flex;flex-direction:row;gap:16px 40px;align-items:center;}
+.wwt-copy h2{flex:none;margin:0;}
+.wwt-copy .btn{flex:none;margin-left:auto;}
+.s-ground .wwt-copy p{color:var(--ink-dark-soft);max-width:62ch;margin:0;}
+.wwt-pucks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;}
 .wwt-puck{display:flex;flex-direction:column;gap:2px;color:var(--page-ink);font-size:var(--fs-12);}
 .wwt-puck img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#f1f1ef;border-radius:10px;margin-bottom:6px;transition:transform .3s var(--ease-out);}
 .wwt-puck b{font-size:var(--fs-14);}
 .wwt-puck .wwt-ult{color:#b8893a;}
 @media (hover:hover){ .wwt-puck:hover img{transform:translateY(-3px);} }
-@media (max-width:880px){ .wwt{grid-template-columns:1fr;padding:28px 22px;gap:24px;} }
+@media (max-width:1080px){ .wwt-copy{flex-direction:column;align-items:flex-start;} .wwt-copy .btn{margin-left:0;} }
+@media (max-width:880px){ .wwt{padding:28px 22px;gap:24px;} .wwt-pucks{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;} }
 /* тизер Chain De-Waxer (сторінка /dewaxer) */
 .dwt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center;margin-top:16px;padding:40px 48px;border-radius:var(--radius);background:#0b0c0e;color:#f1ede5;}
 .dwt-copy{display:flex;flex-direction:column;gap:16px;align-items:flex-start;}
