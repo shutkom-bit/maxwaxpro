@@ -60,6 +60,15 @@
 .sn-dl dd{margin:2px 0 0;font-size:var(--fs-14);line-height:1.55;color:var(--page-ink);}
 .sn-meta{margin-top:auto;padding-top:12px;border-top:1px solid var(--light-border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:var(--fs-14);font-weight:600;color:var(--page-ink);}
 .s-wall .sn-meta{color:inherit;border-color:var(--border);}
+.sn-buy{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;color:var(--page-ink);}
+.s-wall .sn-buy{color:inherit;}
+.sn-sizes{display:flex;gap:8px;}
+.sn-size{min-height:44px;min-width:84px;padding:0 18px;border-radius:var(--pill);border:1.5px solid color-mix(in srgb,currentColor 40%,transparent);background:transparent;color:inherit;font:600 var(--fs-16) 'Inter',sans-serif;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease;}
+.sn-size:hover{border-color:currentColor;}
+.sn-size[aria-pressed="true"]{background:var(--c,#c99a1c);border-color:var(--c,#c99a1c);color:#fff;}
+.sn-size:focus-visible{outline:2px solid var(--c,#c99a1c);outline-offset:2px;}
+.sn-price{font-weight:800;font-size:var(--fs-24);letter-spacing:-0.01em;font-variant-numeric:tabular-nums;white-space:nowrap;}
+@media (max-width:600px){.sn-size{min-width:72px;font-size:var(--fs-14);}.sn-price{font-size:var(--fs-20);}}
 .sn-feature{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;}
 .sn-feature--rev .sn-feature-img{order:2;}
 .sn-feature h2{margin-top:2px;}
@@ -187,7 +196,8 @@
               <div><dt data-uk="Умови" data-en="Conditions">Умови</dt><dd data-uk="Екстремальний холод, жорсткий «скрипучий» морозний сніг, переморожений вельвет і штучний сніг із гармат." data-en="Extreme cold, hard squeaky frozen snow, over-frozen corduroy and aggressive man-made snow.">Екстремальний холод, жорсткий «скрипучий» морозний сніг, переморожений вельвет і штучний сніг із гармат.</dd></div>
               <div><dt data-uk="На снігу" data-en="On snow">На снігу</dt><dd data-uk="Висока твердість матриці захищає ковзяк від мікроподряпин гострими кристалами і тримає рівний хід там, де м’які склади гальмують." data-en="A hard matrix protects the base from micro-scratches by sharp ice crystals and keeps the glide even where softer waxes drag.">Висока твердість матриці захищає ковзяк від мікроподряпин гострими кристалами і тримає рівний хід там, де м’які склади гальмують.</dd></div>
             </dl>
-            <div class="sn-meta"><span data-uk="Аромат: Мохіто" data-en="Scent: Mojito">Аромат: Мохіто</span><span data-uk="200 г — 850 грн · 333 г — 1 300 грн" data-en="200 g — UAH 850 · 333 g — UAH 1,300">200 г — 850 грн · 333 г — 1 300 грн</span></div>
+            <div class="sn-meta"><span data-uk="Аромат: Мохіто" data-en="Scent: Mojito">Аромат: Мохіто</span><span data-uk="200 г · 333 г" data-en="200 g · 333 g">200 г · 333 г</span></div>
+            <div class="sn-buy"><div class="sn-sizes" role="group" aria-label="Фасування"><button type="button" class="sn-size" data-uk="200 г" data-en="200 g" data-price-uk="850 грн" data-price-en="UAH 850" aria-pressed="true">200 г</button><button type="button" class="sn-size" data-uk="333 г" data-en="333 g" data-price-uk="1 300 грн" data-price-en="UAH 1,300" aria-pressed="false">333 г</button></div><span class="sn-price" data-uk="850 грн" data-en="UAH 850">850 грн</span></div>
           </div>
         </article>
         <article class="sn-card" id="blue-hornet" style="--c:#5b86c0">
@@ -199,7 +209,8 @@
               <div><dt data-uk="Умови" data-en="Conditions">Умови</dt><dd data-uk="Класична стабільна зима, щільні підготовлені схили, свіжий або ущільнений сухий сніг." data-en="Classic steady winter, firm groomed slopes, fresh or packed dry snow.">Класична стабільна зима, щільні підготовлені схили, свіжий або ущільнений сухий сніг.</dd></div>
               <div><dt data-uk="На снігу" data-en="On snow">На снігу</dt><dd data-uk="Збалансована жорсткість і зносостійкість: передбачуваний швидкий накат і ресурс на весь катальний день." data-en="Balanced hardness and durability: predictable, fast glide that lasts the whole day on the hill.">Збалансована жорсткість і зносостійкість: передбачуваний швидкий накат і ресурс на весь катальний день.</dd></div>
             </dl>
-            <div class="sn-meta"><span data-uk="Аромат: Чорна смородина" data-en="Scent: Blackcurrant">Аромат: Чорна смородина</span><span data-uk="200 г — 850 грн · 333 г — 1 300 грн · є в наборі ROYAL SWARM" data-en="200 g — UAH 850 · 333 g — UAH 1,300 · also in the ROYAL SWARM kit">200 г — 850 грн · 333 г — 1 300 грн · є в наборі ROYAL SWARM</span></div>
+            <div class="sn-meta"><span data-uk="Аромат: Чорна смородина" data-en="Scent: Blackcurrant">Аромат: Чорна смородина</span><span data-uk="Є в наборі ROYAL SWARM" data-en="Also in the ROYAL SWARM kit">Є в наборі ROYAL SWARM</span></div>
+            <div class="sn-buy"><div class="sn-sizes" role="group" aria-label="Фасування"><button type="button" class="sn-size" data-uk="200 г" data-en="200 g" data-price-uk="850 грн" data-price-en="UAH 850" aria-pressed="true">200 г</button><button type="button" class="sn-size" data-uk="333 г" data-en="333 g" data-price-uk="1 300 грн" data-price-en="UAH 1,300" aria-pressed="false">333 г</button></div><span class="sn-price" data-uk="850 грн" data-en="UAH 850">850 грн</span></div>
           </div>
         </article>
         <article class="sn-card" id="hyper-drone" style="--c:#9479c4">
@@ -211,7 +222,8 @@
               <div><dt data-uk="Умови" data-en="Conditions">Умови</dt><dd data-uk="Мінлива погода і перехідний сніг: зранку схил підморожений, а вдень на сонці траса відпускає." data-en="Changing weather and transitional snow: frozen in the morning, softening in the afternoon sun.">Мінлива погода і перехідний сніг: зранку схил підморожений, а вдень на сонці траса відпускає.</dd></div>
               <div><dt data-uk="На снігу" data-en="On snow">На снігу</dt><dd data-uk="Універсальний склад із високою еластичністю: стабільне ковзання при перепадах температури й вологості протягом дня." data-en="An elastic all-rounder: steady glide through temperature and humidity swings over the day.">Універсальний склад із високою еластичністю: стабільне ковзання при перепадах температури й вологості протягом дня.</dd></div>
             </dl>
-            <div class="sn-meta"><span data-uk="Аромат: Ваніль" data-en="Scent: Vanilla">Аромат: Ваніль</span><span data-uk="200 г — 850 грн · 333 г — 1 300 грн · є в наборі ROYAL SWARM" data-en="200 g — UAH 850 · 333 g — UAH 1,300 · also in the ROYAL SWARM kit">200 г — 850 грн · 333 г — 1 300 грн · є в наборі ROYAL SWARM</span></div>
+            <div class="sn-meta"><span data-uk="Аромат: Ваніль" data-en="Scent: Vanilla">Аромат: Ваніль</span><span data-uk="Є в наборі ROYAL SWARM" data-en="Also in the ROYAL SWARM kit">Є в наборі ROYAL SWARM</span></div>
+            <div class="sn-buy"><div class="sn-sizes" role="group" aria-label="Фасування"><button type="button" class="sn-size" data-uk="200 г" data-en="200 g" data-price-uk="850 грн" data-price-en="UAH 850" aria-pressed="true">200 г</button><button type="button" class="sn-size" data-uk="333 г" data-en="333 g" data-price-uk="1 300 грн" data-price-en="UAH 1,300" aria-pressed="false">333 г</button></div><span class="sn-price" data-uk="850 грн" data-en="UAH 850">850 грн</span></div>
           </div>
         </article>
         <article class="sn-card" id="solar-rush" style="--c:#d9946c">
@@ -223,7 +235,8 @@
               <div><dt data-uk="Умови" data-en="Conditions">Умови</dt><dd data-uk="Весняне катання, відлига, мокрий, крупнозернистий і розбитий сніг («каша»)." data-en="Spring riding, thaw, wet, coarse and chopped-up snow (slush).">Весняне катання, відлига, мокрий, крупнозернистий і розбитий сніг («каша»).</dd></div>
               <div><dt data-uk="На снігу" data-en="On snow">На снігу</dt><dd data-uk="Виражена гідрофобність відштовхує воду з-під ковзяка і прибирає ефект «прилипання» на мокрій трасі." data-en="Strong water repellency pushes free water away from the base and removes the sticky, braking feel on wet snow.">Виражена гідрофобність відштовхує воду з-під ковзяка і прибирає ефект «прилипання» на мокрій трасі.</dd></div>
             </dl>
-            <div class="sn-meta"><span data-uk="Аромат: Персик" data-en="Scent: Peach">Аромат: Персик</span><span data-uk="200 г — 850 грн · 333 г — 1 300 грн · є в наборі ROYAL SWARM" data-en="200 g — UAH 850 · 333 g — UAH 1,300 · also in the ROYAL SWARM kit">200 г — 850 грн · 333 г — 1 300 грн · є в наборі ROYAL SWARM</span></div>
+            <div class="sn-meta"><span data-uk="Аромат: Персик" data-en="Scent: Peach">Аромат: Персик</span><span data-uk="Є в наборі ROYAL SWARM" data-en="Also in the ROYAL SWARM kit">Є в наборі ROYAL SWARM</span></div>
+            <div class="sn-buy"><div class="sn-sizes" role="group" aria-label="Фасування"><button type="button" class="sn-size" data-uk="200 г" data-en="200 g" data-price-uk="850 грн" data-price-en="UAH 850" aria-pressed="true">200 г</button><button type="button" class="sn-size" data-uk="333 г" data-en="333 g" data-price-uk="1 300 грн" data-price-en="UAH 1,300" aria-pressed="false">333 г</button></div><span class="sn-price" data-uk="850 грн" data-en="UAH 850">850 грн</span></div>
           </div>
         </article>
       </div>
@@ -244,7 +257,8 @@
           <li data-uk="100% без фтору: дозволено на змаганнях будь-якого рівня." data-en="100% fluoro-free: legal at races of any level.">100% без фтору: дозволено на змаганнях будь-якого рівня.</li>
           <li data-uk="Природний білий колір нітриду бору без пігментів: не фарбує світлий ковзяк." data-en="The natural white of boron nitride, no pigments: will not stain a light base.">Природний білий колір нітриду бору без пігментів: не фарбує світлий ковзяк.</li>
         </ul>
-        <div class="sn-meta"><span data-uk="Аромат: Еспресо" data-en="Scent: Espresso">Аромат: Еспресо</span><span data-uk="200 г — 1 250 грн · 333 г — 1 890 грн" data-en="200 g — UAH 1,250 · 333 g — UAH 1,890">200 г — 1 250 грн · 333 г — 1 890 грн</span></div>
+        <div class="sn-meta"><span data-uk="Аромат: Еспресо" data-en="Scent: Espresso">Аромат: Еспресо</span><span data-uk="200 г · 333 г" data-en="200 g · 333 g">200 г · 333 г</span></div>
+        <div class="sn-buy"><div class="sn-sizes" role="group" aria-label="Фасування"><button type="button" class="sn-size" data-uk="200 г" data-en="200 g" data-price-uk="1 250 грн" data-price-en="UAH 1,250" aria-pressed="true">200 г</button><button type="button" class="sn-size" data-uk="333 г" data-en="333 g" data-price-uk="1 890 грн" data-price-en="UAH 1,890" aria-pressed="false">333 г</button></div><span class="sn-price" data-uk="1 250 грн" data-en="UAH 1,250">1 250 грн</span></div>
       </div>
     </div>
   </section>
@@ -258,7 +272,8 @@
         <div class="sn-top"><span class="sn-temp">−16 … +10 °C</span><span class="sn-soon" data-uk="Скоро у продажу" data-en="Coming soon">Скоро у продажу</span></div>
         <p data-uk="Готовий сезонний комплект із трьох великих сервісних брусків по 333 г: BLUE HORNET, HYPER DRONE і SOLAR RUSH. Закриває весь основний діапазон зимових і весняних температур." data-en="A ready season kit of three large 333 g service bars: BLUE HORNET, HYPER DRONE and SOLAR RUSH. Covers the whole main range of winter and spring temperatures.">Готовий сезонний комплект із трьох великих сервісних брусків по 333 г: BLUE HORNET, HYPER DRONE і SOLAR RUSH. Закриває весь основний діапазон зимових і весняних температур.</p>
         <div class="sn-big"><b data-uk="≈ 90–110 пар" data-en="≈ 90–110 pairs">≈ 90–110 пар</b><span data-uk="лиж або сноубордів на один набір завдяки економній витраті" data-en="of skis or snowboards per kit, thanks to economical use">лиж або сноубордів на один набір завдяки економній витраті</span></div>
-        <div class="sn-meta"><span data-uk="Набір 1 кг (3 × 333 г)" data-en="1 kg kit (3 × 333 g)">Набір 1 кг (3 × 333 г)</span><span data-uk="3 500 грн" data-en="UAH 3,500">3 500 грн</span></div>
+        <div class="sn-meta"><span data-uk="Набір 3 × 333 г" data-en="Kit of 3 × 333 g">Набір 3 × 333 г</span><span data-uk="BLUE HORNET · HYPER DRONE · SOLAR RUSH" data-en="BLUE HORNET · HYPER DRONE · SOLAR RUSH">BLUE HORNET · HYPER DRONE · SOLAR RUSH</span></div>
+        <div class="sn-buy"><div class="sn-sizes" role="group" aria-label="Фасування"><button type="button" class="sn-size" data-uk="1 кг" data-en="1 kg" data-price-uk="3 500 грн" data-price-en="UAH 3,500" aria-pressed="true">1 кг</button></div><span class="sn-price" data-uk="3 500 грн" data-en="UAH 3,500">3 500 грн</span></div>
       </div>
     </div>
   </section>
@@ -383,5 +398,6 @@
 <a class="wa-float" href="https://wa.me/380968949414?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%21%20%D0%9F%D0%B8%D1%82%D0%B0%D0%BD%D0%BD%D1%8F%20%D1%89%D0%BE%D0%B4%D0%BE%20MAX%20WAX%20PRO" target="_blank" rel="noopener" aria-label="Написати в WhatsApp / Message us on WhatsApp" title="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.4c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.4-.2z"/></svg></a>
 
 <script src="/site.js"></script>
+<script src="/js/sting.js"></script>
 </body>
 </html>
