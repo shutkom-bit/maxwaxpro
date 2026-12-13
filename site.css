@@ -530,3 +530,10 @@ nav.links a,.mobile-panel > a{font-family:'JetBrains Mono',monospace;}
 .consent-no:hover{border-color:#fff;}
 @media (max-width:620px){ .consent{left:12px;right:12px;bottom:12px;max-width:none;} .consent-btns .btn{flex:1;} }
 .consent-link{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-weight:600;}
+
+/* Sting Wax: позначка «Coming soon» у меню і рядок угорі /sting */
+nav.links a.nav-soon{position:relative;}
+.soon-tag{position:absolute;left:50%;top:-11px;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1;color:#ff5a4a;white-space:nowrap;pointer-events:none;}
+.mobile-panel .soon-tag{position:static;transform:none;margin-left:10px;font-size:10px;vertical-align:2px;}
+.announce-bar--soon{background:#c93a26;border-bottom-color:#c93a26;}
+.announce-bar--soon .announce-link{color:#fff;}
