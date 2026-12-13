@@ -2,7 +2,8 @@
   "cleanUrls": true,
   "redirects": [
     { "source": "/requisites", "destination": "/", "permanent": false },
-    { "source": "/lib/:path*", "destination": "/", "permanent": false }
+    { "source": "/lib/:path*", "destination": "/", "permanent": false },
+    { "source": "/snow", "destination": "/sting", "permanent": true }
   ],
   "headers": [
     {
