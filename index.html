@@ -347,6 +347,28 @@
 .dwt-pack span{font-family:'JetBrains Mono',monospace;color:#a9a49a;}
 @media (hover:hover){ .dwt-pack:hover img{transform:translateY(-3px);} }
 @media (max-width:880px){ .dwt{grid-template-columns:1fr;padding:28px 22px;gap:24px;} }
+/* Sting Wax: зимова лінійка, світлий крижаний фон */
+.swt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:center;margin-top:16px;padding:40px 48px;border-radius:var(--radius);color:#14283a;background-color:#e6f1f7;background-image:var(--hex),linear-gradient(160deg,#f6fafd 0%,#d6e8f2 100%);background-size:var(--hex-size),auto;}
+.swt-copy{display:flex;flex-direction:column;gap:14px;align-items:flex-start;}
+.swt-accent{color:#2f8fb0;}
+.swt-soon{font-family:'JetBrains Mono',monospace;font-size:var(--fs-12);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#c93a26;padding:5px 10px;border-radius:999px;}
+.s-ground .swt-copy p{color:#3d5466;max-width:46ch;}
+.s-ground .swt-copy .swt-kicker{font-family:'JetBrains Mono',monospace;font-size:var(--fs-12);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#14283a;margin-top:-6px;}
+.swt-btn{background:#14283a;color:#fff;}
+.swt-btn:hover{background:#1f3a52;}
+.swt-packs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;}
+.swt-pack{display:flex;flex-direction:column;gap:2px;color:#14283a;font-size:var(--fs-12);}
+.swt-pack img{width:100%;height:auto;aspect-ratio:640/882;object-fit:cover;border-radius:10px;margin-bottom:6px;background:#fff;box-shadow:0 14px 28px -18px rgba(20,40,58,.55);transition:transform .3s var(--ease-out);}
+.swt-pack b{font-size:var(--fs-14);}
+.swt-pack span{font-family:'JetBrains Mono',monospace;color:#4d6577;}
+@media (hover:hover){ .swt-pack:hover img{transform:translateY(-3px);} }
+@media (max-width:880px){ .swt{grid-template-columns:1fr;padding:28px 22px;gap:24px;} .swt-packs{grid-template-columns:repeat(3,minmax(0,1fr));} }
+html[data-theme-eff="dark"] .swt{color:#eef5fa;background-color:#16314a;background-image:var(--hex),linear-gradient(160deg,#1b3a56 0%,#122739 100%);}
+html[data-theme-eff="dark"] .s-ground .swt-copy p{color:#bcd0de;}
+html[data-theme-eff="dark"] .s-ground .swt-copy .swt-kicker,html[data-theme-eff="dark"] .swt-pack{color:#eef5fa;}
+html[data-theme-eff="dark"] .swt-pack span{color:#a9c3d6;}
+html[data-theme-eff="dark"] .swt-accent{color:#7cc6e0;}
+html[data-theme-eff="dark"] .swt-btn{background:#eef5fa;color:#14283a;}
 .ice-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center;}
 .accent-ice{color:var(--blue);}
 .ice-section .lede{margin-top:16px;max-width:52ch;}
@@ -796,6 +818,18 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
         </div>
         <div class="dwt-packs">
           <a href="/dewaxer#red" class="dwt-pack"><img src="/images/dewaxer-red.webp" width="900" height="1200" alt="Пакет Chain De-Waxer Red" loading="lazy" decoding="async"><b>Red</b><span>+25…+45°C</span></a><a href="/dewaxer#yellow" class="dwt-pack"><img src="/images/dewaxer-yellow.webp" width="900" height="1200" alt="Пакет Chain De-Waxer Yellow" loading="lazy" decoding="async"><b>Yellow</b><span>+18…+25°C</span></a><a href="/dewaxer#green" class="dwt-pack"><img src="/images/dewaxer-green.webp" width="900" height="1200" alt="Пакет Chain De-Waxer Green" loading="lazy" decoding="async"><b>Green</b><span>+5…+18°C</span></a><a href="/dewaxer#blue" class="dwt-pack"><img src="/images/dewaxer-blue.webp" width="900" height="1200" alt="Пакет Chain De-Waxer Blue" loading="lazy" decoding="async"><b>Blue</b><span>−20…+5°C</span></a>
+        </div>
+      </div>
+      <div class="swt">
+        <div class="swt-copy">
+          <span class="swt-soon">Coming soon</span>
+          <h2>Royal <span class="swt-accent">Sting</span></h2>
+          <p class="swt-kicker" data-uk="Sting Wax · віск для лиж і сноубордів" data-en="Sting Wax · ski &amp; snowboard wax">Sting Wax · віск для лиж і сноубордів</p>
+          <p data-uk="Тверді гарячі воски для гірських лиж і сноубордів: чотири склади від −30 до +10 °C, спортивна серія з нітридом бору і сезонний набір 1 кг. Без фтору, зроблено в Україні. Ціни оголосимо незабаром." data-en="Hard hot waxes for alpine skis and snowboards: four formulas from −30 to +10 °C, a race series with boron nitride and a 1 kg season kit. Fluoro-free, made in Ukraine. Prices coming soon.">Тверді гарячі воски для гірських лиж і сноубордів: чотири склади від −30 до +10 °C, спортивна серія з нітридом бору і сезонний набір 1 кг. Без фтору, зроблено в Україні. Ціни оголосимо незабаром.</p>
+          <a class="btn swt-btn" href="/sting" data-uk="Дивитися лінійку" data-en="See the line">Дивитися лінійку</a>
+        </div>
+        <div class="swt-packs">
+          <a href="/sting#cryo-venom" class="swt-pack"><img src="/images/sting-cryo-venom-front.webp" width="640" height="882" alt="Пакет ROYAL STING Cryo Venom" loading="lazy" decoding="async"><b>Cryo Venom</b><span>−30…−15°C</span></a><a href="/sting#blue-hornet" class="swt-pack"><img src="/images/sting-blue-hornet-front.webp" width="640" height="882" alt="Пакет ROYAL STING Blue Hornet" loading="lazy" decoding="async"><b>Blue Hornet</b><span>−16…−6°C</span></a><a href="/sting#hyper-drone" class="swt-pack"><img src="/images/sting-hyper-drone-front.webp" width="640" height="882" alt="Пакет ROYAL STING Hyper Drone" loading="lazy" decoding="async"><b>Hyper Drone</b><span>−8…+2°C</span></a><a href="/sting#solar-rush" class="swt-pack"><img src="/images/sting-solar-rush-front.webp" width="640" height="882" alt="Пакет ROYAL STING Solar Rush" loading="lazy" decoding="async"><b>Solar Rush</b><span>0…+10°C</span></a><a href="/sting#race-speed" class="swt-pack"><img src="/images/sting-race-speed-front.webp" width="640" height="882" alt="Пакет ROYAL STING Race" loading="lazy" decoding="async"><b>Race</b><span>−18…−4°C</span></a>
         </div>
       </div>
     </div>
