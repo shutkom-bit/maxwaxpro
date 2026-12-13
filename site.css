@@ -508,6 +508,11 @@ p a:not([class]),li a:not([class]){padding-block:13px;}
 .post-body ol{margin:0 0 18px;padding-left:22px;display:grid;gap:8px;}
 .post-body ol li{line-height:1.65;}
 .post-cta{margin-top:28px;}
+.post-table{overflow-x:auto;margin:0 0 20px;}
+.post-body table{width:100%;min-width:480px;border-collapse:collapse;font-size:.95em;}
+.post-body th,.post-body td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--light-border);line-height:1.5;}
+.post-body th{font-weight:600;}
+.post-body td:first-child{white-space:nowrap;}
 .post-more{margin-top:56px;max-width:760px;}
 .post-more h2{font-size:var(--fs-20);margin-bottom:16px;}
 .blend-list{list-style:none;padding:0 !important;display:grid !important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px !important;}
