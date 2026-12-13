@@ -371,6 +371,10 @@
 .checklist{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px;}
 .checklist li{padding-left:24px;position:relative;color:var(--ink-dark-soft);}
 .checklist li::before{content:"";position:absolute;left:0;top:.45em;width:10px;height:10px;background:var(--green);}
+.dl-who{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;}
+.dl-who li{padding:7px 12px;border-radius:999px;border:1px solid var(--light-border);background:var(--card);color:var(--page-ink);font-size:var(--fs-14);font-weight:600;}
+.dl-contact{margin-top:24px;color:var(--ink-dark-soft);font-size:var(--fs-14);}
+.dl-contact a{color:var(--page-ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;}
 .form-card{background:var(--card);border:1px solid var(--light-border);border-top:4px solid var(--green);color:var(--page-ink);padding:28px;border-radius:var(--radius);}
 .form-card .field-input{background:var(--field);border-color:color-mix(in srgb,var(--page-ink) 22%,transparent);color:var(--page-ink);}
 .form-card .field-input::placeholder{color:var(--ink-dark-soft);}
@@ -816,13 +820,17 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
   <section id="dealers" class="sec s-ground dealers-section">
     <div class="wrap dealers-grid">
       <div>
-        <h2 data-uk="Гуртові умови для майстерень і магазинів" data-en="Wholesale terms for workshops and shops">Гуртові умови для майстерень і магазинів</h2>
-        <p class="lede" data-uk="Продаєте велоаксесуари чи обслуговуєте велосипеди? Отримайте гуртовий прайс і умови співпраці." data-en="Sell bike accessories or service bikes? Get our wholesale price list and terms.">Продаєте велоаксесуари чи обслуговуєте велосипеди? Отримайте гуртовий прайс і умови співпраці.</p>
+        <div class="eyebrow" data-uk="Партнерам в Україні та за кордоном" data-en="Partners in Ukraine and abroad">Партнерам в Україні та за кордоном</div>
+        <h2 data-uk="Гуртові умови для магазинів, майстерень і сервісів" data-en="Wholesale terms for shops, workshops and services">Гуртові умови для магазинів, майстерень і сервісів</h2>
+        <p class="lede" data-uk="Шукаємо партнерів в Україні та в інших країнах і будемо раді співпраці. Залиште заявку або просто напишіть нам, і ми надішлемо гуртовий прайс, умови та все, що потрібно для старту." data-en="We are looking for partners in Ukraine and other countries and will be glad to work together. Send an application or just message us, and we will send you our wholesale price list, terms and everything you need to get started.">Шукаємо партнерів в Україні та в інших країнах і будемо раді співпраці. Залиште заявку або просто напишіть нам, і ми надішлемо гуртовий прайс, умови та все, що потрібно для старту.</p>
+        <ul class="dl-who"><li data-uk="Веломагазини і веломайстерні" data-en="Bike shops and workshops">Веломагазини і веломайстерні</li><li data-uk="Скі-сервіси, прокати й лижні центри" data-en="Ski services, rentals and ski centres">Скі-сервіси, прокати й лижні центри</li><li data-uk="Спортивні магазини й дистриб’ютори" data-en="Sports retailers and distributors">Спортивні магазини й дистриб’ютори</li></ul>
         <ul class="checklist">
           <li data-uk="Гуртові ціни та знижки за обсягом" data-en="Wholesale pricing and volume discounts">Гуртові ціни та знижки за обсягом</li>
-          <li data-uk="Навчання майстрів технології проварювання" data-en="Waxing technique training for mechanics">Навчання майстрів технології проварювання</li>
+          <li data-uk="Навчання майстрів: проварювання ланцюгів і гаряче нанесення на лижі та сноуборди" data-en="Training for technicians: chain waxing and hot-waxing skis and snowboards">Навчання майстрів: проварювання ланцюгів і гаряче нанесення на лижі та сноуборди</li>
           <li data-uk="Брендовані POS-матеріали для точки продажу" data-en="Branded point-of-sale materials">Брендовані POS-матеріали для точки продажу</li>
+          <li data-uk="Відправка партнерам в Україні та за кордон" data-en="Shipping to partners in Ukraine and abroad">Відправка партнерам в Україні та за кордон</li>
         </ul>
+        <p class="dl-contact"><span data-uk="Зручніше написати?" data-en="Prefer to message us?">Зручніше написати?</span> <a href="https://t.me/+UKmDAg-wsNczZWYy" target="_blank" rel="noopener">Telegram</a> · <a href="https://wa.me/380968949414" target="_blank" rel="noopener">WhatsApp</a></p>
       </div>
       <div class="form-card">
         <h3 data-uk="Заявка дилера" data-en="Dealer application">Заявка дилера</h3>
