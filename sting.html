@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#2f3a46">
+<meta name="theme-color" content="#14365c">
 <script src="/js/theme.js"></script>
 <link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -106,6 +106,29 @@
 .sn-cta{text-align:center;max-width:720px;}
 .sn-cta p{margin-top:14px;color:var(--ink-soft);}
 .sn-cta .snow-actions{justify-content:center;}
+/* Палітра Sting: глибокий синій + білий, один кораловий акцент (кнопки дії та «Скоро у продажу») */
+:root{--wall:#14365c;--wall-deep:#0b2038;--wall-2:#1d4674;--coral:#ff6f52;--coral-hover:#ff8a70;--coral-ink:#1b1f24;--frost:#bfe0f5;--num:#1f6fb5;
+  --ground:#f2f7fb;--ground-2:#dfeaf3;--ink-soft:#c3d3e2;}
+html[data-theme-eff="dark"]{--ground:#0d1b2c;--card:#15273c;--ground-2:#1b3049;--field:#0a1625;--num:#8cc4ee;}
+.s-wall-light{--ink-soft:#d3e0ec;background-color:#1b4a7c;}
+/* акцент */
+.btn-accent{background:var(--coral);color:var(--coral-ink);}
+.btn-accent:hover{background:var(--coral-hover);}
+.announce-bar.announce-bar--soon{background:var(--wall-deep);border-bottom-color:var(--border);}
+.announce-bar.announce-bar--soon .announce-link{color:var(--coral-hover);}
+.nav-soon .soon-tag,.soon-tag{color:var(--coral);}
+.soon-pill{background:rgba(11,32,56,.55);border-color:var(--coral);color:#fff;}
+.soon-pill::before{background:var(--coral);animation-name:pulse-coral;}
+@keyframes pulse-coral{0%{box-shadow:0 0 0 0 rgba(255,111,82,.6);}70%,100%{box-shadow:0 0 0 10px rgba(255,111,82,0);}}
+/* усе інше жовте стає холодним, щоб акцент був один; «PRO» у логотипі лишається фірмовим */
+.cart-btn{background:#fff;color:var(--ink-dark);}
+.eyebrow,.s-wall-light .eyebrow{color:var(--frost);}
+.eyebrow::before,.s-wall-light .eyebrow::before{background:var(--frost);}
+.s-ground .eyebrow{color:var(--num);}
+.s-ground .eyebrow::before{background:var(--num);}
+.sn-why-i b,.sn-format b,.sn-steps li::before{color:var(--num);}
+#royal-swarm .sn-size[aria-pressed="true"]{background:#1f6fb5;border-color:#1f6fb5;}
+#race-speed .sn-size[aria-pressed="true"]{background:#fff;border-color:#fff;color:var(--ink-dark);}
 </style>
 <script src="/js/va.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
