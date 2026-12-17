@@ -101,8 +101,8 @@
   function renderMosaic(){
     var lang = currentLang();
     var L = lang === 'en'
-      ? { add:'Add to cart', size:'Pack size', kit:"What's in the box", km:'800+ km per treatment', comp:'WS₂ · MoS₂ · h-BN', compSub:'additives', range:'range', shots:'Photos' }
-      : { add:'У кошик', size:'Фасування', kit:'Що в комплекті', km:'800+ км на одній проварці', comp:'WS₂ · MoS₂ · h-BN', compSub:'присадки', range:'діапазон', shots:'Фото' };
+      ? { add:'Add to cart', size:'Pack size', kit:"What's in the box", km:'800+ km per treatment', shots:'Photos' }
+      : { add:'У кошик', size:'Фасування', kit:'Що в комплекті', km:'800+ км на одній проварці', shots:'Фото' };
 
     mosaicEl.innerHTML = PANELS.map(function(p){
       var tone = toneOf(p);
@@ -124,10 +124,6 @@
           '<div class="panel-body" id="pb-' + tone + '">' +
             '<figure class="shot" data-shot="' + gi + '">' +
               '<img src="' + (gallery[gi] ? gallery[gi].src : '') + '" alt="' + (gallery[gi] ? shotAlt(gallery[gi]) : p.name) + '" width="580" height="1100" decoding="async"' + (open ? '' : ' loading="lazy"') + '>' +
-              '<div class="callouts" aria-hidden="true">' +
-                '<span class="co r" style="--x:37%;--y:64.5%"><span class="ln"></span><span class="lb">' + p.temp.replace(/\s/g, '') + '<small>' + L.range + '</small></span></span>' +
-                '<span class="co r" style="--x:36%;--y:80.5%"><span class="ln"></span><span class="lb">' + L.comp + '<small>' + L.compSub + '</small></span></span>' +
-              '</div>' +
             '</figure>' +
             '<div class="info">' +
               '<h3>' + p.name + '</h3>' +
