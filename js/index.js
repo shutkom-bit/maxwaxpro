@@ -539,6 +539,8 @@
     cartTotalEl.textContent = fmtPrice(cartTotal(), cartCurrency());
     var abroad = cartCurrency() === 'EUR';
     document.getElementById('cartShipNote').hidden = !abroad;
+    // Sting Wax: передзамовлення, відправка з 28.12.2026; після цієї дати підказка зникає сама
+    document.getElementById('cartPreNote').hidden = !(Date.now() < Date.parse('2026-12-28T00:00:00+02:00') && cart.some(function(i){ return /^sting-/.test(i.id); }));
     document.querySelectorAll('.cur-btn').forEach(function(b){
       var on = b.getAttribute('data-cur') === CURRENCY;
       b.classList.toggle('active', on);

@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-uk="Sting Wax: віск для лиж і сноубордів Royal Sting | MAX WAX PRO" data-en="Sting Wax: Royal Sting ski &amp; snowboard wax | MAX WAX PRO">Sting Wax: віск для лиж і сноубордів Royal Sting | MAX WAX PRO</title>
-<meta name="description" content="Sting Wax від MAX WAX PRO: лінійка ROYAL STING, тверді гарячі воски для гірських лиж і сноубордів. 4 склади від −30 до +10 °C, RACE з нітридом бору, набір ROYAL SWARM 1 кг. Без фтору, зроблено в Україні. Скоро у продажу.">
+<meta name="description" content="Sting Wax від MAX WAX PRO: лінійка ROYAL STING, тверді гарячі воски для гірських лиж і сноубордів. 4 склади від −30 до +10 °C, RACE з нітридом бору, набір ROYAL SWARM 1 кг. Без фтору, зроблено в Україні. Передзамовлення, відправка з 28 грудня.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://www.maxwaxpro.com/sting">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MAX WAX PRO">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Sting Wax: віск для лиж і сноубордів | MAX WAX PRO">
-<meta property="og:description" content="Лінійка ROYAL STING для лиж і сноубордів: без фтору, від −30 до +10 °C, зроблено в Україні. Скоро у продажу.">
+<meta property="og:description" content="Лінійка ROYAL STING для лиж і сноубордів: без фтору, від −30 до +10 °C, зроблено в Україні. Передзамовлення, відправка з 28 грудня.">
 <meta property="og:url" content="https://www.maxwaxpro.com/sting">
 <meta property="og:image" content="https://www.maxwaxpro.com/images/og-sting.jpg">
 <meta property="og:image:width" content="1200">
@@ -67,8 +67,14 @@
 .sn-size:hover{border-color:currentColor;}
 .sn-size[aria-pressed="true"]{background:var(--c,#c99a1c);border-color:var(--c,#c99a1c);color:#fff;}
 .sn-size:focus-visible{outline:2px solid var(--c,#c99a1c);outline-offset:2px;}
-.sn-price{font-weight:800;font-size:var(--fs-24);letter-spacing:-0.01em;font-variant-numeric:tabular-nums;white-space:nowrap;}
-@media (max-width:600px){.sn-size{min-width:72px;font-size:var(--fs-14);}.sn-price{font-size:var(--fs-20);}}
+.sn-price{margin-left:auto;font-weight:800;font-size:var(--fs-24);letter-spacing:-0.01em;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.sn-add{min-height:44px;}
+@media (max-width:600px){.sn-size{min-width:72px;font-size:var(--fs-14);}.sn-price{font-size:var(--fs-20);}.sn-add{flex-basis:100%;}}
+.sn-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:16px;padding:12px 14px 12px 20px;border-radius:999px;background:#0b2038;color:#fff;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.14);font-size:var(--fs-14);max-width:calc(100vw - 32px);animation:snToast .35s var(--ease-out);}
+.sn-toast[hidden]{display:none;}
+.sn-toast a{background:var(--coral);color:var(--coral-ink);font-weight:700;padding:8px 14px;border-radius:999px;white-space:nowrap;}
+@keyframes snToast{from{opacity:0;transform:translate(-50%,10px);}to{opacity:1;transform:translate(-50%,0);}}
+@media (prefers-reduced-motion:reduce){.sn-toast{animation:none;}}
 .sn-feature{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;}
 .sn-feature--rev .sn-feature-img{order:2;}
 .sn-feature h2{margin-top:2px;}
@@ -102,11 +108,20 @@
 .sn-steps li{counter-increment:s;padding:22px;border-radius:var(--radius);background:var(--card);border:1px solid var(--light-border);color:var(--page-ink);}
 .sn-steps li::before{content:counter(s,decimal-leading-zero);display:block;font-family:'JetBrains Mono',monospace;font-weight:700;color:#c99a1c;margin-bottom:10px;}
 .sn-steps h3{margin:0 0 8px;font-size:var(--fs-16);}
+.sn-how{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start;}
+.sn-how .sn-steps{grid-template-columns:1fr;gap:12px;}
+.sn-how .sn-steps li{display:grid;grid-template-columns:44px 1fr;column-gap:12px;padding:18px 20px;}
+.sn-how .sn-steps li::before{grid-row:span 2;margin:0;font-size:var(--fs-20);}
+.sn-manual{display:block;color:var(--ink-dark-soft);font-size:var(--fs-14);text-decoration:none;}
+.sn-manual img{width:100%;height:auto;display:block;border-radius:var(--radius);border:1px solid var(--light-border);background:#fff;}
+.sn-manual span{display:block;margin-top:10px;text-align:center;}
+.sn-manual:hover span{color:var(--page-ink);text-decoration:underline;}
+@media (max-width:900px){.sn-how{grid-template-columns:1fr;}.sn-manual{max-width:420px;margin:0 auto;}}
 .sn-steps p{margin:0;font-size:var(--fs-14);line-height:1.55;color:var(--ink-dark-soft);}
 .sn-cta{text-align:center;max-width:720px;}
 .sn-cta p{margin-top:14px;color:var(--ink-soft);}
 .sn-cta .snow-actions{justify-content:center;}
-/* Палітра Sting: глибокий синій + білий, один кораловий акцент (кнопки дії та «Скоро у продажу») */
+/* Палітра Sting: глибокий синій + білий, один кораловий акцент (кнопки дії та передзамовлення) */
 :root{--wall:#14365c;--wall-deep:#0b2038;--wall-2:#1d4674;--coral:#ff6f52;--coral-hover:#ff8a70;--coral-ink:#1b1f24;--frost:#bfe0f5;--num:#1f6fb5;
   --ground:#f2f7fb;--ground-2:#dfeaf3;--ink-soft:#c3d3e2;}
 html[data-theme-eff="dark"]{--ground:#0d1b2c;--card:#15273c;--ground-2:#1b3049;--field:#0a1625;--num:#8cc4ee;}
@@ -132,11 +147,12 @@ html[data-theme-eff="dark"]{--ground:#0d1b2c;--card:#15273c;--ground-2:#1b3049;-
 </style>
 <script src="/js/va.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HowTo", "name": "Як нанести гарячий віск ROYAL STING на лижі або сноуборд", "inLanguage": "uk", "image": "https://www.maxwaxpro.com/images/sting-manual.webp", "totalTime": "PT40M", "tool": [{"@type": "HowToTool", "name": "Праска для воску з регулюванням температури"}, {"@type": "HowToTool", "name": "Акриловий скребок"}, {"@type": "HowToTool", "name": "Нейлонова щітка"}, {"@type": "HowToTool", "name": "Безворсова тканина"}], "supply": [{"@type": "HowToSupply", "name": "Віск ROYAL STING"}], "step": [{"@type": "HowToStep", "position": 1, "name": "Очищення", "text": "Очистьте ковзну поверхню від бруду й старого воску і пройдіться нейлоновою щіткою."}, {"@type": "HowToStep", "position": 2, "name": "Нанесення", "text": "Прикладіть кут бруска до праски і рівномірно накапайте віск по всій довжині. Брусок не ламайте. Праска 120–145 °C залежно від складу (для CRYO VENOM 135–145 °C), віск не повинен диміти."}, {"@type": "HowToStep", "position": 3, "name": "Розподіл", "text": "Плавно розрівняйте віск праскою від носка до п’яти, приблизно 3–5 см за секунду. Не зупиняйтеся на одному місці, щоб не перегріти ковзяк."}, {"@type": "HowToStep", "position": 4, "name": "Остигання і циклювання", "text": "Дайте охолонути 20–30 хв, потім зніміть зайве гострим акриловим скребком під кутом 45°."}, {"@type": "HowToStep", "position": 5, "name": "Щітка і полірування", "text": "Пройдіться нейлоновою щіткою від носка до п’яти і відполіруйте безворсовою тканиною."}]}</script>
 </head>
 <body>
 
 <div class="announce-bar announce-bar--soon">
-  <a href="https://t.me/maxwaxpro" target="_blank" rel="noopener" class="announce-link" data-uk="Скоро у продажу · від 850 грн за брусок. Дізнатися першим про старт →" data-en="Coming soon · from UAH 850 per bar. Be first to know when sales open →">Скоро у продажу · від 850 грн за брусок. Дізнатися першим про старт →</a>
+  <a href="#lineup" class="announce-link" data-uk="Передзамовлення відкрито · відправка з 28 грудня. Обрати віск →" data-en="Pre-orders open · shipping from 28 December. Choose your wax →">Передзамовлення відкрито · відправка з 28 грудня. Обрати віск →</a>
 </div>
 
 <header>
@@ -150,7 +166,7 @@ html[data-theme-eff="dark"]{--ground:#0d1b2c;--card:#15273c;--ground-2:#1b3049;-
       <a href="/diamond">Diamond Wax</a>
       <a href="/warmer">Warmer Wax</a>
       <a href="/dewaxer">De-Waxer</a>
-      <a class="nav-soon" href="/sting" aria-current="page">Sting Wax<span class="soon-tag">Coming soon</span></a>
+      <a class="nav-soon" href="/sting" aria-current="page">Sting Wax<span class="soon-tag">New</span></a>
     </nav>
     <div class="nav-right">
       <div class="lang-menu">
@@ -172,7 +188,7 @@ html[data-theme-eff="dark"]{--ground:#0d1b2c;--card:#15273c;--ground-2:#1b3049;-
     <a href="/diamond">Diamond Wax</a>
     <a href="/warmer">Warmer Wax</a>
     <a href="/dewaxer">De-Waxer</a>
-    <a class="nav-soon" href="/sting" aria-current="page">Sting Wax<span class="soon-tag">Coming soon</span></a>
+    <a class="nav-soon" href="/sting" aria-current="page">Sting Wax<span class="soon-tag">New</span></a>
     <div class="mobile-tools">
       <button class="lang-btn" data-lang="uk" type="button" lang="uk">Українська</button>
       <button class="lang-btn" data-lang="en" type="button" lang="en">English</button>
@@ -192,10 +208,10 @@ html[data-theme-eff="dark"]{--ground:#0d1b2c;--card:#15273c;--ground-2:#1b3049;-
         <p class="sn-sub" data-uk="Професійні тверді гарячі воски для гірських лиж і сноубордів від MAX WAX PRO™." data-en="Professional hard hot waxes for alpine skis and snowboards by MAX WAX PRO™.">Професійні тверді гарячі воски для гірських лиж і сноубордів від MAX WAX PRO™.</p>
         <p class="lede" data-uk="Лінійка створена на 26-річному досвіді роботи з восками і сучасній трибології. Склади підібрані під реальні температури снігу, брусок має запатентовану п’ятисегментну форму, а під час плавлення віск пахне кавою, ваніллю чи персиком, а не хімією." data-en="Built on 26 years of working with waxes and on modern tribology. Formulas matched to real snow temperatures, a patented five-segment bar, and while melting the wax smells of coffee, vanilla or peach instead of chemicals.">Лінійка створена на 26-річному досвіді роботи з восками і сучасній трибології. Склади підібрані під реальні температури снігу, брусок має запатентовану п’ятисегментну форму, а під час плавлення віск пахне кавою, ваніллю чи персиком, а не хімією.</p>
         <ul class="sn-chips"><li>100% NON-FLUOR</li><li>PFAS FREE</li><li>BIO-BASED BASE</li><li>MADE IN UKRAINE</li></ul>
-        <div class="soon-pill" data-uk="Скоро у продажу · від 850 грн за брусок" data-en="Coming soon · from UAH 850 per bar">Скоро у продажу · від 850 грн за брусок</div>
+        <div class="soon-pill" data-uk="Передзамовлення · від 850 грн · відправка з 28.12" data-en="Pre-order · from UAH 850 · ships from 28 Dec">Передзамовлення · від 850 грн · відправка з 28.12</div>
         <div class="snow-actions">
-          <a class="btn btn-accent" href="https://t.me/maxwaxpro" target="_blank" rel="noopener" data-uk="Дізнатися першим у Telegram" data-en="Be first to know on Telegram">Дізнатися першим у Telegram</a>
-          <a class="btn btn-line" href="#lineup" data-uk="Дивитися лінійку" data-en="See the line-up">Дивитися лінійку</a>
+          <a class="btn btn-accent" href="#lineup" data-uk="Обрати віск" data-en="Choose your wax">Обрати віск</a>
+          <a class="btn btn-line" href="#how" data-uk="Як наносити" data-en="How to apply">Як наносити</a>
         </div>
       </div>
       <div class="sn-hero-img"><img src="/images/sting-royal-swarm.webp" alt="Набір ROYAL SWARM 1 кг: три бруски BLUE HORNET, HYPER DRONE і SOLAR RUSH" width="1400" height="788" fetchpriority="high"></div>
@@ -213,53 +229,53 @@ html[data-theme-eff="dark"]{--ground:#0d1b2c;--card:#15273c;--ground-2:#1b3049;-
         <article class="sn-card" id="cryo-venom" style="--c:#5fb8b3">
           <div class="sn-photo"><img src="/images/sting-cryo-venom.webp" alt="MAX WAX PRO ROYAL STING CRYO VENOM 200 g і 333 g" width="1400" height="788" loading="lazy" decoding="async"></div>
           <div class="sn-body">
-            <div class="sn-top"><span class="sn-temp">−15 … −30 °C</span><span class="sn-soon" data-uk="Скоро у продажу" data-en="Coming soon">Скоро у продажу</span></div>
+            <div class="sn-top"><span class="sn-temp">−15 … −30 °C</span><span class="sn-soon" data-uk="Відправка з 28.12" data-en="Ships from 28 Dec">Відправка з 28.12</span></div>
             <h3>CRYO VENOM <small>Extreme Cold</small></h3>
             <dl class="sn-dl">
               <div><dt data-uk="Умови" data-en="Conditions">Умови</dt><dd data-uk="Екстремальний холод, жорсткий «скрипучий» морозний сніг, переморожений вельвет і штучний сніг із гармат." data-en="Extreme cold, hard squeaky frozen snow, over-frozen corduroy and aggressive man-made snow.">Екстремальний холод, жорсткий «скрипучий» морозний сніг, переморожений вельвет і штучний сніг із гармат.</dd></div>
               <div><dt data-uk="На снігу" data-en="On snow">На снігу</dt><dd data-uk="Висока твердість матриці захищає ковзяк від мікроподряпин гострими кристалами і тримає рівний хід там, де м’які склади гальмують." data-en="A hard matrix protects the base from micro-scratches by sharp ice crystals and keeps the glide even where softer waxes drag.">Висока твердість матриці захищає ковзяк від мікроподряпин гострими кристалами і тримає рівний хід там, де м’які склади гальмують.</dd></div>
             </dl>
             <div class="sn-meta"><span data-uk="Аромат: Мохіто" data-en="Scent: Mojito">Аромат: Мохіто</span><span data-uk="200 г · 333 г" data-en="200 g · 333 g">200 г · 333 г</span></div>
-            <div class="sn-buy"><div class="sn-sizes" role="group" aria-label="Фасування"><button type="button" class="sn-size" data-uk="200 г" data-en="200 g" data-price-uk="850 грн" data-price-en="UAH 850" aria-pressed="true">200 г</button><button type="button" class="sn-size" data-uk="333 г" data-en="333 g" data-price-uk="1 300 грн" data-price-en="UAH 1,300" aria-pressed="false">333 г</button></div><span class="sn-price" data-uk="850 грн" data-en="UAH 850">850 грн</span></div>
+            <div class="sn-buy" data-uid="sting-cryo-venom"><div class="sn-sizes" role="group" aria-label="Фасування"><button type="button" class="sn-size" data-v="0" data-uk="200 г" data-en="200 g" aria-pressed="true">200 г</button><button type="button" class="sn-size" data-v="1" data-uk="333 г" data-en="333 g" aria-pressed="false">333 г</button></div><span class="sn-price" data-uk="850 грн" data-en="UAH 850">850 грн</span><button type="button" class="btn btn-accent sn-add" data-uk="У кошик" data-en="Add to cart">У кошик</button></div>
           </div>
         </article>
         <article class="sn-card" id="blue-hornet" style="--c:#5b86c0">
           <div class="sn-photo"><img src="/images/sting-blue-hornet.webp" alt="MAX WAX PRO ROYAL STING BLUE HORNET 200 g і 333 g" width="1400" height="788" loading="lazy" decoding="async"></div>
           <div class="sn-body">
-            <div class="sn-top"><span class="sn-temp">−6 … −16 °C</span><span class="sn-soon" data-uk="Скоро у продажу" data-en="Coming soon">Скоро у продажу</span></div>
+            <div class="sn-top"><span class="sn-temp">−6 … −16 °C</span><span class="sn-soon" data-uk="Відправка з 28.12" data-en="Ships from 28 Dec">Відправка з 28.12</span></div>
             <h3>BLUE HORNET <small>Cold Base</small></h3>
             <dl class="sn-dl">
               <div><dt data-uk="Умови" data-en="Conditions">Умови</dt><dd data-uk="Класична стабільна зима, щільні підготовлені схили, свіжий або ущільнений сухий сніг." data-en="Classic steady winter, firm groomed slopes, fresh or packed dry snow.">Класична стабільна зима, щільні підготовлені схили, свіжий або ущільнений сухий сніг.</dd></div>
               <div><dt data-uk="На снігу" data-en="On snow">На снігу</dt><dd data-uk="Збалансована жорсткість і зносостійкість: передбачуваний швидкий накат і ресурс на весь катальний день." data-en="Balanced hardness and durability: predictable, fast glide that lasts the whole day on the hill.">Збалансована жорсткість і зносостійкість: передбачуваний швидкий накат і ресурс на весь катальний день.</dd></div>
             </dl>
             <div class="sn-meta"><span data-uk="Аромат: Чорна смородина" data-en="Scent: Blackcurrant">Аромат: Чорна смородина</span><span data-uk="Є в наборі ROYAL SWARM" data-en="Also in the ROYAL SWARM kit">Є в наборі ROYAL SWARM</span></div>
-            <div class="sn-buy"><div class="sn-sizes" role="group" aria-label="Фасування"><button type="button" class="sn-size" data-uk="200 г" data-en="200 g" data-price-uk="850 грн" data-price-en="UAH 850" aria-pressed="true">200 г</button><button type="button" class="sn-size" data-uk="333 г" data-en="333 g" data-price-uk="1 300 грн" data-price-en="UAH 1,300" aria-pressed="false">333 г</button></div><span class="sn-price" data-uk="850 грн" data-en="UAH 850">850 грн</span></div>
+            <div class="sn-buy" data-uid="sting-blue-hornet"><div class="sn-sizes" role="group" aria-label="Фасування"><button type="button" class="sn-size" data-v="0" data-uk="200 г" data-en="200 g" aria-pressed="true">200 г</button><button type="button" class="sn-size" data-v="1" data-uk="333 г" data-en="333 g" aria-pressed="false">333 г</button></div><span class="sn-price" data-uk="850 грн" data-en="UAH 850">850 грн</span><button type="button" class="btn btn-accent sn-add" data-uk="У кошик" data-en="Add to cart">У кошик</button></div>
           </div>
         </article>
         <article class="sn-card" id="hyper-drone" style="--c:#9479c4">
           <div class="sn-photo"><img src="/images/sting-hyper-drone.webp" alt="MAX WAX PRO ROYAL STING HYPER DRONE 200 g і 333 g" width="1400" height="788" loading="lazy" decoding="async"></div>
           <div class="sn-body">
-            <div class="sn-top"><span class="sn-temp">−8 … +2 °C</span><span class="sn-soon" data-uk="Скоро у продажу" data-en="Coming soon">Скоро у продажу</span></div>
+            <div class="sn-top"><span class="sn-temp">−8 … +2 °C</span><span class="sn-soon" data-uk="Відправка з 28.12" data-en="Ships from 28 Dec">Відправка з 28.12</span></div>
             <h3>HYPER DRONE <small>All-Weather</small></h3>
             <dl class="sn-dl">
               <div><dt data-uk="Умови" data-en="Conditions">Умови</dt><dd data-uk="Мінлива погода і перехідний сніг: зранку схил підморожений, а вдень на сонці траса відпускає." data-en="Changing weather and transitional snow: frozen in the morning, softening in the afternoon sun.">Мінлива погода і перехідний сніг: зранку схил підморожений, а вдень на сонці траса відпускає.</dd></div>
               <div><dt data-uk="На снігу" data-en="On snow">На снігу</dt><dd data-uk="Універсальний склад із високою еластичністю: стабільне ковзання при перепадах температури й вологості протягом дня." data-en="An elastic all-rounder: steady glide through temperature and humidity swings over the day.">Універсальний склад із високою еластичністю: стабільне ковзання при перепадах температури й вологості протягом дня.</dd></div>
             </dl>
             <div class="sn-meta"><span data-uk="Аромат: Ваніль" data-en="Scent: Vanilla">Аромат: Ваніль</span><span data-uk="Є в наборі ROYAL SWARM" data-en="Also in the ROYAL SWARM kit">Є в наборі ROYAL SWARM</span></div>
-            <div class="sn-buy"><div class="sn-sizes" role="group" aria-label="Фасування"><button type="button" class="sn-size" data-uk="200 г" data-en="200 g" data-price-uk="850 грн" data-price-en="UAH 850" aria-pressed="true">200 г</button><button type="button" class="sn-size" data-uk="333 г" data-en="333 g" data-price-uk="1 300 грн" data-price-en="UAH 1,300" aria-pressed="false">333 г</button></div><span class="sn-price" data-uk="850 грн" data-en="UAH 850">850 грн</span></div>
+            <div class="sn-buy" data-uid="sting-hyper-drone"><div class="sn-sizes" role="group" aria-label="Фасування"><button type="button" class="sn-size" data-v="0" data-uk="200 г" data-en="200 g" aria-pressed="true">200 г</button><button type="button" class="sn-size" data-v="1" data-uk="333 г" data-en="333 g" aria-pressed="false">333 г</button></div><span class="sn-price" data-uk="850 грн" data-en="UAH 850">850 грн</span><button type="button" class="btn btn-accent sn-add" data-uk="У кошик" data-en="Add to cart">У кошик</button></div>
           </div>
         </article>
         <article class="sn-card" id="solar-rush" style="--c:#d9946c">
           <div class="sn-photo"><img src="/images/sting-solar-rush.webp" alt="MAX WAX PRO ROYAL STING SOLAR RUSH 200 g і 333 g" width="1400" height="788" loading="lazy" decoding="async"></div>
           <div class="sn-body">
-            <div class="sn-top"><span class="sn-temp">0 … +10 °C</span><span class="sn-soon" data-uk="Скоро у продажу" data-en="Coming soon">Скоро у продажу</span></div>
+            <div class="sn-top"><span class="sn-temp">0 … +10 °C</span><span class="sn-soon" data-uk="Відправка з 28.12" data-en="Ships from 28 Dec">Відправка з 28.12</span></div>
             <h3>SOLAR RUSH <small>Warm & Spring</small></h3>
             <dl class="sn-dl">
               <div><dt data-uk="Умови" data-en="Conditions">Умови</dt><dd data-uk="Весняне катання, відлига, мокрий, крупнозернистий і розбитий сніг («каша»)." data-en="Spring riding, thaw, wet, coarse and chopped-up snow (slush).">Весняне катання, відлига, мокрий, крупнозернистий і розбитий сніг («каша»).</dd></div>
               <div><dt data-uk="На снігу" data-en="On snow">На снігу</dt><dd data-uk="Виражена гідрофобність відштовхує воду з-під ковзяка і прибирає ефект «прилипання» на мокрій трасі." data-en="Strong water repellency pushes free water away from the base and removes the sticky, braking feel on wet snow.">Виражена гідрофобність відштовхує воду з-під ковзяка і прибирає ефект «прилипання» на мокрій трасі.</dd></div>
             </dl>
             <div class="sn-meta"><span data-uk="Аромат: Персик" data-en="Scent: Peach">Аромат: Персик</span><span data-uk="Є в наборі ROYAL SWARM" data-en="Also in the ROYAL SWARM kit">Є в наборі ROYAL SWARM</span></div>
-            <div class="sn-buy"><div class="sn-sizes" role="group" aria-label="Фасування"><button type="button" class="sn-size" data-uk="200 г" data-en="200 g" data-price-uk="850 грн" data-price-en="UAH 850" aria-pressed="true">200 г</button><button type="button" class="sn-size" data-uk="333 г" data-en="333 g" data-price-uk="1 300 грн" data-price-en="UAH 1,300" aria-pressed="false">333 г</button></div><span class="sn-price" data-uk="850 грн" data-en="UAH 850">850 грн</span></div>
+            <div class="sn-buy" data-uid="sting-solar-rush"><div class="sn-sizes" role="group" aria-label="Фасування"><button type="button" class="sn-size" data-v="0" data-uk="200 г" data-en="200 g" aria-pressed="true">200 г</button><button type="button" class="sn-size" data-v="1" data-uk="333 г" data-en="333 g" aria-pressed="false">333 г</button></div><span class="sn-price" data-uk="850 грн" data-en="UAH 850">850 грн</span><button type="button" class="btn btn-accent sn-add" data-uk="У кошик" data-en="Add to cart">У кошик</button></div>
           </div>
         </article>
       </div>
@@ -272,7 +288,7 @@ html[data-theme-eff="dark"]{--ground:#0d1b2c;--card:#15273c;--ground-2:#1b3049;-
       <div>
         <div class="eyebrow" data-uk="Спортивна серія" data-en="Race series">Спортивна серія</div>
         <h2>RACE / SPEED EDITION</h2>
-        <div class="sn-top sn-top--dark"><span class="sn-temp">−4 … −18 °C</span><span class="sn-soon" data-uk="Скоро у продажу" data-en="Coming soon">Скоро у продажу</span></div>
+        <div class="sn-top sn-top--dark"><span class="sn-temp">−4 … −18 °C</span><span class="sn-soon" data-uk="Відправка з 28.12" data-en="Ships from 28 Dec">Відправка з 28.12</span></div>
         <p data-uk="Флагман лінійки для спортсменів, агресивного карвінгу, швидкісного спуску й підготовки до стартів. Формула класу World Cup, підсилена керамічною мікрозмазкою з гексагонального нітриду бору (h-BN)." data-en="The flagship for racers, aggressive carving, speed runs and race prep. A World Cup-class formula boosted with a dry ceramic micro-lubricant: hexagonal boron nitride (h-BN).">Флагман лінійки для спортсменів, агресивного карвінгу, швидкісного спуску й підготовки до стартів. Формула класу World Cup, підсилена керамічною мікрозмазкою з гексагонального нітриду бору (h-BN).</p>
         <ul class="sn-list">
           <li data-uk="Лусочки h-BN утворюють на ковзяку керамічний шар із наднизьким тертям: кращий розгін і швидкість." data-en="h-BN platelets form an ultra-low-friction ceramic layer on the base: better start acceleration and top speed.">Лусочки h-BN утворюють на ковзяку керамічний шар із наднизьким тертям: кращий розгін і швидкість.</li>
@@ -281,7 +297,7 @@ html[data-theme-eff="dark"]{--ground:#0d1b2c;--card:#15273c;--ground-2:#1b3049;-
           <li data-uk="Природний білий колір нітриду бору без пігментів: не фарбує світлий ковзяк." data-en="The natural white of boron nitride, no pigments: will not stain a light base.">Природний білий колір нітриду бору без пігментів: не фарбує світлий ковзяк.</li>
         </ul>
         <div class="sn-meta"><span data-uk="Аромат: Еспресо" data-en="Scent: Espresso">Аромат: Еспресо</span><span data-uk="200 г · 333 г" data-en="200 g · 333 g">200 г · 333 г</span></div>
-        <div class="sn-buy"><div class="sn-sizes" role="group" aria-label="Фасування"><button type="button" class="sn-size" data-uk="200 г" data-en="200 g" data-price-uk="1 250 грн" data-price-en="UAH 1,250" aria-pressed="true">200 г</button><button type="button" class="sn-size" data-uk="333 г" data-en="333 g" data-price-uk="1 890 грн" data-price-en="UAH 1,890" aria-pressed="false">333 г</button></div><span class="sn-price" data-uk="1 250 грн" data-en="UAH 1,250">1 250 грн</span></div>
+        <div class="sn-buy" data-uid="sting-race-speed"><div class="sn-sizes" role="group" aria-label="Фасування"><button type="button" class="sn-size" data-v="0" data-uk="200 г" data-en="200 g" aria-pressed="true">200 г</button><button type="button" class="sn-size" data-v="1" data-uk="333 г" data-en="333 g" aria-pressed="false">333 г</button></div><span class="sn-price" data-uk="1 250 грн" data-en="UAH 1,250">1 250 грн</span><button type="button" class="btn btn-accent sn-add" data-uk="У кошик" data-en="Add to cart">У кошик</button></div>
       </div>
     </div>
   </section>
@@ -292,11 +308,11 @@ html[data-theme-eff="dark"]{--ground:#0d1b2c;--card:#15273c;--ground-2:#1b3049;-
       <div>
         <div class="eyebrow" data-uk="Професійний набір «3 в 1»" data-en="Professional 3-in-1 kit">Професійний набір «3 в 1»</div>
         <h2>ROYAL SWARM · 1 kg</h2>
-        <div class="sn-top"><span class="sn-temp">−16 … +10 °C</span><span class="sn-soon" data-uk="Скоро у продажу" data-en="Coming soon">Скоро у продажу</span></div>
+        <div class="sn-top"><span class="sn-temp">−16 … +10 °C</span><span class="sn-soon" data-uk="Відправка з 28.12" data-en="Ships from 28 Dec">Відправка з 28.12</span></div>
         <p data-uk="Готовий сезонний комплект із трьох великих сервісних брусків по 333 г: BLUE HORNET, HYPER DRONE і SOLAR RUSH. Закриває весь основний діапазон зимових і весняних температур." data-en="A ready season kit of three large 333 g service bars: BLUE HORNET, HYPER DRONE and SOLAR RUSH. Covers the whole main range of winter and spring temperatures.">Готовий сезонний комплект із трьох великих сервісних брусків по 333 г: BLUE HORNET, HYPER DRONE і SOLAR RUSH. Закриває весь основний діапазон зимових і весняних температур.</p>
         <div class="sn-big"><b data-uk="≈ 90–110 пар" data-en="≈ 90–110 pairs">≈ 90–110 пар</b><span data-uk="лиж або сноубордів на один набір завдяки економній витраті" data-en="of skis or snowboards per kit, thanks to economical use">лиж або сноубордів на один набір завдяки економній витраті</span></div>
         <div class="sn-meta"><span data-uk="Набір 3 × 333 г" data-en="Kit of 3 × 333 g">Набір 3 × 333 г</span><span data-uk="BLUE HORNET · HYPER DRONE · SOLAR RUSH" data-en="BLUE HORNET · HYPER DRONE · SOLAR RUSH">BLUE HORNET · HYPER DRONE · SOLAR RUSH</span></div>
-        <div class="sn-buy"><div class="sn-sizes" role="group" aria-label="Фасування"><button type="button" class="sn-size" data-uk="1 кг" data-en="1 kg" data-price-uk="3 500 грн" data-price-en="UAH 3,500" aria-pressed="true">1 кг</button></div><span class="sn-price" data-uk="3 500 грн" data-en="UAH 3,500">3 500 грн</span></div>
+        <div class="sn-buy" data-uid="sting-royal-swarm"><div class="sn-sizes" role="group" aria-label="Фасування"><button type="button" class="sn-size" data-v="0" data-uk="1 кг" data-en="1 kg" aria-pressed="true">1 кг</button></div><span class="sn-price" data-uk="3 500 грн" data-en="UAH 3,500">3 500 грн</span><button type="button" class="btn btn-accent sn-add" data-uk="У кошик" data-en="Add to cart">У кошик</button></div>
       </div>
     </div>
   </section>
@@ -311,7 +327,7 @@ html[data-theme-eff="dark"]{--ground:#0d1b2c;--card:#15273c;--ground-2:#1b3049;-
       <div class="sn-why">
         <div class="sn-why-i"><b>01</b><h3 data-uk="Хват без вислизання" data-en="A grip that won’t slip">Хват без вислизання</h3><p data-uk="Грані й перемички між сегментами фіксуються в пальцях: брусок не провертається під час притискання до праски навіть у рукавичках." data-en="Facets and bridges between segments lock into your fingers: the bar does not twist against the iron, even with gloves on.">Грані й перемички між сегментами фіксуються в пальцях: брусок не провертається під час притискання до праски навіть у рукавичках.</p></div>
         <div class="sn-why-i"><b>~30%</b><h3 data-uk="Менше витрата" data-en="Less wax used">Менше витрата</h3><p data-uk="Гранований сегмент торкається праски точково і не охолоджує її. Віск сходить гарячою краплею просто на базу, а не стікає «струмком» повз кант у стружку." data-en="A faceted segment touches the iron at a point and does not cool it. Wax comes off as a hot drop right onto the base instead of running past the edge into scrapings.">Гранований сегмент торкається праски точково і не охолоджує її. Віск сходить гарячою краплею просто на базу, а не стікає «струмком» повз кант у стружку.</p></div>
-        <div class="sn-why-i"><b>1–2</b><h3 data-uk="Зручне дозування" data-en="Easy dosing">Зручне дозування</h3><p data-uk="Від моноліту легко відламати один-два сегменти для локального підплавлення або точно розрахувати витрату на одну пару." data-en="Snap off one or two segments for spot melting, or measure exactly how much one pair needs.">Від моноліту легко відламати один-два сегменти для локального підплавлення або точно розрахувати витрату на одну пару.</p></div>
+        <div class="sn-why-i"><b>03</b><h3 data-uk="Безпечно для рук" data-en="Safe for your hands">Безпечно для рук</h3><p data-uk="Брусок не ламають: його прикладають до праски кутом. Довгий моноліт тримає пальці далеко від гарячої підошви, а віск майже не проводить тепло." data-en="You never break the bar: you touch a corner of it to the iron. The long bar keeps your fingers well away from the hot soleplate, and wax barely conducts heat.">Брусок не ламають: його прикладають до праски кутом. Довгий моноліт тримає пальці далеко від гарячої підошви, а віск майже не проводить тепло.</p></div>
       </div>
 
       <div class="sn-formats">
@@ -336,33 +352,41 @@ html[data-theme-eff="dark"]{--ground:#0d1b2c;--card:#15273c;--ground-2:#1b3049;-
     </div>
   </section>
 
-  <section class="sec s-ground sn-pt0">
+  <section class="sec s-ground sn-pt0" id="how">
     <div class="wrap">
       <div class="sec-head">
         <div class="eyebrow" data-uk="Нанесення" data-en="Application">Нанесення</div>
         <h2 data-uk="Як наносити" data-en="How to apply">Як наносити</h2>
       </div>
+      <div class="sn-how">
+        <a class="sn-manual" href="/images/sting-manual.webp" target="_blank" rel="noopener"><img src="/images/sting-manual.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Інструкція з нанесення воску ROYAL STING CRYO VENOM: 5 кроків" data-alt-uk="Інструкція з нанесення воску ROYAL STING CRYO VENOM: 5 кроків" data-alt-en="ROYAL STING CRYO VENOM waxing instructions: 5 steps"><span data-uk="Інструкція з упаковки · відкрити повністю" data-en="Instructions from the pack · open full size">Інструкція з упаковки · відкрити повністю</span></a>
       <ol class="sn-steps">
-        <li><h3 data-uk="Підготовка бази" data-en="Prep the base">Підготовка бази</h3><p data-uk="Очистьте ковзяк від старої змазки й бруду, пройдіться нейлоновою або м’якою бронзовою щіткою." data-en="Clean old wax and dirt off the base, then brush with a nylon or soft bronze brush.">Очистьте ковзяк від старої змазки й бруду, пройдіться нейлоновою або м’якою бронзовою щіткою.</p></li>
-        <li><h3 data-uk="Плавлення" data-en="Melt and drip">Плавлення</h3><p data-uk="Притисніть грань сегмента до праски (120–145 °C залежно від твердості складу, без диму) і рівномірно прокапайте віск по всій довжині." data-en="Press a segment facet to the iron (120–145 °C depending on hardness, no smoke) and drip wax evenly along the whole base.">Притисніть грань сегмента до праски (120–145 °C залежно від твердості складу, без диму) і рівномірно прокапайте віск по всій довжині.</p></li>
-        <li><h3 data-uk="Пропрасовування" data-en="Iron it in">Пропрасовування</h3><p data-uk="Плавно, без зупинок проведіть праскою від носка до п’яти, приблизно 3–5 см за секунду." data-en="Move the iron smoothly from tip to tail without stopping, about 3–5 cm per second.">Плавно, без зупинок проведіть праскою від носка до п’яти, приблизно 3–5 см за секунду.</p></li>
-        <li><h3 data-uk="Фініш" data-en="Finish">Фініш</h3><p data-uk="Дайте охолонути 20–30 хв, зніміть надлишок гострим акриловим скребком і відполіруйте жорсткою нейлоновою та кінською щіткою." data-en="Let it cool 20–30 min, scrape the excess with a sharp acrylic scraper and polish with a stiff nylon and a horsehair brush.">Дайте охолонути 20–30 хв, зніміть надлишок гострим акриловим скребком і відполіруйте жорсткою нейлоновою та кінською щіткою.</p></li>
+        <li><h3 data-uk="Очищення" data-en="Clean">Очищення</h3><p data-uk="Очистьте ковзну поверхню від бруду й старого воску і пройдіться нейлоновою щіткою." data-en="Clean dirt and old wax off the base and go over it with a nylon brush.">Очистьте ковзну поверхню від бруду й старого воску і пройдіться нейлоновою щіткою.</p></li>
+        <li><h3 data-uk="Нанесення" data-en="Apply">Нанесення</h3><p data-uk="Прикладіть кут бруска до праски і рівномірно накапайте віск по всій довжині. Брусок не ламайте. Праска 120–145 °C залежно від складу (для CRYO VENOM 135–145 °C), віск не повинен диміти." data-en="Touch a corner of the bar to the iron and drip wax evenly along the whole base. Do not break the bar. Iron at 120–145 °C depending on the formula (135–145 °C for CRYO VENOM); the wax must not smoke.">Прикладіть кут бруска до праски і рівномірно накапайте віск по всій довжині. Брусок не ламайте. Праска 120–145 °C залежно від складу (для CRYO VENOM 135–145 °C), віск не повинен диміти.</p></li>
+        <li><h3 data-uk="Розподіл" data-en="Spread">Розподіл</h3><p data-uk="Плавно розрівняйте віск праскою від носка до п’яти, приблизно 3–5 см за секунду. Не зупиняйтеся на одному місці, щоб не перегріти ковзяк." data-en="Spread the wax with the iron from tip to tail, about 3–5 cm per second. Do not stop in one spot or you will overheat the base.">Плавно розрівняйте віск праскою від носка до п’яти, приблизно 3–5 см за секунду. Не зупиняйтеся на одному місці, щоб не перегріти ковзяк.</p></li>
+        <li><h3 data-uk="Остигання і циклювання" data-en="Cool and scrape">Остигання і циклювання</h3><p data-uk="Дайте охолонути 20–30 хв, потім зніміть зайве гострим акриловим скребком під кутом 45°." data-en="Let it cool for 20–30 min, then take off the excess with a sharp acrylic scraper held at 45°.">Дайте охолонути 20–30 хв, потім зніміть зайве гострим акриловим скребком під кутом 45°.</p></li>
+        <li><h3 data-uk="Щітка і полірування" data-en="Brush and polish">Щітка і полірування</h3><p data-uk="Пройдіться нейлоновою щіткою від носка до п’яти і відполіруйте безворсовою тканиною." data-en="Brush from tip to tail with a nylon brush and polish with a lint-free cloth.">Пройдіться нейлоновою щіткою від носка до п’яти і відполіруйте безворсовою тканиною.</p></li>
       </ol>
+      </div>
     </div>
   </section>
 
   <section class="sec s-wall-light snow-hero">
     <div class="snow-flakes" aria-hidden="true"></div>
     <div class="wrap sn-cta">
-      <h2 data-uk="Хочете першими дізнатися про старт продажів?" data-en="Want to hear first when sales open?">Хочете першими дізнатися про старт продажів?</h2>
-      <p data-uk="Дату старту продажів оголосимо в Telegram та Instagram. Скі-сервісам і прокатам: залишайте заявку дилера, домовимось про оптові умови." data-en="We will announce the launch date on Telegram and Instagram. Ski shops and rentals: send a dealer request and we will talk wholesale terms.">Дату старту продажів оголосимо в Telegram та Instagram. Скі-сервісам і прокатам: залишайте заявку дилера, домовимось про оптові умови.</p>
+      <h2 data-uk="Питання про віск або оптові умови?" data-en="Questions about the wax or wholesale terms?">Питання про віск або оптові умови?</h2>
+      <p data-uk="Підкажемо склад під ваш сніг у Telegram. Скі-сервісам і прокатам: залиште заявку дилера, надішлемо оптовий прайс." data-en="We will help you pick a formula for your snow on Telegram. Ski shops and rentals: send a dealer request and we will send the wholesale price list.">Підкажемо склад під ваш сніг у Telegram. Скі-сервісам і прокатам: залиште заявку дилера, надішлемо оптовий прайс.</p>
       <div class="snow-actions">
-        <a class="btn btn-accent" href="https://t.me/maxwaxpro" target="_blank" rel="noopener" data-uk="Telegram-канал" data-en="Telegram channel">Telegram-канал</a>
+        <a class="btn btn-accent" href="https://t.me/maxwaxpro" target="_blank" rel="noopener" data-uk="Написати в Telegram" data-en="Message us on Telegram">Написати в Telegram</a>
         <a class="btn btn-line" href="https://www.instagram.com/max.waxpro" target="_blank" rel="noopener">Instagram</a>
         <a class="btn btn-line" href="/#dealers" data-uk="Заявка дилера" data-en="Dealer request">Заявка дилера</a>
       </div>
     </div>
   </section>
+  <div class="sn-toast" id="snToast" role="status" aria-live="polite" hidden>
+    <span id="snToastText"></span>
+    <a href="/#cart" data-uk="Оформити" data-en="Checkout">Оформити</a>
+  </div>
 </main>
 
 <footer>
@@ -421,6 +445,7 @@ html[data-theme-eff="dark"]{--ground:#0d1b2c;--card:#15273c;--ground-2:#1b3049;-
 <a class="wa-float" href="https://wa.me/380968949414?text=%D0%92%D1%96%D1%82%D0%B0%D1%8E%21%20%D0%9F%D0%B8%D1%82%D0%B0%D0%BD%D0%BD%D1%8F%20%D1%89%D0%BE%D0%B4%D0%BE%20MAX%20WAX%20PRO" target="_blank" rel="noopener" aria-label="Написати в WhatsApp / Message us on WhatsApp" title="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.4c.1.2 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1l-.4-.2z"/></svg></a>
 
 <script src="/site.js"></script>
+<script src="/catalog.js"></script>
 <script src="/js/sting.js"></script>
 </body>
 </html>

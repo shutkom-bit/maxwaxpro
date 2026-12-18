@@ -114,7 +114,43 @@ var CATALOG = [
     gallery:[{src:"images/dewaxer-blue.webp", alt:"пакет 100 г і шайба 25 г", altEn:"100 g pouch and a 25 g disc"}],
     variants:[{label:"4 шайби по 25 г (100 г), на 8 нових ланцюгів", labelEn:"4 discs of 25 g (100 g), for 8 new chains", short:"100 г", shortEn:"100 g", price:480, eur:15}] },
   { cat:"degreaser", id:"degreaser-active-foam-degreaser", name:"Active Foam Degreaser", temp:"Концентрат для б/у ланцюгів і касет", tempEn:"Concentrate for used chains and cassettes", photoKey:null,
-    variants:[{label:"Рідкий концентрат, 500 мл", labelEn:"Liquid concentrate, 500 ml", price:814}] }
+    variants:[{label:"Рідкий концентрат, 500 мл", labelEn:"Liquid concentrate, 500 ml", price:814}] },
+  // 6. STING WAX (ROYAL STING), віск для лиж і сноубордів, сторінка /sting.
+  // Ціни в євро: курс НБУ 48,46 грн/€ (на 21.12.2026) + 4%, до цілого євро (рішення власника 2026-12-18).
+  // Відправка з 28.12.2026 (передзамовлення, див. STING_SHIP_FROM у js/sting.js і js/index.js).
+  { cat:"sting", id:"sting-cryo-venom", name:"ROYAL STING Cryo Venom", temp:"−15°C … −30°C", tempEn:"−15°C … −30°C", scent:"аромат: мохіто", scentEn:"mojito scent",
+    gallery:[{src:"images/sting-cryo-venom-front.webp", alt:"брусок 200 г", altEn:"200 g bar"}],
+    variants:[
+      {label:"Брусок 200 г", labelEn:"Bar, 200 g", short:"200 г", shortEn:"200 g", price:850, eur:18},
+      {label:"Брусок 333 г", labelEn:"Bar, 333 g", short:"333 г", shortEn:"333 g", price:1300, eur:28}
+    ] },
+  { cat:"sting", id:"sting-blue-hornet", name:"ROYAL STING Blue Hornet", temp:"−6°C … −16°C", tempEn:"−6°C … −16°C", scent:"аромат: чорна смородина", scentEn:"blackcurrant scent",
+    gallery:[{src:"images/sting-blue-hornet-front.webp", alt:"брусок 200 г", altEn:"200 g bar"}],
+    variants:[
+      {label:"Брусок 200 г", labelEn:"Bar, 200 g", short:"200 г", shortEn:"200 g", price:850, eur:18},
+      {label:"Брусок 333 г", labelEn:"Bar, 333 g", short:"333 г", shortEn:"333 g", price:1300, eur:28}
+    ] },
+  { cat:"sting", id:"sting-hyper-drone", name:"ROYAL STING Hyper Drone", temp:"−8°C … +2°C", tempEn:"−8°C … +2°C", scent:"аромат: ваніль", scentEn:"vanilla scent",
+    gallery:[{src:"images/sting-hyper-drone-front.webp", alt:"брусок 200 г", altEn:"200 g bar"}],
+    variants:[
+      {label:"Брусок 200 г", labelEn:"Bar, 200 g", short:"200 г", shortEn:"200 g", price:850, eur:18},
+      {label:"Брусок 333 г", labelEn:"Bar, 333 g", short:"333 г", shortEn:"333 g", price:1300, eur:28}
+    ] },
+  { cat:"sting", id:"sting-solar-rush", name:"ROYAL STING Solar Rush", temp:"0°C … +10°C", tempEn:"0°C … +10°C", scent:"аромат: персик", scentEn:"peach scent",
+    gallery:[{src:"images/sting-solar-rush-front.webp", alt:"брусок 200 г", altEn:"200 g bar"}],
+    variants:[
+      {label:"Брусок 200 г", labelEn:"Bar, 200 g", short:"200 г", shortEn:"200 g", price:850, eur:18},
+      {label:"Брусок 333 г", labelEn:"Bar, 333 g", short:"333 г", shortEn:"333 g", price:1300, eur:28}
+    ] },
+  { cat:"sting", id:"sting-race-speed", name:"ROYAL STING Race / Speed Edition", temp:"−4°C … −18°C, h-BN", tempEn:"−4°C … −18°C, h-BN", scent:"аромат: еспресо", scentEn:"espresso scent",
+    gallery:[{src:"images/sting-race-speed-front.webp", alt:"брусок 200 г", altEn:"200 g bar"}],
+    variants:[
+      {label:"Брусок 200 г", labelEn:"Bar, 200 g", short:"200 г", shortEn:"200 g", price:1250, eur:27},
+      {label:"Брусок 333 г", labelEn:"Bar, 333 g", short:"333 г", shortEn:"333 g", price:1890, eur:41}
+    ] },
+  { cat:"sting", id:"sting-royal-swarm", name:"ROYAL STING Royal Swarm", temp:"−16°C … +10°C", tempEn:"−16°C … +10°C",
+    gallery:[{src:"images/sting-royal-swarm.webp", alt:"набір 3 × 333 г", altEn:"kit of 3 × 333 g"}],
+    variants:[{label:"Набір 1 кг: Blue Hornet, Hyper Drone, Solar Rush по 333 г", labelEn:"1 kg kit: Blue Hornet, Hyper Drone, Solar Rush, 333 g each", short:"1 кг", shortEn:"1 kg", price:3500, eur:75}] }
 ];
 // Акція. Поки триває (до SALE.until), діє variant.sale замість variant.price.
 // Після дати ціни повертаються самі; щоб прибрати акцію раніше, поставте active:false.
