@@ -157,13 +157,13 @@
       if(!pine){ return; }
       var links = nav.querySelectorAll('a');
       if(!links.length || !links[0].offsetWidth){ pine.innerHTML = ''; return; }
-      var W = nav.offsetWidth, H = nav.offsetHeight, top = 9, low = H - 3, mid = H / 2 - 2;
-      var pts = [[-22, top]];
+      var W = nav.offsetWidth, H = nav.offsetHeight, top = H - 4, low = H + 8, mid = H + 2;
+      var pts = [[-14, top]];
       for(var i = 0; i < links.length - 1; i++){
         var a = links[i], b = links[i + 1];
         pts.push([(a.offsetLeft + a.offsetWidth + b.offsetLeft) / 2, mid]);
       }
-      pts.push([W + 22, top]);
+      pts.push([W + 14, top]);
       var d = 'M' + pts[0][0] + ' ' + pts[0][1];
       for(var j = 1; j < pts.length; j++){
         var p = pts[j - 1], q = pts[j];
@@ -174,7 +174,7 @@
       var COLORS = ['#d6402b', '#f2c230', '#d6402b', '#5aa9ff', '#f2c230'];
       for(var k = 1; k < pts.length - 1; k++){
         var x = pts[k][0], y = pts[k][1];
-        balls += '<g class="pine-ball"><path d="M' + x + ' ' + (y + 1) + 'v5" stroke="#c9a34a" stroke-width="1"/><rect x="' + (x - 2) + '" y="' + (y + 5) + '" width="4" height="2.5" rx=".6" fill="#c9a34a"/><circle cx="' + x + '" cy="' + (y + 11.5) + '" r="4.6" fill="' + COLORS[(k - 1) % COLORS.length] + '"/><circle cx="' + (x - 1.6) + '" cy="' + (y + 10) + '" r="1.3" fill="#fff" opacity=".7"/></g>';
+        balls += '<g class="pine-ball"><path d="M' + x + ' ' + (y + 1) + 'v2" stroke="#c9a34a" stroke-width="1"/><rect x="' + (x - 2) + '" y="' + (y + 2.5) + '" width="4" height="2.5" rx=".6" fill="#c9a34a"/><circle cx="' + x + '" cy="' + (y + 8.3) + '" r="3.6" fill="' + COLORS[(k - 1) % COLORS.length] + '"/><circle cx="' + (x - 1.6) + '" cy="' + (y + 7) + '" r="1.1" fill="#fff" opacity=".7"/></g>';
       }
       pine.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       pine.innerHTML = '<path class="pine-1" d="' + d + '"/><path class="pine-2" d="' + d + '"/><path class="pine-3" d="' + d + '"/>' + balls;
