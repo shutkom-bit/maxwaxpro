@@ -454,19 +454,6 @@ p a:not([class]),li a:not([class]){padding-block:13px;}
 .co-consent{margin:4px 0 12px;}
 .co-consent a{text-decoration:underline;text-underline-offset:2px;}
 
-/* смуга «Новинка»: велосипедист везе текст через смугу, у кінці велосипедист на станку */
-.announce-bar{overflow:hidden;}
-.announce-link{display:inline-flex;align-items:center;gap:10px;max-width:100%;vertical-align:top;}
-.ride-text{min-width:0;}
-.ride-bike,.ride-trainer{flex:none;width:40px;height:26px;margin-block:-6px;color:#ffd75e;}
-.ride-body{animation:ride-bob .45s ease-in-out infinite alternate;}
-@keyframes ride-bob{from{transform:translateY(0);}to{transform:translateY(-.6px);}}
-.announce-bar.ride-loop{text-align:left;padding-inline:0;white-space:nowrap;}
-.ride-loop .announce-link{max-width:none;will-change:transform;animation:ride-loop var(--ride-dur,24s) linear infinite;}
-.ride-loop:hover .announce-link,.ride-loop .announce-link:focus-visible{animation-play-state:paused;}
-@keyframes ride-loop{from{transform:translateX(100vw);}to{transform:translateX(-100%);}}
-@media (max-width:560px){ .announce-link{gap:6px;} .ride-bike,.ride-trainer{width:32px;height:21px;margin-block:-4px;} }
-@media (prefers-reduced-motion:reduce){ .ride-body{animation:none;} }
 
 /* Картки товарів: рядок під назвою і три переваги під кнопкою «У кошик» */
 .info .p-line{font-size:var(--fs-14);color:var(--on-soft);margin-top:-8px;line-height:1.35;}
@@ -539,3 +526,18 @@ nav.links a.nav-soon{position:relative;}
 .mobile-panel .soon-tag{position:static;transform:none;margin-left:10px;font-size:10px;vertical-align:2px;}
 .announce-bar--soon{background:#c93a26;border-bottom-color:#c93a26;}
 .announce-bar--soon .announce-link{color:#fff;}
+
+/* новорічна гірлянда під шапкою: вмикає site.js з 1 грудня по 14 січня */
+.garland{position:absolute;left:0;right:0;top:100%;height:30px;margin-top:-2px;overflow:hidden;pointer-events:none;z-index:1;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='18'%3E%3Cpath d='M0 1.5Q32 16 64 1.5' fill='none' stroke='%23161b21' stroke-width='1.8'/%3E%3C/svg%3E") repeat-x 0 0;}
+.garland i{position:absolute;top:10px;width:10px;height:15px;border-radius:50% 50% 46% 46% / 42% 42% 58% 58%;
+  background:var(--c);box-shadow:0 0 8px 1px var(--c),0 0 18px 3px color-mix(in srgb,var(--c) 45%,transparent);
+  animation:bulb 2.6s ease-in-out infinite;}
+.garland i::before{content:"";position:absolute;left:2px;top:-4px;width:6px;height:5px;border-radius:1px;background:#161b21;}
+.garland i:nth-child(4n+1){--c:#ffd75e;}
+.garland i:nth-child(4n+2){--c:#ff5a4a;animation-delay:-.65s;}
+.garland i:nth-child(4n+3){--c:#5fd38a;animation-delay:-1.3s;}
+.garland i:nth-child(4n+4){--c:#5aa9ff;animation-delay:-1.95s;}
+.garland i:nth-child(3n){animation-duration:3.4s;}
+@keyframes bulb{0%,100%{opacity:1;}50%{opacity:.35;box-shadow:0 0 2px 0 var(--c);}}
+@media (prefers-reduced-motion:reduce){ .garland i{animation:none;} }

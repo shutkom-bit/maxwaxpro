@@ -92,30 +92,23 @@
     });
   }
 
-  // ---------------- смуга «Новинка»: велосипедист везе текст через усю смугу, у кінці велосипедист на станку ----------------
+  // ---------------- новорічна гірлянда під шапкою (1 грудня … 14 січня) ----------------
   (function(){
-    var link = document.querySelector('.announce-link');
-    var txt = link && link.querySelector('.ride-text');
-    if(!txt || link.querySelector('.ride-bike')){ return; }
-    var BIKE = '<svg class="ride-bike" viewBox="0 0 40 26" width="40" height="26" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g class="ride-body"><path class="ride-far" stroke-opacity=".45" d="M24 8.5L17.22 11.92L16.6 19.5"><animate attributeName="d" dur="0.9s" repeatCount="indefinite" values="M24 8.5L17.22 11.92L16.6 19.5;M24 8.5L18.49 13.74L17.06 21.2;M24 8.5L20.21 15.09L18.3 22.44;M24 8.5L20.66 15.33L20 22.9;M24 8.5L20.09 15.02L21.7 22.44;M24 8.5L19.34 14.51L22.94 21.2;M24 8.5L18.47 13.71L23.4 19.5;M24 8.5L17.52 12.47L22.94 17.8;M24 8.5L16.75 10.79L21.7 16.56;M24 8.5L16.45 9.38L20 16.1;M24 8.5L16.43 9.19L18.3 16.56;M24 8.5L16.6 10.21L17.06 17.8;M24 8.5L17.22 11.92L16.6 19.5"/></path><g><circle cx="8" cy="19.5" r="5.6"/><g stroke-width="1"><path d="M8 13.9v11.2M2.4000000000000004 19.5h11.2"/><animateTransform attributeName="transform" type="rotate" from="0 8 19.5" to="-360 8 19.5" dur="0.7s" repeatCount="indefinite"/></g></g><g><circle cx="32" cy="19.5" r="5.6"/><g stroke-width="1"><path d="M32 13.9v11.2M26.4 19.5h11.2"/><animateTransform attributeName="transform" type="rotate" from="0 32 19.5" to="-360 32 19.5" dur="0.7s" repeatCount="indefinite"/></g></g><path stroke-width="1.2" d="M32 19.5L20 19.5L24.5 10M20 19.5L11.5 10.5M24.5 10L12 10.5M11.5 10.5L8 19.5M11.5 10.5l-.6-2.4h-2"/><path d="M23 9h3.5"/><path d="M24 8.5L17 4.2L11 8.2"/><circle cx="15.2" cy="2.4" r="2.2" fill="currentColor" stroke="none"/><path stroke-width="2" d="M24 8.5L18.47 13.71L23.4 19.5"><animate attributeName="d" dur="0.9s" repeatCount="indefinite" values="M24 8.5L18.47 13.71L23.4 19.5;M24 8.5L17.52 12.47L22.94 17.8;M24 8.5L16.75 10.79L21.7 16.56;M24 8.5L16.45 9.38L20 16.1;M24 8.5L16.43 9.19L18.3 16.56;M24 8.5L16.6 10.21L17.06 17.8;M24 8.5L17.22 11.92L16.6 19.5;M24 8.5L18.49 13.74L17.06 21.2;M24 8.5L20.21 15.09L18.3 22.44;M24 8.5L20.66 15.33L20 22.9;M24 8.5L20.09 15.02L21.7 22.44;M24 8.5L19.34 14.51L22.94 21.2;M24 8.5L18.47 13.71L23.4 19.5"/></path></g></svg>';
-    var TRAINER = '<svg class="ride-trainer" viewBox="0 0 40 26" width="40" height="26" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g class="ride-body"><path class="ride-far" stroke-opacity=".45" d="M24 8.5L17.22 11.92L16.6 19.5"><animate attributeName="d" dur="0.9s" repeatCount="indefinite" values="M24 8.5L17.22 11.92L16.6 19.5;M24 8.5L18.49 13.74L17.06 21.2;M24 8.5L20.21 15.09L18.3 22.44;M24 8.5L20.66 15.33L20 22.9;M24 8.5L20.09 15.02L21.7 22.44;M24 8.5L19.34 14.51L22.94 21.2;M24 8.5L18.47 13.71L23.4 19.5;M24 8.5L17.52 12.47L22.94 17.8;M24 8.5L16.75 10.79L21.7 16.56;M24 8.5L16.45 9.38L20 16.1;M24 8.5L16.43 9.19L18.3 16.56;M24 8.5L16.6 10.21L17.06 17.8;M24 8.5L17.22 11.92L16.6 19.5"/></path><circle cx="8" cy="19.5" r="5.6"/><path d="M32 19.5L27 25.4M32 19.5L36.5 25.4M25.5 25.4h3M35 25.4h3"/><g stroke-width="1"><circle cx="32" cy="19.5" r="3.4"/><path d="M32 16.1v6.8"/><animateTransform attributeName="transform" type="rotate" from="0 32 19.5" to="-360 32 19.5" dur="0.5s" repeatCount="indefinite"/></g><path stroke-width="1.2" d="M32 19.5L20 19.5L24.5 10M20 19.5L11.5 10.5M24.5 10L12 10.5M11.5 10.5L8 19.5M11.5 10.5l-.6-2.4h-2"/><path d="M23 9h3.5"/><path stroke-width="2" d="M24 8.5L17.5 3.8M17.5 4.2L11 8.2"/><circle cx="15.2" cy="2.4" r="2.2" fill="currentColor" stroke="none"/><path stroke-width="2" d="M24 8.5L18.47 13.71L23.4 19.5"><animate attributeName="d" dur="0.9s" repeatCount="indefinite" values="M24 8.5L18.47 13.71L23.4 19.5;M24 8.5L17.52 12.47L22.94 17.8;M24 8.5L16.75 10.79L21.7 16.56;M24 8.5L16.45 9.38L20 16.1;M24 8.5L16.43 9.19L18.3 16.56;M24 8.5L16.6 10.21L17.06 17.8;M24 8.5L17.22 11.92L16.6 19.5;M24 8.5L18.49 13.74L17.06 21.2;M24 8.5L20.21 15.09L18.3 22.44;M24 8.5L20.66 15.33L20 22.9;M24 8.5L20.09 15.02L21.7 22.44;M24 8.5L19.34 14.51L22.94 21.2;M24 8.5L18.47 13.71L23.4 19.5"/></path></g></svg>';
-    txt.insertAdjacentHTML('beforebegin', BIKE);
-    txt.insertAdjacentHTML('afterend', TRAINER);
-    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(still){
-      link.querySelectorAll('svg').forEach(function(s){ if(s.pauseAnimations){ s.pauseAnimations(); } });
-      return;
+    var d = new Date(), m = d.getMonth(), day = d.getDate();
+    var head = document.querySelector('header');
+    if(!head || !(m === 11 || (m === 0 && day <= 14))){ return; }
+    var g = document.createElement('div');
+    g.className = 'garland';
+    g.setAttribute('aria-hidden', 'true');
+    head.appendChild(g);
+    var STEP = 64;
+    function hang(){
+      var n = Math.ceil(head.clientWidth / STEP), html = '';
+      for(var i = 0; i < n; i++){ html += '<i style="left:' + (i * STEP + 27) + 'px"></i>'; }
+      g.innerHTML = html;
     }
-    var bar = link.closest('.announce-bar');
-    bar.classList.add('ride-loop');
-    // однакова швидкість на будь-якому екрані: шлях = ширина смуги + довжина рядка
-    function pace(){
-      var speed = window.innerWidth < 560 ? 60 : 80; // px за секунду
-      link.style.setProperty('--ride-dur', ((bar.clientWidth + link.offsetWidth) / speed).toFixed(1) + 's');
-    }
-    pace();
-    window.addEventListener('resize', pace);
-    if(window.ResizeObserver){ new ResizeObserver(pace).observe(txt); } // зміна мови: інша довжина рядка
+    hang();
+    window.addEventListener('resize', hang);
   })();
 
   if(HOME){ return; }

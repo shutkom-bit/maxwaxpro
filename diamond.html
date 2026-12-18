@@ -163,13 +163,15 @@
 .dm-toast a{background:#d4ac5c;color:#1d1606;font-weight:700;padding:8px 14px;border-radius:999px;white-space:nowrap;}
 @keyframes dmToast{from{opacity:0;transform:translate(-50%,10px);}to{opacity:1;transform:translate(-50%,0);}}
 .kit-link{padding:12px 0;margin:-12px 0;}
+/* Pearl: новинка для велостанка */
+.new-tag{display:inline-block;padding:4px 9px;border-radius:999px;background:#c93a26;color:#fff;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1;}
+.panel[data-tone="pearl"]{box-shadow:inset 0 0 0 2px #c93a26;}
+.new-badge{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px;border-radius:999px;background:#c93a26;color:#fff;font-weight:700;font-size:var(--fs-14);line-height:1.2;}
+.new-badge svg{flex:none;}
+@media (max-width:760px){ .panel[data-tone="pearl"] .new-tag{margin-left:auto;order:9;} .new-badge{font-size:11px;padding:4px 9px;white-space:nowrap;max-width:100%;} .new-badge svg{display:none;} }
 </style>
 </head>
 <body>
-
-<div class="announce-bar">
-  <a href="/diamond#pearl" class="announce-link"><span class="ride-text" data-uk="Новинка! У флагманській лінійці «Diamond Pearl» для велостанка →" data-en="New! In the flagship line: “Diamond Pearl” for the indoor trainer →">Новинка! У флагманській лінійці «Diamond Pearl» для велостанка →</span></a>
-</div>
 
 <header>
   <div class="wrap nav">
@@ -179,7 +181,7 @@
     </a>
     <nav class="links">
       <a href="/#products">PRO Wax</a>
-      <a href="/diamond" aria-current="page">Diamond Wax</a>
+      <a class="nav-soon" href="/diamond#pearl" aria-current="page">Diamond Wax<span class="soon-tag">New</span></a>
       <a href="/warmer">Warmer Wax</a>
       <a href="/dewaxer">De-Waxer</a>
       <a class="nav-soon" href="/sting">Sting Wax<span class="soon-tag">New</span></a>
@@ -201,7 +203,7 @@
   </div>
   <div class="mobile-panel" id="mobilePanel">
     <a href="/#products">PRO Wax</a>
-    <a href="/diamond" aria-current="page">Diamond Wax</a>
+    <a class="nav-soon" href="/diamond#pearl" aria-current="page">Diamond Wax<span class="soon-tag">New</span></a>
     <a href="/warmer">Warmer Wax</a>
     <a href="/dewaxer">De-Waxer</a>
     <a class="nav-soon" href="/sting">Sting Wax<span class="soon-tag">New</span></a>
@@ -255,7 +257,8 @@
         </div>
 
         <div class="panel" data-tone="pearl" data-uid="diamond-royal-eggs-diamond-pearl">
-          <button type="button" class="panel-toggle" aria-pressed="false" aria-controls="pb-pearl" aria-label="Diamond Pearl, +12°C … +25°C">
+          <button type="button" class="panel-toggle" aria-pressed="false" aria-controls="pb-pearl" aria-label="Diamond Pearl, +12°C … +25°C. Новинка для велостанка" data-aria-uk="Diamond Pearl, +12°C … +25°C. Новинка для велостанка" data-aria-en="Diamond Pearl, +12°C … +25°C. New for indoor trainers">
+            <span class="new-tag" aria-hidden="true">New</span>
             <svg class="motif" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><circle cx="26" cy="26" r="19"/><path d="M16 22a11 11 0 0 1 8-8"/><path d="M15 29h0"/></svg>
             <span class="scale" aria-hidden="true"><span>+25°C</span><span class="bar"></span><span>+12°C</span></span>
             <span class="panel-name" aria-hidden="true">Pearl</span>
@@ -263,6 +266,7 @@
           <div class="panel-body" id="pb-pearl">
             <figure class="shot"><img src="/images/diamond-pearl-front.webp" width="640" height="1032" alt="Diamond Pearl, пакет, фронт" data-alt-uk="Diamond Pearl, пакет, фронт" data-alt-en="Diamond Pearl, pouch, front" loading="lazy" decoding="async"></figure>
             <div class="info">
+              <p class="new-badge"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M6 15l4.5-7H16l2 7M10.5 8L12 15h-6M9 6h3"/></svg><span data-uk="Новинка для велостанка" data-en="New for indoor trainers">Новинка для велостанка</span></p>
               <h3>Royal Eggs Diamond Pearl</h3>
               <p class="p-line" data-uk="Віск для ланцюга на велостанку · Комплект · 500 г" data-en="Indoor trainer chain wax · Kit · 500 g">Віск для ланцюга на велостанку · Комплект · 500&nbsp;г</p>
               <div class="t">+12°C … +25°C</div>
