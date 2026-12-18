@@ -113,6 +113,15 @@
       snow.setAttribute('aria-hidden', 'true');
       snow.innerHTML = '<path d="M128 44c2-6 6-9 10-8 3-5 8-6 12-3 4-4 10-4 14 0 4-6 12-7 17-2 5-5 13-5 18 0 4-4 10-4 14 0 4-3 9-2 12 3 4-1 8 2 10 8z"/><ellipse cx="125" cy="22.5" rx="7" ry="3.6"/><ellipse cx="151" cy="15" rx="7" ry="3.6"/><ellipse cx="181" cy="2" rx="7.5" ry="3.8"/><ellipse cx="213" cy="15" rx="7" ry="3.6"/><ellipse cx="235" cy="22.5" rx="7" ry="3.6"/><path d="M142 61c4-5 10-6 15-3 5-4 12-4 17-1 5-4 13-4 18 0 5-3 11-3 16 1 4-2 9-1 12 3z"/>';
       mark.parentNode.insertBefore(snow, hat);
+      // кучугури снігу під написом MAX WAX PRO
+      var word = head.querySelector('.brand-word');
+      var drift = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      drift.setAttribute('class', 'brand-drift');
+      drift.setAttribute('viewBox', '0 0 200 16');
+      drift.setAttribute('preserveAspectRatio', 'none');
+      drift.setAttribute('aria-hidden', 'true');
+      drift.innerHTML = '<path d="M0 15C4 9 10 7 16 9C22 3 32 2 40 7C46 4 54 4 60 8C68 1 82 1 90 7C96 4 104 4 110 8C118 2 130 2 138 7C144 4 152 4 158 8C166 3 178 3 186 8C192 9 198 12 200 15Z"/>';
+      if(word){ word.parentNode.insertBefore(drift, word.nextSibling); }
       var placeHat = function(){
         var w = mark.offsetWidth, h = mark.offsetHeight;
         hat.style.left = (mark.offsetLeft + w * .335) + 'px';
@@ -122,6 +131,11 @@
         snow.style.top = mark.offsetTop + 'px';
         snow.style.width = w + 'px';
         snow.style.height = h + 'px';
+        if(word){
+          drift.style.left = (word.offsetLeft - 6) + 'px';
+          drift.style.top = (word.offsetTop + word.offsetHeight - 7) + 'px';
+          drift.style.width = (word.offsetWidth + 12) + 'px';
+        }
       };
       placeHat();
       window.addEventListener('resize', placeHat);
@@ -130,6 +144,41 @@
     g.className = 'garland';
     g.setAttribute('aria-hidden', 'true');
     head.appendChild(g);
+    // ялинкова гірлянда-змійка попід пунктами меню
+    var nav = head.querySelector('nav.links');
+    var pine = null;
+    if(nav){
+      pine = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      pine.setAttribute('class', 'pine');
+      pine.setAttribute('aria-hidden', 'true');
+      nav.insertBefore(pine, nav.firstChild);
+    }
+    function drawPine(){
+      if(!pine){ return; }
+      var links = nav.querySelectorAll('a');
+      if(!links.length || !links[0].offsetWidth){ pine.innerHTML = ''; return; }
+      var W = nav.offsetWidth, H = nav.offsetHeight, top = 9, low = H - 3, mid = H / 2 - 2;
+      var pts = [[-22, top]];
+      for(var i = 0; i < links.length - 1; i++){
+        var a = links[i], b = links[i + 1];
+        pts.push([(a.offsetLeft + a.offsetWidth + b.offsetLeft) / 2, mid]);
+      }
+      pts.push([W + 22, top]);
+      var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+      for(var j = 1; j < pts.length; j++){
+        var p = pts[j - 1], q = pts[j];
+        var c = 2 * low - (p[1] + q[1]) / 2;
+        d += 'Q' + ((p[0] + q[0]) / 2) + ' ' + c + ' ' + q[0] + ' ' + q[1];
+      }
+      var balls = '';
+      var COLORS = ['#d6402b', '#f2c230', '#d6402b', '#5aa9ff', '#f2c230'];
+      for(var k = 1; k < pts.length - 1; k++){
+        var x = pts[k][0], y = pts[k][1];
+        balls += '<g class="pine-ball"><path d="M' + x + ' ' + (y + 1) + 'v5" stroke="#c9a34a" stroke-width="1"/><rect x="' + (x - 2) + '" y="' + (y + 5) + '" width="4" height="2.5" rx=".6" fill="#c9a34a"/><circle cx="' + x + '" cy="' + (y + 11.5) + '" r="4.6" fill="' + COLORS[(k - 1) % COLORS.length] + '"/><circle cx="' + (x - 1.6) + '" cy="' + (y + 10) + '" r="1.3" fill="#fff" opacity=".7"/></g>';
+      }
+      pine.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      pine.innerHTML = '<path class="pine-1" d="' + d + '"/><path class="pine-2" d="' + d + '"/><path class="pine-3" d="' + d + '"/>' + balls;
+    }
     var STEP = 64;
     function hang(){
       var n = Math.ceil(head.clientWidth / STEP), html = '';
@@ -138,6 +187,9 @@
     }
     hang();
     window.addEventListener('resize', hang);
+    drawPine();
+    window.addEventListener('resize', drawPine);
+    if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ drawPine(); if(window.dispatchEvent){ window.dispatchEvent(new Event('resize')); } }); }
   })();
 
   if(HOME){ return; }
