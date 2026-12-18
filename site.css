@@ -548,3 +548,4 @@ nav.links a.nav-soon{position:relative;}
 .brand:hover .logo-hat{animation:hat-wobble .6s ease-in-out;}
 @keyframes hat-wobble{0%,100%{transform:rotate(-14deg);}30%{transform:rotate(-24deg);}65%{transform:rotate(-8deg);}}
 @media (prefers-reduced-motion:reduce){ .brand:hover .logo-hat{animation:none;} }
+.logo-snow{position:absolute;display:block;overflow:visible;pointer-events:none;fill:#fff;filter:drop-shadow(0 1px 0 #9fc3e6);}

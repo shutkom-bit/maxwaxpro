@@ -106,11 +106,22 @@
       hat.setAttribute('aria-hidden', 'true');
       hat.innerHTML = '<svg viewBox="0 0 120 92"><path d="M12 72C16 44 38 16 72 12c20-2 34 10 38 30-8-9-20-12-28-7 10 12 15 25 18 37z" fill="#d6402b"/><path d="M72 12c20-2 34 10 38 30-8-9-20-12-28-7-4-8-6-15-10-23z" fill="#a8301f"/><circle cx="110" cy="46" r="10" fill="#fff"/><rect x="4" y="64" width="104" height="22" rx="11" fill="#fff"/><path d="M10 80h92" stroke="#dfe7ef" stroke-width="5" stroke-linecap="round"/></svg>';
       mark.parentNode.insertBefore(hat, mark.nextSibling);
+      // сніг на короні (координати в системі логотипа 360×236)
+      var snow = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      snow.setAttribute('class', 'logo-snow');
+      snow.setAttribute('viewBox', '0 0 360 236');
+      snow.setAttribute('aria-hidden', 'true');
+      snow.innerHTML = '<path d="M128 44c2-6 6-9 10-8 3-5 8-6 12-3 4-4 10-4 14 0 4-6 12-7 17-2 5-5 13-5 18 0 4-4 10-4 14 0 4-3 9-2 12 3 4-1 8 2 10 8z"/><ellipse cx="125" cy="22.5" rx="7" ry="3.6"/><ellipse cx="151" cy="15" rx="7" ry="3.6"/><ellipse cx="181" cy="2" rx="7.5" ry="3.8"/><ellipse cx="213" cy="15" rx="7" ry="3.6"/><ellipse cx="235" cy="22.5" rx="7" ry="3.6"/><path d="M142 61c4-5 10-6 15-3 5-4 12-4 17-1 5-4 13-4 18 0 5-3 11-3 16 1 4-2 9-1 12 3z"/>';
+      mark.parentNode.insertBefore(snow, hat);
       var placeHat = function(){
         var w = mark.offsetWidth, h = mark.offsetHeight;
-        hat.style.left = (mark.offsetLeft + w * .36) + 'px';
-        hat.style.top = (mark.offsetTop + h * .375) + 'px';
-        hat.style.width = (w * .26) + 'px';
+        hat.style.left = (mark.offsetLeft + w * .335) + 'px';
+        hat.style.top = (mark.offsetTop + h * .235) + 'px';
+        hat.style.width = (w * .34) + 'px';
+        snow.style.left = mark.offsetLeft + 'px';
+        snow.style.top = mark.offsetTop + 'px';
+        snow.style.width = w + 'px';
+        snow.style.height = h + 'px';
       };
       placeHat();
       window.addEventListener('resize', placeHat);
