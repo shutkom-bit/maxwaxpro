@@ -97,6 +97,24 @@
     var d = new Date(), m = d.getMonth(), day = d.getDate();
     var head = document.querySelector('header');
     if(!head || !(m === 11 || (m === 0 && day <= 14))){ return; }
+    root.classList.add('xmas');
+    // шапка Санти на бджолі в логотипі
+    var mark = head.querySelector('.logo-mark');
+    if(mark){
+      var hat = document.createElement('span');
+      hat.className = 'logo-hat';
+      hat.setAttribute('aria-hidden', 'true');
+      hat.innerHTML = '<svg viewBox="0 0 120 92"><path d="M12 72C16 44 38 16 72 12c20-2 34 10 38 30-8-9-20-12-28-7 10 12 15 25 18 37z" fill="#d6402b"/><path d="M72 12c20-2 34 10 38 30-8-9-20-12-28-7-4-8-6-15-10-23z" fill="#a8301f"/><circle cx="110" cy="46" r="10" fill="#fff"/><rect x="4" y="64" width="104" height="22" rx="11" fill="#fff"/><path d="M10 80h92" stroke="#dfe7ef" stroke-width="5" stroke-linecap="round"/></svg>';
+      mark.parentNode.insertBefore(hat, mark.nextSibling);
+      var placeHat = function(){
+        var w = mark.offsetWidth, h = mark.offsetHeight;
+        hat.style.left = (mark.offsetLeft + w * .36) + 'px';
+        hat.style.top = (mark.offsetTop + h * .375) + 'px';
+        hat.style.width = (w * .26) + 'px';
+      };
+      placeHat();
+      window.addEventListener('resize', placeHat);
+    }
     var g = document.createElement('div');
     g.className = 'garland';
     g.setAttribute('aria-hidden', 'true');

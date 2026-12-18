@@ -92,3 +92,21 @@
     new MutationObserver(render).observe(root, { attributes:true, attributeFilter:['data-lang'] });
   }
 })();
+
+// сніжинки над верхнім і нижнім снiжними блоками
+(function(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ return; }
+  document.querySelectorAll('.snow-flakes').forEach(function(box){
+    var sec = box.parentNode;
+    var n = window.innerWidth < 600 ? 22 : 45, html = '';
+    for(var i = 0; i < n; i++){
+      var s = (2 + Math.random() * 4.5).toFixed(1), d = (9 + Math.random() * 10).toFixed(1);
+      html += '<i class="flake" style="--x:' + (Math.random() * 100).toFixed(1) + '%;--s:' + s + 'px;--o:' + (.45 + Math.random() * .5).toFixed(2) +
+        ';--d:' + d + 's;--delay:-' + (Math.random() * d).toFixed(1) + 's;--sway:' + Math.round(Math.random() * 50 - 25) + 'px"></i>';
+    }
+    box.insertAdjacentHTML('beforeend', html);
+    function fall(){ box.style.setProperty('--fall', (sec.offsetHeight + 24) + 'px'); }
+    fall();
+    window.addEventListener('resize', fall);
+  });
+})();

@@ -541,3 +541,10 @@ nav.links a.nav-soon{position:relative;}
 .garland i:nth-child(3n){animation-duration:3.4s;}
 @keyframes bulb{0%,100%{opacity:1;}50%{opacity:.35;box-shadow:0 0 2px 0 var(--c);}}
 @media (prefers-reduced-motion:reduce){ .garland i{animation:none;} }
+/* шапка Санти на бджолі в логотипі (лише в новорічний період, ставить site.js) */
+.brand{position:relative;}
+.logo-hat{position:absolute;display:block;pointer-events:none;transform:rotate(-14deg);transform-origin:50% 100%;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));}
+.logo-hat svg{display:block;width:100%;height:auto;}
+.brand:hover .logo-hat{animation:hat-wobble .6s ease-in-out;}
+@keyframes hat-wobble{0%,100%{transform:rotate(-14deg);}30%{transform:rotate(-24deg);}65%{transform:rotate(-8deg);}}
+@media (prefers-reduced-motion:reduce){ .brand:hover .logo-hat{animation:none;} }

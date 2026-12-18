@@ -147,6 +147,18 @@ html[data-theme-eff="dark"]{--ground:#0d1b2c;--card:#15273c;--ground-2:#1b3049;-
 .sn-why-i b,.sn-format b,.sn-steps li::before{color:var(--num);}
 #royal-swarm .sn-size[aria-pressed="true"]{background:#1f6fb5;border-color:#1f6fb5;}
 #race-speed .sn-size[aria-pressed="true"]{background:#fff;border-color:#fff;color:var(--ink-dark);}
+
+/* сніг на картці з пачкою, шапка Санти (лише в новорічний період), сніжинки */
+.sn-hero-img{position:relative;}
+.snow-cap{position:absolute;left:-8px;right:-8px;top:-22px;width:calc(100% + 16px);height:34px;z-index:1;pointer-events:none;filter:drop-shadow(0 -2px 3px rgba(10,30,60,.18));}
+.snow-hat{position:absolute;left:-34px;top:-62px;width:118px;z-index:2;pointer-events:none;transform:rotate(-20deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.3));}
+.xmas-only{display:none;}
+.xmas .xmas-only{display:block;}
+.flake{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);box-shadow:0 0 6px rgba(255,255,255,.7);
+  animation:flake-fall var(--d) linear var(--delay) infinite;will-change:transform;}
+@keyframes flake-fall{0%{transform:translate3d(0,0,0);}25%{transform:translate3d(calc(var(--sway) * .6),calc(var(--fall) * .25),0);}50%{transform:translate3d(calc(var(--sway) * -.4),calc(var(--fall) * .5),0);}75%{transform:translate3d(var(--sway),calc(var(--fall) * .75),0);}100%{transform:translate3d(0,var(--fall),0);}}
+@media (prefers-reduced-motion:reduce){ .flake{display:none;} }
+@media (max-width:900px){ .sn-hero-img{margin-top:34px;} .snow-hat{left:-12px;top:-46px;width:84px;} }
 </style>
 <script src="/js/va.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -218,7 +230,7 @@ html[data-theme-eff="dark"]{--ground:#0d1b2c;--card:#15273c;--ground-2:#1b3049;-
           <a class="btn btn-line" href="#how" data-uk="Як наносити" data-en="How to apply">Як наносити</a>
         </div>
       </div>
-      <div class="sn-hero-img"><img src="/images/sting-royal-swarm.webp" alt="Набір ROYAL SWARM 1 кг: три бруски BLUE HORNET, HYPER DRONE і SOLAR RUSH" width="1400" height="788" fetchpriority="high"></div>
+      <div class="sn-hero-img"><svg class="snow-cap" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="snowSh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#eef4fb"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><path d="M0 34C6 22 20 15 38 17C56 6 82 4 100 12C120 2 150 0 172 10C196 0 228 2 246 12C268 4 300 6 318 14C340 6 370 10 386 21C395 26 400 30 400 34L400 40L0 40Z" fill="url(#snowSh)"/></svg><svg class="snow-hat xmas-only" viewBox="0 0 120 92" aria-hidden="true"><path d="M12 72C16 44 38 16 72 12c20-2 34 10 38 30-8-9-20-12-28-7 10 12 15 25 18 37z" fill="#d6402b"/><path d="M72 12c20-2 34 10 38 30-8-9-20-12-28-7-4-8-6-15-10-23z" fill="#a8301f"/><circle cx="110" cy="46" r="10" fill="#fff"/><rect x="4" y="64" width="104" height="22" rx="11" fill="#fff"/><path d="M10 80h92" stroke="#dfe7ef" stroke-width="5" stroke-linecap="round"/></svg><img src="/images/sting-royal-swarm.webp" alt="Набір ROYAL SWARM 1 кг: три бруски BLUE HORNET, HYPER DRONE і SOLAR RUSH" width="1400" height="788" fetchpriority="high"></div>
     </div>
   </section>
 
