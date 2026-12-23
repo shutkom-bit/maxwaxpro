@@ -489,7 +489,62 @@
     return cart.every(function(i){ return hasEur(cartVariant(i).variant); }) ? 'EUR' : 'UAH';
   }
   function itemPrice(item, cur){ var v = cartVariant(item).variant; return (cur || cartCurrency()) === 'EUR' ? v.eur : v.price; }
-  function cartTotal(cur){ cur = cur || cartCurrency(); return cart.reduce(function(s,i){ return s + itemPrice(i, cur); }, 0); }
+  function cartTotal(cur){
+    cur = cur || cartCurrency();
+    var sum = cart.reduce(function(s,i){ return s + itemPrice(i, cur); }, 0);
+    var pr = promoState(cur);
+    return pr && pr.ok ? sum - pr.discount : sum;
+  }
+
+  // Промокод (правила в /promo.js; суму все одно перераховує сервер)
+  var PROMO = window.MWP_PROMO;
+  var PROMO_KEY = 'mwp-promo';
+  var promoCode = '';
+  try { promoCode = localStorage.getItem(PROMO_KEY) || ''; } catch(e){}
+  (function(){
+    var m = location.search.match(/[?&]promo=([A-Za-z0-9]{2,40})/);
+    if(m && PROMO){ promoCode = PROMO.normalize(m[1]); try { localStorage.setItem(PROMO_KEY, promoCode); } catch(e){} }
+  })();
+  // Тест акції до її початку: лише на localhost і preview-адресах Vercel, ?promoNow=2026-12-25T12:00:00%2B02:00
+  var promoTestNow = '';
+  (function(){
+    if(!/^(localhost|127\.0\.0\.1|[a-z0-9-]+\.vercel\.app)$/.test(location.hostname)){ return; }
+    var m = location.search.match(/[?&]promoNow=([^&]+)/);
+    try {
+      if(m){ promoTestNow = decodeURIComponent(m[1]); sessionStorage.setItem('mwp-promo-now', promoTestNow); }
+      else { promoTestNow = sessionStorage.getItem('mwp-promo-now') || ''; }
+    } catch(e){}
+  })();
+  function promoState(cur){
+    if(!PROMO || !promoCode || !cart.length){ return null; }
+    var items = cart.map(function(i){ return { id: i.id, price: itemPrice(i, cur) }; });
+    var t = promoTestNow ? Date.parse(promoTestNow) : NaN;
+    return PROMO.applyPromo(promoCode, items, cur, isNaN(t) ? undefined : t);
+  }
+  function setPromo(code){
+    promoCode = PROMO ? PROMO.normalize(code) : '';
+    try { if(promoCode){ localStorage.setItem(PROMO_KEY, promoCode); } else { localStorage.removeItem(PROMO_KEY); } } catch(e){}
+  }
+  function promoDays(code, en){
+    var p = PROMO.PROMOS[code];
+    var o = { day:'numeric', month:'long', timeZone:'Europe/Kyiv' }, loc = en ? 'en-GB' : 'uk-UA';
+    var a = new Date(Date.parse(p.from)), b = new Date(Date.parse(p.until) - 1000);
+    return { from: a.toLocaleDateString(loc, { day:'numeric', timeZone:'Europe/Kyiv' }), to: b.toLocaleDateString(loc, o) };
+  }
+  function promoText(pr, cur, en){
+    if(pr.ok){ return (en ? 'Code ' : 'Промокод ') + pr.code + ': −' + fmtPrice(pr.discount, cur); }
+    switch(pr.error){
+      case 'not_started': var d = promoDays(pr.code, en);
+        return en ? 'Code ' + pr.code + ' works from ' + d.from + ' to ' + d.to + '.' : 'Промокод ' + pr.code + ' діє з ' + d.from + ' по ' + d.to + '.';
+      case 'expired': return en ? 'Code ' + pr.code + ' has expired.' : 'Промокод ' + pr.code + ' вже не діє.';
+      case 'currency': return en ? 'This code works for orders in hryvnia only. Switch the currency to ₴.' : 'Промокод діє лише для замовлень у гривнях. Перемкніть валюту на ₴.';
+      case 'no_items': return en ? 'This code applies to Diamond: Black, Ice and Pearl.' : 'Промокод діє на Diamond: Black, Ice і Pearl.';
+      case 'min_qty': return pr.need === 1
+        ? (en ? 'Add one more pack of Diamond and the discount applies.' : 'Додайте ще одну упаковку Diamond, і знижка спрацює.')
+        : (en ? 'Add ' + pr.need + ' more packs of Diamond and the discount applies.' : 'Додайте ще ' + pr.need + ' упаковки Diamond, і знижка спрацює.');
+      default: return en ? 'We have no such code. Check the spelling.' : 'Такого промокоду немає. Перевірте, як він написаний.';
+    }
+  }
   function saveCart(cart){
     try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch(e){}
   }
@@ -527,16 +582,20 @@
         '</p>';
     } else {
       var cur = cartCurrency();
+      var prc = promoState(cur);
       cartItemsEl.innerHTML = cart.map(function(item, i){
         var name = itemName(item, lang);
+        var pi = prc && prc.ok && prc.items[i].fullPrice ? prc.items[i] : null;
+        var priceHtml = pi ? '<s class="cart-old">' + fmtPrice(pi.fullPrice, cur) + '</s> ' + fmtPrice(pi.price, cur) : fmtPrice(itemPrice(item, cur), cur);
         return '<div class="cart-item"><span>' + escapeHtml(name) + '</span>' +
-          '<span>' + fmtPrice(itemPrice(item, cur), cur) + ' <button class="rm" type="button" data-i="' + i + '" aria-label="' + (lang === 'en' ? 'Remove ' : 'Видалити ') + escapeHtml(name) + '">✕</button></span></div>';
+          '<span>' + priceHtml + ' <button class="rm" type="button" data-i="' + i + '" aria-label="' + (lang === 'en' ? 'Remove ' : 'Видалити ') + escapeHtml(name) + '">✕</button></span></div>';
       }).join('');
       cartItemsEl.querySelectorAll('.rm').forEach(function(btn){
         btn.addEventListener('click', function(){ removeFromCart(Number(btn.getAttribute('data-i'))); });
       });
     }
     cartTotalEl.textContent = fmtPrice(cartTotal(), cartCurrency());
+    renderPromo();
     var abroad = cartCurrency() === 'EUR';
     document.getElementById('cartShipNote').hidden = !abroad;
     // Sting Wax: передзамовлення, відправка з 28.12.2026; після цієї дати підказка зникає сама
@@ -549,6 +608,40 @@
     updateCheckoutFields();
     cartCountEl.textContent = cart.length;
     document.getElementById('checkoutBtn').disabled = cart.length === 0;
+  }
+  var promoForm = document.getElementById('promoForm');
+  var promoInput = document.getElementById('promoInput');
+  var promoMsg = document.getElementById('promoMsg');
+  function renderPromo(){
+    if(!promoForm){ return; }
+    var en = currentLang() === 'en';
+    promoInput.placeholder = en ? 'Promo code' : 'Промокод';
+    var pr = promoState(cartCurrency());
+    promoForm.hidden = !!(pr && pr.ok);
+    if(!pr){ promoMsg.hidden = true; promoMsg.innerHTML = ''; return; }
+    promoMsg.className = 'promo-msg' + (pr.ok ? ' is-ok' : ' is-warn');
+    promoMsg.innerHTML = '<span>' + escapeHtml(promoText(pr, cartCurrency(), en)) + '</span>' +
+      '<button class="promo-rm" type="button" aria-label="' + (en ? 'Remove promo code' : 'Прибрати промокод') + '">✕</button>';
+    promoMsg.hidden = false;
+    if(!pr.ok && document.activeElement !== promoInput){ promoInput.value = pr.code; }
+  }
+  if(promoForm){
+    promoForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var code = PROMO ? PROMO.normalize(promoInput.value) : '';
+      if(!code){ promoInput.focus(); return; }
+      setPromo(code);
+      var pr = promoState(cartCurrency());
+      // незнайомий код не запам'ятовуємо, лише показуємо підказку
+      if(pr && !pr.ok && pr.error === 'unknown'){ setPromo(''); renderCart(); promoMsg.className = 'promo-msg is-warn'; promoMsg.innerHTML = '<span>' + escapeHtml(promoText(pr, cartCurrency(), currentLang() === 'en')) + '</span>'; promoMsg.hidden = false; return; }
+      if(!cart.length){ promoMsg.className = 'promo-msg is-warn'; promoMsg.innerHTML = '<span>' + (currentLang() === 'en' ? 'Add products to the cart first.' : 'Спершу додайте товари в кошик.') + '</span>'; promoMsg.hidden = false; return; }
+      renderCart();
+      if(window.mwpTrack && pr && pr.ok){ window.mwpTrack('select_promotion', { promotion_id: pr.code, promotion_name: pr.code }); }
+    });
+    promoMsg.addEventListener('click', function(e){
+      if(!e.target.closest('.promo-rm')){ return; }
+      setPromo(''); promoInput.value = ''; renderCart(); promoInput.focus();
+    });
   }
   function escapeHtml(str){
     return String(str).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
@@ -898,6 +991,8 @@
       comment: comment || '',
       items: cart.map(function(i){ return { id: i.id, v: i.v }; }),
       currency: cur,
+      promo: promoCode,
+      promoTestNow: promoTestNow || undefined,
       optEmail: false,
       optPhone: false,
       website: f.website ? f.website.value : ''
@@ -919,7 +1014,9 @@
     var cur = cartCurrency();
     var unit = cur === 'EUR' ? ' €' : ' грн';
     var total = cartTotal(cur);
-    var orderLines = cart.map(function(i){ return '- ' + itemName(i, 'uk') + ': ' + itemPrice(i, cur) + unit; });
+    var prOrder = promoState(cur);
+    var orderLines = cart.map(function(i, k){ return '- ' + itemName(i, 'uk') + ': ' + (prOrder && prOrder.ok ? prOrder.items[k].price : itemPrice(i, cur)) + unit; });
+    if(prOrder && prOrder.ok){ orderLines.push('Промокод ' + prOrder.code + ': −' + prOrder.discount + unit); }
 
     var submitBtn = f.querySelector('button[type="submit"]');
     var submitLabel = submitBtn.textContent;
@@ -930,6 +1027,7 @@
 
     function finishOrder(){
       cart = [];
+      setPromo('');
       saveCart(cart);
       renderCart();
       closeCart();

@@ -30,6 +30,8 @@ module.exports = async function handler(req, res) {
     total: q.order.total + q.ship.amount,
     eu: EU.indexOf(q.order.countryCode) !== -1,
     roomG: q.ship.roomG > 0 ? q.ship.roomG : 0,
-    recipientPays: !!q.ship.recipientPays
+    recipientPays: !!q.ship.recipientPays,
+    promo: q.order.promoCode || '',
+    discount: q.order.promoDiscount || 0
   });
 };

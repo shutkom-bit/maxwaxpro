@@ -897,6 +897,12 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
     <button class="cart-close" id="cartClose" type="button" aria-label="Закрити кошик / Close cart">✕</button>
   </div>
   <div class="cart-items" id="cartItems"></div>
+  <form class="promo-form" id="promoForm" novalidate>
+    <label class="sr-only" for="promoInput" data-uk="Промокод" data-en="Promo code">Промокод</label>
+    <input id="promoInput" name="promo" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Промокод" data-ph-uk="Промокод" data-ph-en="Promo code">
+    <button class="promo-apply" type="submit" data-uk="Застосувати" data-en="Apply">Застосувати</button>
+  </form>
+  <div class="promo-msg" id="promoMsg" role="status" aria-live="polite" hidden></div>
   <div class="cart-total-row">
     <span data-uk="Разом" data-en="Total">Разом</span>
     <span id="cartTotal">0 грн</span>
@@ -1065,6 +1071,7 @@ html[data-theme-eff="dark"] .form-card{--err:#ff8a7a;}
 
 <script src="/site.js"></script>
 <script src="catalog.js"></script>
+<script src="/promo.js"></script>
 <script src="/js/index.js"></script>
 
 <script src="/js/index-drops.js"></script>
